@@ -1,10 +1,10 @@
 {
   "targets": [
     {
-      "label": "Old leaderboard address inside the figure index",
+      "label": "Old leaderboard address in the model rankings",
       "file": "README.md",
-      "old": "Open the [interactive rankings](https://gatheluck.github.io/VisionModelBaselines/",
-      "new": "Open the [interactive rankings](https://gatheluck.github.io/10YearVisualSSL/",
+      "old": "[Interactive rankings](https://gatheluck.github.io/VisionModelBaselines/",
+      "new": "[Interactive rankings](https://gatheluck.github.io/10YearVisualSSL/",
       "tests": [
         "tests.test_public_readme.PublicReadme.test_all_interactive_rankings_links_use_the_current_project_page"
       ]

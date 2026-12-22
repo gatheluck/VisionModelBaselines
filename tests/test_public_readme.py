@@ -40,6 +40,8 @@ class PublicReadme(unittest.TestCase):
         self.assertIn(f'*{TITLE}*. Manuscript, 2026.', citation)
 
     def test_figures_open_their_own_instructions_and_sources(self):
+        self.assertIn('](docs/ARXIV_54.md)', self.text)
+        self.assertIn('<summary>Earlier release: figure and table index</summary>', self.text)
         rows = [line for line in self.text.splitlines() if re.match(r'^\| Figure \d+ \|', line)]
         self.assertEqual(len(rows), 7)
         sources = ['docs/initial_protocols/INITIAL_STEP1_v1.md', 'downstream/native_detection.py',

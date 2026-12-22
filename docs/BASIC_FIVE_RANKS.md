@@ -1,11 +1,11 @@
-# Task ranks for 109 models
+# Task ranks for 112 model configurations
 
-The overall rank follows the average of the five task ranks. Ties retain their published rank. Rows follow the order used in the paper’s ranking plot.
+The [v54 ranking data](arxiv54/rankings.csv) cover the 113 historical configurations except DINOv3 ViT-B/16. Different feature interfaces can give the same backbone separate entries. The overall rank follows the average of the five task ranks. Ties retain their published rank. Rows follow the order used in the paper’s ranking plot.
 
-[Back to the README](../README.md) · [Ranking source and checks](PAPER_REPRODUCTION_GUIDE.md#figure-1--five-task-ranks) · [Package scope](SUBMISSION_SCOPE.md) · [Interactive rankings](https://gatheluck.github.io/VisionModelBaselines/leaderboard.html#leaderboard)
+[Back to the README](../README.md) · [Current figure guide](ARXIV_54.md) · [Package scope](SUBMISSION_SCOPE.md) · [Interactive rankings](https://gatheluck.github.io/VisionModelBaselines/leaderboard.html#leaderboard)
 
 <details>
-<summary>Heatmap for all 109 models</summary>
+<summary>Earlier release: heatmap for 109 models</summary>
 
 ![Heatmap of all 109 models across the five tasks in three bands, in overall rank order.](figures/all-model-rankings.png)
 
@@ -13,112 +13,115 @@ The overall rank follows the average of the five task ranks. Ties retain their p
 
 | Model | Overall | ImageNet-1K | COCO | ADE20K | NYUv2 | SSv2 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| DINOv3-7B | 1 | 1 | 1 | 9 | 17 | 3 |
-| DINOv2 | 2 | 14 | 11 | 5 | 5 | 8 |
-| ConvNeXt-L | 3 | 4 | 13 | 22 | 25 | 11 |
-| Franca | 4 | 20 | 33 | 7 | 12 | 23 |
-| ConvNeXt V2 | 5 | 10 | 22 | 17 | 26 | 24 |
-| MambaVision | 6 | 12 | 27 | 19 | 37 | 15 |
-| RAEv2 | 7 | 2 | 5 | 1 | 8 | 100 |
-| V-JEPA 2.1 | 8 | 54 | 4 | 24 | 33 | 2 |
-| SigLIP 2-G | 9 | 3 | 3 | 4 | 108 | 4 |
-| Swin-B | 9 | 9 | 25 | 18 | 43 | 27 |
-| SwinV2-B | 11 | 8 | 34 | 21 | 36 | 26 |
-| ConvNeXt | 12 | 15 | 39 | 33 | 30 | 11 |
-| ViT-L/16 | 13 | 31 | 9 | 41 | 32 | 18 |
-| RAE | 14 | 7 | 7 | 2 | 20 | 103 |
-| SwAV | 15 | 46 | 16 | 37 | 31 | 17 |
-| RAVLT-S | 16 | 5 | 54 | 27 | 49 | 16 |
-| ViT-B/16 | 17 | 23 | 20 | 49 | 28 | 32 |
-| ResNet-50 | 18 | 24 | 14 | 58 | 48 | 10 |
-| Swin V2 | 19 | 17 | 36 | 32 | 41 | 29 |
-| Swin | 20 | 21 | 24 | 29 | 51 | 31 |
-| I-JEPA | 21 | 56 | 49 | 15 | 23 | 14 |
-| InternVideo2 | 22 | 32 | 28 | 3 | 16 | 83 |
-| AIM | 22 | 28 | 31 | 13 | 9 | 81 |
-| ResNet-152 | 22 | 40 | 6 | 43 | 54 | 19 |
-| BYOL | 25 | 44 | 15 | 47 | 52 | 7 |
-| Barlow Twins | 26 | 60 | 8 | 54 | 45 | 9 |
-| MAE | 27 | 53 | 38 | 10 | 10 | 67 |
-| CaiT | 28 | 16 | 97 | 11 | 22 | 38 |
-| PVT | 29 | 34 | 46 | 28 | 40 | 40 |
-| CLIP | 30 | 27 | 40 | 8 | 109 | 5 |
-| iBOT | 31 | 35 | 51 | 16 | 27 | 72 |
-| EfficientNet | 32 | 38 | 26 | 44 | 66 | 32 |
-| DINO | 33 | 50 | 41 | 23 | 41 | 53 |
-| VMamba | 34 | 13 | 97 | 31 | 47 | 21 |
-| VGGT-Ω aggregator | 35 | 57 | 74 | 53 | 3 | 24 |
-| SENet-154 | 36 | 26 | 21 | 45 | 60 | 60 |
-| DUSt3R | 37 | 76 | 79 | 12 | 14 | 36 |
-| V-JEPA (ViT-H) | 37 | 93 | 42 | 34 | 13 | 35 |
-| MoCo v3 | 39 | 39 | 71 | 14 | 24 | 70 |
-| ViT-H/14 | 40 | 11 | 97 | 71 | 21 | 22 |
-| SENet | 41 | 45 | 19 | 46 | 57 | 59 |
-| ThinkingViT | 41 | 22 | 97 | 26 | 38 | 43 |
-| Focal Transformer | 43 | 18 | 97 | 30 | 45 | 37 |
-| LeJEPA | 44 | 64 | 44 | 20 | 44 | 56 |
-| VGGT-Ω scene | 45 | 69 | 81 | 6 | 2 | 77 |
-| CoAtNet | 46 | 30 | 50 | 40 | 59 | 58 |
-| T2T-ViT | 46 | 25 | 97 | 35 | 29 | 51 |
-| SWAG | 48 | 36 | 97 | 38 | 35 | 39 |
-| ResNeXt | 49 | 49 | 17 | 58 | 73 | 49 |
-| MoCo v2 | 49 | 66 | 43 | 56 | 53 | 28 |
-| Xception | 51 | 33 | 59 | 72 | 74 | 13 |
-| DenseNet-161 | 52 | 43 | 35 | 57 | 77 | 42 |
-| MASt3R | 53 | 82 | 78 | 25 | 7 | 66 |
-| CvT | 54 | 19 | 97 | 39 | 34 | 76 |
-| EfficientNetV2 | 54 | 6 | 97 | 63 | 65 | 34 |
-| V-JEPA (ViT-L) | 56 | 77 | 30 | 62 | 96 | 1 |
-| MobileNet | 57 | 68 | 23 | 70 | 58 | 48 |
-| NASNet | 58 | 42 | 77 | 50 | 70 | 29 |
-| DenseNet-121 | 59 | 55 | 37 | 48 | 68 | 61 |
-| ShuffleNet | 59 | 70 | 10 | 74 | 61 | 54 |
-| π³ | 61 | 81 | 91 | 61 | 1 | 41 |
-| MaxViT | 62 | 29 | 97 | 42 | 39 | 71 |
-| Qwen3-VL-8B | 63 | 51 | 60 | 36 | 69 | 64 |
-| MobileNetV2 | 64 | 63 | 32 | 67 | 79 | 46 |
-| LTX-2.3 | 65 | 84 | 12 | 60 | 82 | 51 |
-| PoolFormer | 66 | 37 | 97 | 51 | 50 | 55 |
-| Cosmos 3 Super | 67 | 48 | 2 | 79 | 86 | 78 |
-| MnasNet | 68 | 58 | 45 | 64 | 80 | 47 |
-| VGG | 69 | 65 | 29 | 65 | 56 | 82 |
-| RegNet | 69 | 47 | 67 | 54 | 72 | 57 |
-| VGGT | 71 | 74 | 75 | 82 | 4 | 65 |
-| SeLa | 72 | 72 | 18 | 69 | 61 | 87 |
-| MonST3R | 73 | 79 | 93 | 76 | 18 | 44 |
-| D²USt3R | 74 | 80 | 92 | 77 | 18 | 45 |
-| GoogLeNet | 75 | 67 | 47 | 75 | 81 | 50 |
-| SimSiam | 76 | 62 | 66 | 73 | 63 | 68 |
-| V-DPM | 76 | 75 | 80 | 91 | 6 | 80 |
-| DA3 | 78 | 90 | 97 | 66 | 11 | 69 |
-| MoCo | 79 | 71 | 55 | 81 | 70 | 62 |
-| CroCo | 80 | 83 | 94 | 90 | 15 | 63 |
-| Vid2World | 81 | 104 | 83 | 83 | 75 | 6 |
-| PIRL | 82 | 86 | 65 | 78 | 55 | 75 |
-| InstDisc | 83 | 87 | 57 | 80 | 63 | 73 |
-| MLP-Mixer | 84 | 52 | 53 | 92 | 87 | 79 |
-| V-JEPA 2 | 84 | 89 | 56 | 93 | 105 | 20 |
-| SqueezeNet | 86 | 73 | 48 | 88 | 84 | 85 |
-| AlexNet | 87 | 78 | 52 | 87 | 82 | 84 |
-| CMC | 88 | 85 | 62 | 89 | 76 | 88 |
-| FLUX.2 | 89 | 103 | 72 | 51 | 78 | 102 |
-| HunyuanVideo 1.5 | 90 | 92 | 61 | 86 | 94 | 86 |
-| MSN | 91 | 41 | 96 | 85 | 90 | 108 |
-| Jigsaw++ | 92 | 91 | 58 | 95 | 88 | 89 |
-| DiT | 93 | 88 | 64 | 84 | 89 | 106 |
-| VideoMAE | 94 | 96 | 63 | 94 | 106 | 74 |
-| AlayaWorld v1.1 | 95 | 106 | 95 | 68 | 67 | 109 |
-| SimCLRv2 | 96 | 59 | 85 | 107 | 102 | 97 |
-| RotNet | 97 | 97 | 82 | 100 | 85 | 91 |
-| Context Pred. | 97 | 95 | 69 | 102 | 93 | 96 |
-| SimCLR | 99 | 61 | 88 | 109 | 107 | 99 |
-| Déjà View | 100 | 102 | 86 | 96 | 91 | 90 |
-| NIN | 100 | 94 | 73 | 103 | 103 | 92 |
-| Colorization | 102 | 100 | 76 | 97 | 99 | 95 |
-| Split-Brain | 103 | 101 | 68 | 98 | 97 | 105 |
-| StreamVGGT | 104 | 98 | 89 | 101 | 91 | 93 |
-| Context Enc. | 105 | 99 | 69 | 105 | 104 | 107 |
-| iGPT | 106 | 105 | 87 | 99 | 97 | 100 |
-| Highway Networks | 107 | 109 | 97 | 104 | 95 | 94 |
-| VAE | 108 | 108 | 90 | 106 | 100 | 97 |
-| Jigsaw | 109 | 107 | 83 | 108 | 101 | 104 |
+| RAEv2 | 1 | 2 | 7 | 1 | 10 | 8 |
+| DINOv3-7B | 2 | 1 | 6 | 11 | 21 | 5 |
+| RAE | 3 | 4 | 11 | 2 | 20 | 11 |
+| DINOv2 | 3 | 9 | 12 | 5 | 6 | 16 |
+| Cosmos 3 Super | 5 | 13 | 1 | 7 | 44 | 7 |
+| SigLIP 2-G | 6 | 3 | 2 | 4 | 70 | 9 |
+| V-JEPA 2.1 | 7 | 47 | 4 | 17 | 23 | 1 |
+| Franca | 8 | 14 | 25 | 8 | 13 | 34 |
+| ConvNeXt-L | 9 | 5 | 19 | 24 | 38 | 28 |
+| ConvNeXt V2 | 10 | 15 | 31 | 20 | 32 | 40 |
+| CLIP | 11 | 19 | 9 | 9 | 94 | 10 |
+| InternVideo2 | 12 | 33 | 3 | 3 | 28 | 77 |
+| MambaVision | 13 | 12 | 41 | 22 | 51 | 25 |
+| AIM | 14 | 24 | 14 | 15 | 14 | 89 |
+| VGGT-Ω aggregator | 15 | 54 | 8 | 56 | 4 | 36 |
+| VMamba | 16 | 18 | 13 | 38 | 57 | 37 |
+| Swin-B | 17 | 10 | 37 | 23 | 55 | 41 |
+| ConvNeXt | 18 | 21 | 54 | 34 | 37 | 22 |
+| MAE | 19 | 53 | 18 | 12 | 12 | 75 |
+| ViT-L/16 | 19 | 38 | 15 | 43 | 42 | 32 |
+| SwinV2-B | 19 | 8 | 48 | 26 | 46 | 42 |
+| I-JEPA | 22 | 56 | 48 | 18 | 28 | 23 |
+| DUSt3R | 23 | 80 | 40 | 14 | 16 | 27 |
+| π³ | 24 | 69 | 28 | 68 | 1 | 20 |
+| VGGT-Ω scene | 25 | 72 | 21 | 6 | 3 | 88 |
+| Focal Transformer | 25 | 25 | 29 | 35 | 53 | 48 |
+| ResNet-50 | 27 | 28 | 21 | 65 | 58 | 21 |
+| ViT-B/16 | 28 | 30 | 33 | 53 | 36 | 44 |
+| ResNet-152 | 29 | 40 | 10 | 47 | 66 | 35 |
+| MAGE | 30 | 35 | 24 | 10 | 63 | 67 |
+| MASt3R | 31 | 83 | 32 | 27 | 9 | 51 |
+| ThinkingViT | 32 | 22 | 44 | 28 | 56 | 53 |
+| Swin V2 | 33 | 20 | 51 | 36 | 54 | 43 |
+| T2T-ViT | 34 | 23 | 46 | 33 | 39 | 65 |
+| SwAV | 34 | 46 | 70 | 39 | 25 | 26 |
+| RAVLT-S | 36 | 6 | 80 | 29 | 63 | 31 |
+| CaiT | 36 | 11 | 111 | 13 | 25 | 49 |
+| iBOT | 38 | 31 | 55 | 19 | 22 | 84 |
+| Swin | 39 | 27 | 35 | 31 | 75 | 46 |
+| DINO | 40 | 52 | 58 | 25 | 25 | 57 |
+| ViT-H/14 | 40 | 16 | 66 | 78 | 24 | 33 |
+| MoCo v3 | 42 | 39 | 53 | 16 | 31 | 82 |
+| PVT | 43 | 34 | 63 | 30 | 46 | 50 |
+| Wan2.2 | 44 | 81 | 5 | 45 | 85 | 12 |
+| BYOL | 45 | 44 | 71 | 51 | 52 | 14 |
+| SimCLRv2 | 45 | 58 | 77 | 49 | 33 | 15 |
+| LeJEPA | 47 | 64 | 59 | 21 | 30 | 60 |
+| V-JEPA (ViT-H) | 48 | 92 | 56 | 32 | 15 | 45 |
+| SimCLR | 49 | 61 | 81 | 48 | 34 | 19 |
+| Barlow Twins | 50 | 62 | 74 | 58 | 34 | 18 |
+| CvT | 51 | 17 | 57 | 40 | 41 | 92 |
+| MaxViT | 52 | 32 | 43 | 46 | 48 | 87 |
+| EfficientNet | 53 | 45 | 39 | 52 | 73 | 51 |
+| Déjà View | 54 | 87 | 38 | 71 | 7 | 58 |
+| SENet | 55 | 48 | 27 | 58 | 65 | 64 |
+| VGGT | 56 | 77 | 20 | 89 | 5 | 74 |
+| LTX-2.3 | 57 | 89 | 17 | 67 | 88 | 6 |
+| SENet-154 | 58 | 26 | 30 | 57 | 81 | 78 |
+| EfficientNetV2 | 59 | 6 | 67 | 69 | 86 | 47 |
+| ResNeXt | 60 | 55 | 23 | 66 | 75 | 59 |
+| StreamVGGT | 61 | 79 | 26 | 92 | 2 | 80 |
+| SWAG | 62 | 37 | 107 | 41 | 42 | 54 |
+| MonST3R | 63 | 85 | 68 | 82 | 18 | 29 |
+| V-JEPA (ViT-L) | 64 | 82 | 45 | 50 | 105 | 2 |
+| CoAtNet | 65 | 36 | 72 | 44 | 67 | 66 |
+| MoCo v2 | 65 | 67 | 79 | 61 | 40 | 38 |
+| D²USt3R | 65 | 84 | 69 | 84 | 18 | 30 |
+| V-DPM | 68 | 78 | 35 | 94 | 8 | 79 |
+| Xception | 69 | 29 | 88 | 79 | 79 | 24 |
+| V-JEPA 2 | 70 | 70 | 86 | 42 | 101 | 3 |
+| PoolFormer | 71 | 41 | 75 | 63 | 61 | 63 |
+| ShuffleNet | 72 | 73 | 16 | 85 | 69 | 61 |
+| MobileNet | 73 | 71 | 34 | 81 | 68 | 55 |
+| NASNet | 74 | 43 | 103 | 54 | 75 | 39 |
+| DenseNet-161 | 75 | 50 | 50 | 64 | 82 | 69 |
+| CroCo | 76 | 86 | 62 | 98 | 17 | 56 |
+| Qwen3-VL-8B | 77 | 51 | 89 | 37 | 74 | 73 |
+| VGG | 78 | 66 | 42 | 70 | 61 | 91 |
+| DenseNet-121 | 79 | 57 | 52 | 60 | 83 | 81 |
+| DA3 | 80 | 96 | 76 | 72 | 11 | 83 |
+| MobileNetV2 | 81 | 65 | 47 | 77 | 91 | 62 |
+| SimSiam | 82 | 63 | 78 | 80 | 48 | 76 |
+| MnasNet | 83 | 60 | 61 | 73 | 90 | 71 |
+| RegNet | 83 | 49 | 97 | 61 | 78 | 70 |
+| MoCo | 85 | 74 | 85 | 88 | 59 | 72 |
+| SeLa | 85 | 75 | 83 | 76 | 50 | 94 |
+| GoogLeNet | 87 | 68 | 64 | 86 | 94 | 68 |
+| PIRL | 88 | 93 | 82 | 83 | 45 | 86 |
+| MSN | 89 | 42 | 60 | 91 | 87 | 111 |
+| Vid2World | 90 | 108 | 106 | 90 | 80 | 13 |
+| HunyuanVideo 1.5 | 91 | 99 | 91 | 93 | 102 | 17 |
+| VideoMAE | 92 | 95 | 93 | 102 | 112 | 4 |
+| InstDisc | 93 | 94 | 84 | 87 | 60 | 85 |
+| SqueezeNet | 94 | 76 | 65 | 97 | 93 | 95 |
+| AlexNet | 95 | 88 | 72 | 95 | 89 | 93 |
+| CMC | 96 | 90 | 92 | 96 | 72 | 96 |
+| FLUX.2 | 97 | 106 | 100 | 55 | 84 | 107 |
+| AlayaWorld v1.1 | 98 | 110 | 87 | 75 | 70 | 112 |
+| MLP-Mixer | 99 | 59 | 109 | 100 | 99 | 90 |
+| DiT | 100 | 91 | 94 | 74 | 98 | 102 |
+| Jigsaw++ | 101 | 98 | 96 | 102 | 96 | 97 |
+| RotNet | 102 | 102 | 90 | 107 | 92 | 99 |
+| Context Pred. | 103 | 101 | 102 | 104 | 97 | 98 |
+| JiT | 104 | 97 | 95 | 99 | 111 | 106 |
+| Colorization | 105 | 104 | 98 | 105 | 103 | 100 |
+| Split-Brain | 106 | 105 | 99 | 106 | 100 | 109 |
+| NIN | 107 | 100 | 101 | 108 | 110 | 104 |
+| iGPT | 108 | 109 | 109 | 101 | 106 | 105 |
+| Context Enc. | 109 | 103 | 105 | 110 | 104 | 110 |
+| Highway Networks | 110 | 107 | 112 | 109 | 108 | 100 |
+| VAE | 111 | 112 | 104 | 111 | 109 | 103 |
+| Jigsaw | 112 | 111 | 108 | 112 | 107 | 108 |

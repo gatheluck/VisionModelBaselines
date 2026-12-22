@@ -1,5 +1,7 @@
 # Reproducing the submitted CVPR figures and supplement
 
+> For the revised experiments, see the [v54 guide](ARXIV_54.md). The figures, table numbers and commands below refer to the earlier CVPR submission.
+
 The [submission scope](SUBMISSION_SCOPE.md) describes the experiments and inputs covered by the portable package. Choose the input you have. **Original run records** let you recompute a printed mean, sample standard deviation (SD) or ranking. **Saved weights** let you run inference again with the adopted encoder, trained task head, preprocessing and evaluation split. Saved predictions allow a shorter check that starts at the scorer. **Independent training** starts a new run with the public implementation and compares its final scores across the reported seeds. The November 25 audit below used existing records unless a checkpoint evaluation or training run is identified explicitly.
 
 Run the examples from the code root in the [downstream environment](../README.md#quick-verification). Filenames in the commands stand for inputs you supply. Follow the linked formats and choose fresh output paths. For a local check with fixture inputs and no model downloads, run:

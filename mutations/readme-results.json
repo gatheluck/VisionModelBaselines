@@ -17,22 +17,22 @@
     {
       "label": "Missing model at the rank cutoff",
       "file": "README.md",
-      "old": "| 30 | CLIP | 27 | 40 | 8 | 109 | 5 |",
+      "old": "| 30 | MAGE | 35 | 24 | 10 | 63 | 67 |",
       "new": "",
       "tests": ["tests.test_readme_results.ReadmeResults.test_rankings_include_every_model_through_rank_thirty"]
     },
     {
       "label": "Wrong SSv2 reversal count",
       "file": "README.md",
-      "old": "4 of 10 model pairs",
+      "old": "3 of 10 model pairs",
       "new": "1 of 10 model pairs",
       "tests": ["tests.test_readme_results.ReadmeResults.test_highlights_correspond_to_their_sources"]
     },
     {
       "label": "Wrong held-out family correlation",
       "file": "README.md",
-      "old": "0.19 to 0.75 on ADE20K",
-      "new": "0.19 to 0.69 on ADE20K",
+      "old": "0.15 to 0.73 on ADE20K",
+      "new": "0.15 to 0.69 on ADE20K",
       "tests": ["tests.test_readme_results.ReadmeResults.test_highlights_correspond_to_their_sources"]
     },
     {
