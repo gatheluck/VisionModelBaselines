@@ -40,6 +40,12 @@ uses squared errors pooled across valid pixels before the square
 root, not the mean of per-image RMSE values.
 
 The tests exercise the call sequence with lightweight components.
-Agreement on real inputs with the trained model remains unverified.
+We also compared the port with the study extractor on an H200 with
+PyTorch 2.5.1 and CUDA 12.4. Both used the same frozen weights. All
+12 comparisons matched element for element, including patch features
+from three ImageNet validation images before initializing the port.
+The video input repeated a single image for 16 frames. This checks
+batching and feature extraction only. Real video, downstream heads
+and full validation metrics remain unverified in this comparison.
 
 For the files included in the earlier portable release, see the [package scope](SUBMISSION_SCOPE.md).

@@ -60,3 +60,31 @@ the mean with two decimals. Do not mix additional seeds, alternate
 learning rates, or longer runs into the paired comparison.
 
 For the files included in the earlier portable release, see the [package scope](SUBMISSION_SCOPE.md).
+
+## Fine-tune a paired copy for Table 50
+
+Use PyTorch with CUDA and BF16 support, torchvision, timm and NumPy.
+Start from a trusted, headless 300-epoch CTRL state dictionary in a
+PyTorch file. The loader uses weights-only mode. Supply CIFAR-100 as
+ImageFolder directories named `train` and `val` with matching classes
+and 50,000 and 10,000 images, respectively.
+
+```sh
+python3 -m downstream.weight_finetune backbone.pt cifar100 stored-0.json --method DINO --arm orig --seed 0
+```
+
+Choose a new output file for every arm and seed. Use the five arms above
+and both seeds for each method. The command checks the adjusted-epsilon
+identity on two generated inputs in double precision before training.
+It initializes a zero classifier and updates all parameters with AdamW
+(learning rate 0.0001, weight decay 0.05). The first epoch warms up the
+learning rate linearly and four more decay it by cosine, per update.
+Training uses random 224-pixel crops (scale 0.5–1), horizontal flips and
+batches of 128 with the last partial batch dropped. Validation uses
+224-pixel resizing and batches of 256. Both use ImageNet normalization.
+
+Load each output with `json.load` and pass the list to `paired_accuracy`.
+The saved 60 run summaries reproduce all 30 displayed means. Separately,
+tests compare ten optimizer updates and run the command with a small
+substitute backbone and CPU data. They do not verify a fresh GPU run
+of the full training command.

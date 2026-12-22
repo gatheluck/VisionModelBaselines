@@ -4,6 +4,12 @@ import numpy as np
 from downstream.weight_features import compare
 
 
+def jackknife_se(drops):
+    """Standard error from leave-one-method-out refits, one row per deletion."""
+    se = np.std(drops, axis=0) * np.sqrt(len(drops) - 1)
+    return np.where(np.ptp(drops, axis=0) == 0, 0., se)
+
+
 def paired_summary(first, drop_first, second, drop_second):
     """Summarize concordance and profile correlation, in this order."""
     a, b, x, y = map(lambda v: np.asarray(v, dtype=float),
@@ -13,8 +19,7 @@ def paired_summary(first, drop_first, second, drop_second):
         raise ValueError("Expected two metrics and corresponding finite method deletions")
 
     def summary(estimate, drops):
-        se = np.std(drops, axis=0) * np.sqrt(len(drops) - 1)
-        se[np.ptp(drops, axis=0) == 0] = 0.
+        se = jackknife_se(drops)
         return {"estimate": estimate.tolist(), "se": se.tolist()}
 
     return {"first": summary(a, x), "second": summary(b, y),
