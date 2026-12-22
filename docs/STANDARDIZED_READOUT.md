@@ -129,3 +129,29 @@ This calculation does not reproduce the LayerNorm or gradient measurements in
 Tables 37–38 or the other optimizer and intervention rows.
 
 For the files included in the earlier portable release, see the [package scope](SUBMISSION_SCOPE.md).
+
+## Rebuilding the intervention tables
+
+The [training CLI](READOUT_CLI.md) fits the paired heads. See also
+[gradient diagnostics](READOUT_DIAGNOSTICS.md) and [interventions](INTERVENTION_CLI.md).
+For the original per-method diagnostic CSV and optimizer JSON, run
+
+```sh
+python3 -m downstream.intervention_tables diagnostics.csv optimizers.json
+```
+
+The CSV has set, method, epoch, task, recipe, seed and value fields. Only
+epoch 300 and seed 0 are used. The JSON contains tasks, then ade, nyu
+and ssv2, then grid10, then a methods list of method and values records.
+The values map uses the same task-prefixed recipe names as the training
+reports. This export includes the final LayerNorm controls and is a separate
+input from a single training run. Missing methods are errors. Only the
+LayerNorm controls exclude CMC and SplitBrain. Use unrounded scores for
+both references and rank again on each eligible set.
+
+To compare all 35,960 four-method exclusions, call
+`downstream.intervention_tables.removal(raw, standard)` with two dictionaries
+keyed by all 32 method names. The full-clip and subset SSv2 comparisons
+require separate dictionaries. Using the unrounded 300-epoch exports gives
+0.96223 for ADE20K, 0.98632 for NYUv2, 0.91735 for all SSv2 clips and
+0.89984 for the SSv2 subset after removing the four named outliers.
