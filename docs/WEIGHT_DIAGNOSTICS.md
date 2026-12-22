@@ -33,3 +33,7 @@ extract descriptors from weights, construct canonical checkpoints, or estimate
 the null distribution, profile correlations or jackknife uncertainty.
 
 For the files included in the earlier portable release, see the [package scope](SUBMISSION_SCOPE.md).
+
+For extraction, canonicalization and profile correlations use
+[weight features](WEIGHT_FEATURES.md). See also
+[paired jackknife estimates](WEIGHT_UNCERTAINTY.md).

@@ -12,6 +12,24 @@ The inputs below are study results at reported precision and aggregate inputs
 for the prediction experiment. The commands recompute comparisons from these
 inputs. They do not download models, train networks or infer missing scores.
 
+## Training and analysis
+
+- [Train from frozen features](READOUT_CLI.md) for SSv2, ADE20K, NYUv2
+  or a cached ImageNet comparison. Use the [intervention CLI](INTERVENTION_CLI.md)
+  for Adam, AdamW and SGD. These are separate from end-to-end training.
+- [Feature statistics and gradient ratios](READOUT_DIAGNOSTICS.md) and
+  [final LayerNorm controls](NORM_CONTROLS.md) cover the appendix measurements.
+- [Extract checkpoint descriptors and canonicalize weights](WEIGHT_FEATURES.md)
+  before comparing representations. Use [paired uncertainty](WEIGHT_UNCERTAINTY.md)
+  to estimate the standard error of differences.
+- [Recalculated Tables 43–45](arxiv54/interventions.csv) give six selected
+  scores and two correlations per condition. Of 624 entries, 622 match at
+  printed precision. In Table 44 the NYUv2 raw-reference correlation for a
+  dense shift of 30 is 0.91 (manuscript 0.92). For the SGD dense shift of
+  10 it is 0.97 (manuscript 0.98). The experiment export and generated
+  source table agree with the recalculation. The reason for the two
+  manuscript differences is unresolved.
+
 ## Results and inputs
 
 - **Figures 1 and 2.** The [ASIS table](arxiv54/asis.csv) includes LeNet-5.
