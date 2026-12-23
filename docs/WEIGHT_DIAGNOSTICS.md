@@ -28,9 +28,11 @@ scale. For Table 49 call `neighbour_rates(embeddings, runs, epochs)` separately
 for each encoder size and each checkpoint variant. Passing epochs selects
 cosine distance and reports both same-epoch and own-run rates.
 
-These calculations require aligned inputs supplied separately. They do not
-extract descriptors from weights, construct canonical checkpoints, or estimate
-the null distribution, profile correlations or jackknife uncertainty.
+The [checkpoint report](CHECKPOINT_REPORT.md) runs these calculations on
+aligned inputs supplied separately. It adds the 300-epoch comparisons,
+method-level jackknife refits and an optional Gaussian simulation. All
+observed rows matched the revised tables at printed precision. The
+original simulation seed was unavailable.
 
 For the files included in the earlier portable release, see the [package scope](SUBMISSION_SCOPE.md).
 

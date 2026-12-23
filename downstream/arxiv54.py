@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import math
+import statistics
 from collections import Counter
 from pathlib import Path
 
@@ -119,6 +120,90 @@ def geometry(root):
     return report
 
 
+# Metric columns are in the order used by Table 30.
+_SCALE = ("DINOv3-B", "DINOv3-L", "DINOv3-H", "DINOv3-7B")
+_METRICS = {
+    "ImageNet-1K": ("imagenet_top1", "imagenet_top5"),
+    "COCO": ("coco_ap",),
+    "ADE20K": ("ade20k_miou", "ade20k_pacc"),
+    "NYUv2": ("nyuv2_rmse", "nyuv2_absrel"),
+    "SSv2": ("ssv2_top1", "ssv2_top5"),
+}
+
+
+def _check_estimate(row, samples, precision):
+    mean = statistics.mean(samples)
+    deviation = statistics.stdev(samples)
+    expected = row["mean"], row["std"]
+    actual = (f"{mean:.{precision}f}", f"{deviation:.{precision}f}")
+    if actual != expected:
+        raise ValueError(f"Probe results differ: {row} versus {actual}")
+
+
+def _verify_probes(root, unified):
+    cells = {(r["model"], r["task"], r["method"]): r for r in unified
+             if r["method"] in ("LP", "AP")}
+    groups = {key: {} for key in cells}
+    for model in _SCALE:
+        for task in _METRICS:
+            groups.setdefault((model, task, "LP"), {})
+
+    trials = _rows(root, "probe_trials", 195)
+    for trial in trials:
+        model, task, method, seed = (trial[k] for k in ("model", "task", "method", "seed"))
+        group = groups.get((model, task, method))
+        if group is None or seed not in ("0", "1", "2") or seed in group:
+            raise ValueError(f"Unexpected or repeated probe run: {trial}")
+        if task == "NYUv2":
+            pixels = int(trial["valid_pixels"])
+            if pixels <= 0 or trial["score"]:
+                raise ValueError("Depth requires pooled squared error and a valid pixel count")
+            score = math.sqrt(float(trial["squared_error"]) / pixels)
+        else:
+            if trial["squared_error"] or trial["valid_pixels"]:
+                raise ValueError("Depth statistics in a non-depth run")
+            score = float(trial["score"])
+        secondary = trial["secondary"]
+        scaled = model in _SCALE and method == "LP" and task != "COCO"
+        if bool(secondary) != scaled:
+            raise ValueError(f"Incorrect secondary metric for {trial}")
+        values = (score, float(secondary)) if scaled else (score,)
+        if not all(math.isfinite(v) and v >= 0 for v in values):
+            raise ValueError("Invalid probe score")
+        group[seed] = values
+
+    scaling = _rows(root, "scaling", 36)
+    by_metric = {(r["model"], r["metric"]): r for r in scaling}
+    for key, group in groups.items():
+        model, task, method = key
+        precision = 3 if task == "NYUv2" else 2
+        if key in cells:
+            _check_estimate(cells[key], [v[0] for v in group.values()], precision)
+        if model in _SCALE and method == "LP":
+            for i, metric in enumerate(_METRICS[task]):
+                row = by_metric.get((model, metric))
+                if row is None:
+                    raise ValueError(f"Missing scaling result for {model} {metric}")
+                _check_estimate(row, [v[i] for v in group.values()], precision)
+    adaptations = _rows(root, "adaptation_trials", 105)
+    adapted = {(r["model"], r["task"], r["method"]): r for r in unified
+               if r["method"] in ("LoRA", "DPT")}
+    runs = {key: {} for key in adapted}
+    for row in adaptations:
+        key = row["model"], row["task"], row["method"]
+        seed = row["seed"]
+        value = float(row["score"])
+        if (key not in runs or seed not in ("0", "1", "2") or seed in runs[key]
+                or not 0 <= value < math.inf):
+            raise ValueError(f"Unexpected or repeated adaptation trial: {row}")
+        runs[key][seed] = value
+    for key, item in adapted.items():
+        _check_estimate(item, list(runs[key].values()), 3 if key[1] == "NYUv2" else 2)
+    return {"probe_runs": len(trials), "adaptation_runs": len(adaptations),
+            "verified_figure3_cells": len(cells) + len(adapted),
+            "verified_probe_cells": {"figure3": len(cells), "table30": len(scaling)}}
+
+
 def summary(root):
     unified = _rows(root, "unified", 85)
     expected = {(model, task, track) for model in MODELS
@@ -134,7 +219,7 @@ def summary(root):
     correct = float(lp["ssv2"]) * 5
     if not correct.is_integer() or not 0 <= correct <= 500:
         raise ValueError("Invalid matched subset score")
-    return {"first": ranking(root)[0], "unified_cells": len(unified),
+    return {**_verify_probes(root, unified), "first": ranking(root)[0], "unified_cells": len(unified),
             "extended_wins": extended(root)[1], "ssv2_lp_correct": int(correct)}
 
 

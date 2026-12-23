@@ -60,11 +60,43 @@ inputs. They do not download models, train networks or infer missing scores.
   Compare the held-out Spearman correlations with image agreement alone
   and with both image and patch agreement. On ADE20K these round to
   0.15 and 0.73. The command reports fitted angles before display rotation.
-- **Table 30.** The [scaling results](arxiv54/scaling.csv) are reference
-  measurements. The command does not refit a scaling law.
+  Run `python3 -m downstream.agreement_plane` for [Figure 7 and Appendix
+  D.2](AGREEMENT_PLANE.md), using [additional observations](arxiv54/plane_dense.csv),
+  [candidate patch agreements](arxiv54/plane_candidates.csv) and
+  [position-centered agreements](arxiv54/plane_centered.csv).
+- **Table 30 and Figure 3 probes.** The default command checks all 36
+  [scaling results](arxiv54/scaling.csv) and 50 LP/AP cells from the
+  [195 probe trials](arxiv54/probe_trials.csv). Five DINOv3-7B LP results
+  occur in both comparisons. It does not refit a scaling law.
 - **Weight-space analysis.** See [parameter transformations and
   measurements](WEIGHT_SPACE.md) for the inputs required to analyze
-  existing embeddings and probe outputs. See [checkpoint comparisons](WEIGHT_DIAGNOSTICS.md) for Tables 47–49.
+  existing embeddings and probe outputs. See [checkpoint reports](CHECKPOINT_REPORT.md)
+  for Tables 46–49 and [five-epoch fine-tuning](WEIGHT_SPACE.md)
+  for Table 50.
+
+## Recompute the probe tables
+
+Each model, task and probe has seeds 0, 1 and 2. The trial table uses the
+revised SSv2 runs for V-JEPA 2.1-g and the repeated ImageNet seed 1 for
+DINOv3-L and H. For example, the earlier three SSv2 attentive trials
+average 70.72%, while the revised trials give 70.92%. These inputs
+reproduce the printed values. The choice between identical rounded
+aggregates cannot be inferred from the manuscript alone.
+
+The primary scores are ImageNet and SSv2 top-1, COCO box AP and ADE20K
+mIoU, all on a 0–100 scale. For NYUv2, divide summed squared error by
+valid pixel count **within each seed**, then take the square root.
+The secondary column for scaling holds top-5 accuracy, pixel accuracy
+or absolute relative error as applicable. Compare the arithmetic mean
+and sample standard deviation with the paper after rounding to three
+decimal places for depth and two otherwise. A repeated seed or a
+difference raises an error. For the other 35 cells the same command compares
+the [105 LoRA and DPT trials](arxiv54/adaptation_trials.csv) with
+the reported estimates. Use box AP for detection and unaligned RMSE
+in meters for depth. The DINOv3-7B LoRA results use the shortened
+50-epoch ImageNet and 24-epoch SSv2 schedules. Together the two
+files cover all 85 Figure 3 cells. Table 30 adds 45 trials to the
+255 used in Figure 3.
 
 ## Scope
 

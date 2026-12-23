@@ -79,18 +79,23 @@ def nested_pairs(descriptors, scores):
 
 def summary_rates(balance, function, runs):
     """Table 48 own-run rates from the two released split descriptor blocks."""
-    g, f = _matrix(balance), _matrix(function)
-    if g.shape != (72, 121) or f.shape != (72, 120):
-        raise ValueError("expected 72 checkpoints with 121 and 120 coordinates")
+    blocks = summary_blocks(balance, function)
     _, counts = np.unique(runs, return_counts=True)
     if len(counts) != 24 or not (counts == 3).all():
         raise ValueError("expected three checkpoints per method")
+    return {name: neighbour_rates(x, runs)["own_run"] for name, x in blocks.items()}
+
+
+def summary_blocks(balance, function):
+    """Split the 72 rows into the five observed descriptor sets of Table 48."""
+    g, f = _matrix(balance), _matrix(function)
+    if g.shape != (72, 121) or f.shape != (72, 120):
+        raise ValueError("expected 72 checkpoints with 121 and 120 coordinates")
     ranks = f.reshape(72, 12, 10)[:, :, [2, 4, 6, 8]]
-    blocks = {
+    return {
         "balance": g,
         "function": f,
         "combined": np.column_stack((g, f)),
         "mean_log_effective_rank": ranks.mean(axis=(1, 2))[:, None],
         "residual": g[:, :1],
     }
-    return {name: neighbour_rates(x, runs)["own_run"] for name, x in blocks.items()}

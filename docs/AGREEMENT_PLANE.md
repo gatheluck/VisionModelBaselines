@@ -1,0 +1,82 @@
+# Figure 7 and Appendix D.2
+
+See the [package scope](SUBMISSION_SCOPE.md) and the [revised analysis guide](ARXIV_54.md).
+From the repository root, run `python3 -m downstream.agreement_plane` with NumPy.
+It prints JSON for the fixed references, reference selection and reference-free
+analysis. It reads aggregate observations and requires no checkpoints or images.
+
+## Reading the results
+
+The horizontal coordinate compares pooled features to DINOv3-7B on 10,000
+ImageNet-1K validation images. The vertical coordinate compares 7 × 7 spatial
+features to π³ (Pi3X weights) on 2,000 of those images. Their Spearman
+correlation over 105 models is 0.0345. The displayed arrows and fold ranges
+share a rotation of −3.395 degrees to place ImageNet-1K at zero. The points
+stay in their original coordinates.
+
+| Task | Display angle | Image only | Image and patch | Both, ranks in training families |
+| --- | ---: | ---: | ---: | ---: |
+| ImageNet-1K | 0° | 0.90 | 0.89 | 0.87 |
+| SSv2 | 15° | 0.67 | 0.70 | 0.67 |
+| COCO | 44° | 0.29 | 0.54 | 0.55 |
+| ADE20K | 57° | 0.15 | 0.73 | 0.75 |
+| NYUv2 | 73° | −0.12 | 0.73 | 0.78 |
+
+Each correlation compares pooled predictions across seven held-out families
+with observed task ranks. Lower NYUv2 RMSE gets a higher rank. The first
+two correlations use ranks shared across folds. The last column ranks
+each training split separately. For a held-out value, count the training
+values below it (`b`) and equal to it (`e`). Its percentile is
+`(b + e/2 + 1/2) / (n_train + 1)`. The JSON also gives correlations within
+individual families with at least four members for the two dense tasks.
+The fold ranges describe refitted directions, not confidence intervals.
+
+## Inputs and reference selection
+
+- [Fixed coordinates and task scores](arxiv54/plane.csv) follow Table 31.
+  The two reference models are excluded. COCO omits the untrained detectors
+  for CaiT and HighwayNet, leaving 103 rows. Use these task scores for this
+  figure because 24 models use the separate protocol F.
+- [Additional observations](arxiv54/plane_dense.csv) give patch agreement
+  with π³ on 2,000 ADE20K and 1,449 NYUv2 images. Both rankings correlate
+  at 0.97 with the ImageNet-1K patch ranking. The final row adds π³ and
+  its image coordinate and scores for the 106-model analyses.
+- [Candidate patch agreements](arxiv54/plane_candidates.csv) compare 142
+  representations with the 106 models in column order. The `blocked` field
+  lists families that cannot use that row as a reference when held out.
+  The two additional CLIP candidates each belong to two families. RGB
+  blocks have no family. Candidate order breaks ties.
+- [Position-centered agreements](arxiv54/plane_centered.csv) cover the same
+  106 models. The centered and original matrices supply the reference-free
+  comparison.
+
+For Tables 32 and 33, each outer fold selects a patch reference by pooled
+prediction across its six training families. Exclude the candidate itself
+from training and rank within each training split at both levels. The
+selected references give 0.52 on ADE20K and 0.72 on NYUv2. The earlier
+`representation_reference` evaluator uses a different ranking convention.
+The reference-free comparison selects a matrix, distance transform and
+two to four principal coordinates within each outer training split. It
+gives 0.66 and 0.56 respectively.
+
+## Starting with features
+
+For pooled image features, use `nearest_neighbors(features, search_k=20)`
+from `downstream.representation_neighbors` for each model, followed by
+`agreement_matrix` on the resulting list. This retains the first ten cosine
+neighbors after excluding the query. For spatial maps, use PyTorch and
+pass aligned, already pooled tensors in image, channel, row, column order.
+This small example checks that two identical grids give agreement one.
+
+```sh
+python3 -c 'import torch; from downstream.agreement_plane import patch_agreement; x = torch.randn(3, 8, 7, 7); print(patch_agreement([x, x])[0, 1])'
+```
+
+The search excludes every patch of the query image. With
+`center_positions=True`, subtract the per-position mean across images
+after normalization and normalize again. Exclude zero vectors from each
+model's search and average the shared fraction of ten neighbors only over
+queries valid in both models. Reindex neighbors to the original grid before
+comparing them. Exact ties can depend on the backend and on the removal of
+zero rows. The example checks the calculation on synthetic inputs. The
+release does not include the original feature tensors or repeat extraction.
