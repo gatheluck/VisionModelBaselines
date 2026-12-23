@@ -134,8 +134,8 @@ def alignment(state):
     return torch.stack(results)
 
 
-def compare(descriptors, scores, *, distances, draws=10000, seed=20261219):
-    """Standardized leave-pair-out ridge and a one-sided method permutation test."""
+def compare(descriptors, scores, *, distances, draws=10000, seed=20261219, scaling="global"):
+    """Leave-pair-out ridge and a one-sided method permutation test."""
     import numpy as np
 
     from downstream.representation_plane import percentile_rank
@@ -149,18 +149,23 @@ def compare(descriptors, scores, *, distances, draws=10000, seed=20261219):
         raise ValueError("Expected symmetric method distances with a zero diagonal")
     if not isinstance(draws, int) or draws < 1:
         raise ValueError("Expected positive permutation count")
-    x, _ = _normalize(features, features)
+    if scaling not in ("global", "raw", "fold"):
+        raise ValueError("Expected global, raw or fold scaling")
+    x = _normalize(features, features)[0] if scaling == "global" else features
     pairs = np.triu_indices(n, 1)
     votes = []
     for i, j in zip(*pairs):
         keep = np.delete(np.arange(n), [i, j])
-        a = x[keep] - x[keep].mean(0)
+        train_x, query = x[keep], x[[i, j]]
+        if scaling == "fold":
+            train_x, query = _normalize(train_x, query)
+        a = train_x - train_x.mean(0)
         kernel = a @ a.T
         penalty = kernel.trace() / len(keep)
         train = tasks[keep]
         if penalty:
             coef = np.linalg.solve(kernel + penalty * np.eye(len(keep)), train - train.mean(0))
-            predicted = (x[i] - x[j]) @ a.T @ coef
+            predicted = (query[0] - query[1]) @ a.T @ coef
         else:
             predicted = np.zeros(4)
         truth = tasks[i] - tasks[j]

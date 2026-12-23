@@ -98,6 +98,36 @@ def video_context(model, tokens):
     return tokens.mean(dim=2)
 
 
+def detector_learned(losses, precision):
+    """Appendix D: use the best later epoch and a strict one percent cutoff."""
+    from decimal import Decimal, InvalidOperation
+
+    rounded = precision in ("0.0001", "sampled-step mean")
+    if len(losses) != 12 or not rounded and precision not in ("interval", "record"):
+        raise ValueError("Expected twelve detector losses with known precision")
+    try:
+        values = [Decimal(str(x)) for x in losses]
+    except InvalidOperation as exc:
+        raise ValueError("Malformed detector loss") from exc
+    if any(not v.is_finite() or v < 0 for v in values) or values[0] == 0:
+        raise ValueError("Invalid detector loss")
+    margin = values[0] * Decimal(".99") - min(values[1:])
+    if rounded and abs(margin) <= Decimal(".0000995"):
+        raise ValueError("Insufficient precision to decide detector inclusion")
+    return margin > 0
+
+
+def detector_mask(root):
+    decisions = {}
+    for row in _rows(root, "plane_coco_losses", 105):
+        model = row["model"]
+        if not model or model in decisions:
+            raise ValueError("Expected unique detector identities")
+        decisions[model] = detector_learned(
+            [row[f"epoch{i}"] for i in range(1, 13)], row["precision"])
+    return decisions
+
+
 def geometry(root):
     """Fit the fixed references in Figure 7 with one family held out at a time."""
     from downstream.representation_plane import fit_task
@@ -110,9 +140,13 @@ def geometry(root):
     y = [float(r["patch_agreement"]) for r in rows]
     if not all(0 <= a <= 1 for a in x + y):
         raise ValueError("Agreement outside [0, 1]")
+    decisions = detector_mask(root)
+    if set(decisions) != {row["model"] for row in rows}:
+        raise ValueError("Detector histories do not match the population")
+    failed = {model for model, learned in decisions.items() if not learned}
     report = {}
     for task in TASKS:
-        excluded = {"CaiT", "HighwayNet"} if task == "coco" else set()
+        excluded = failed if task == "coco" else set()
         if {r["model"] for r in rows if not r[task]} != excluded:
             raise ValueError(f"Unexpected missing scores for {task}")
         report[task] = fit_task(x, y, [float(r[task] or "nan") for r in rows], families,
