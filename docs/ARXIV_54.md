@@ -61,6 +61,9 @@ inputs. They do not download models, train networks or infer missing scores.
   Compare the held-out Spearman correlations with image agreement alone
   and with both image and patch agreement. On ADE20K these round to
   0.15 and 0.73. The command reports fitted angles before display rotation.
+  The [12 detector losses per model](arxiv54/plane_coco_losses.csv)
+  determine inclusion for COCO. The best loss in epochs 2–12 must be
+  strictly below 99% of epoch 1. Two of 105 models miss this cutoff.
   Run `python3 -m downstream.agreement_plane` for [Figure 7 and Appendix
   D.2](AGREEMENT_PLANE.md), using [additional observations](arxiv54/plane_dense.csv),
   [candidate patch agreements](arxiv54/plane_candidates.csv) and
@@ -68,7 +71,10 @@ inputs. They do not download models, train networks or infer missing scores.
 - **Table 30 and Figure 3 probes.** The default command checks all 36
   [scaling results](arxiv54/scaling.csv) and 50 LP/AP cells from the
   [195 probe trials](arxiv54/probe_trials.csv). Five DINOv3-7B LP results
-  occur in both comparisons. It does not refit a scaling law.
+  occur in both comparisons. To recreate [Figure 17](arxiv54/scaling.svg), run
+  `python3 -m downstream.scaling_plot > scaling.svg`. It plots the
+  five primary metrics from the checked rows. Error bars show sample
+  standard deviations. This does not fit a scaling law or rerun training.
 - **Weight-space analysis.** See [parameter transformations and
   measurements](WEIGHT_SPACE.md) for the inputs required to analyze
   existing embeddings and probe outputs. See [checkpoint reports](CHECKPOINT_REPORT.md)
@@ -98,6 +104,13 @@ in meters for depth. The DINOv3-7B LoRA results use the shortened
 50-epoch ImageNet and 24-epoch SSv2 schedules. Together the two
 files cover all 85 Figure 3 cells. Table 30 adds 45 trials to the
 255 used in Figure 3.
+
+## Weight and model-size controls
+
+See [Appendix H checkpoint comparisons](CHECKPOINT_CONTROLS.md) for input
+arrays, transformations and discrepancies. For H.14 use the
+[104 model summaries](arxiv54/plane_ranks.csv) and the
+[family holdouts](AGREEMENT_PLANE.md#model-size-in-appendix-h14).
 
 ## Scope
 

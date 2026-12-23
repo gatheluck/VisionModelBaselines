@@ -156,11 +156,16 @@ def nested(root=DATA):
         raise ValueError("unique patch candidates must include every model")
     if [r["model"] for r in centered] != models:
         raise ValueError("centered rows must follow population order")
-    memberships = dict(zip(models, families))
+    memberships = {model: {family} for model, family in zip(models, families)}
+    memberships.update({"CLIP ViT-B/32": {"vssl", "vlm"},
+                        "CLIP (ImageNet label-text adaptation)": {"vssl", "vlm"},
+                        "DINOv3-7B": {"vssl"}, "RGB blocks": set()})
+    extra = set(names) - set(memberships)
+    if len(extra) != 32 or not all(name.startswith("CTRL ") for name in extra):
+        raise ValueError("Expected the 32 CTRL candidates")
     for row in candidates:
-        name = row["model"]
         blocks = set(row["blocked"].split("|")) if row["blocked"] else set()
-        if not blocks <= set(families) or (name in memberships and blocks != {memberships[name]}):
+        if blocks != memberships.get(row["model"], {"vssl"}):
             raise ValueError("incorrect candidate family")
     raw = _matrix(candidates, models)
     subset = raw[[names.index(m) for m in models]]

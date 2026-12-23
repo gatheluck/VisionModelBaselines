@@ -80,3 +80,24 @@ queries valid in both models. Reindex neighbors to the original grid before
 comparing them. Exact ties can depend on the backend and on the removal of
 zero rows. The example checks the calculation on synthetic inputs. The
 release does not include the original feature tensors or repeat extraction.
+
+## Model size in Appendix H.14
+
+Run `python3 -m downstream.parameter_plane` with NumPy. The
+[model summaries](arxiv54/plane_ranks.csv) cover 104 models. LeNet-5 lacks
+a qualifying matrix with both dimensions at least 32. COCO uses 102 models
+after the detector check. Hold out one family at a time. Global ranks use the
+whole eligible population. Local ranks use only the training families as
+references. Rank parameter counts directly since taking logs preserves order.
+
+Adding size changes global Spearman correlation from 0.721 to 0.846 for
+ADE20K and 0.717 to 0.805 for NYUv2. Local results are 0.744 to 0.878 and
+0.772 to 0.813. On NYUv2 the global change is −0.014 without supervised
+models, +0.002 without visual self-supervision and −0.186 without both.
+
+The two additional columns average log rank divided by dimension in the
+form `mean(log(rank / min(rows, columns)))` over eligible matrices.
+Stable rank uses squared Frobenius norm divided by squared spectral norm.
+Effective rank uses the exponential of entropy of normalized singular values,
+following H.11. This is a sensitivity check across 9,788 matrices. The exact
+H.14 effective-rank convention and power-law fits remain unverified.
