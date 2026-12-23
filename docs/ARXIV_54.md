@@ -105,12 +105,42 @@ in meters for depth. The DINOv3-7B LoRA results use the shortened
 files cover all 85 Figure 3 cells. Table 30 adds 45 trials to the
 255 used in Figure 3.
 
+## Table 30 frozen backbones and depth scores
+
+For DINOv3-B, L and H+ (H in the table), use the following backbone object
+in a frozen Basic Five component configuration. Supply a local Transformers
+checkpoint directory. No download is performed.
+
+```json
+{"kind":"dinov3_scale","arch":"released","encoder":"/path/to/local/model","img_size":224,"patch_size":16}
+```
+
+Width, depth and head count must be 768/12/12, 1024/24/16 or 1280/32/20.
+The last variant requires a gated MLP. All three use four register tokens.
+Keep the existing 7B provider for the largest model. Use profile
+`capture_basic5_components`, adaptation `frozen` and the native COCO detector.
+Explicit dense execution uses the revised COCO gradient clipping rule.
+The integration covers component readouts. It does not establish equivalence
+to the original distributed training or confirm checkpoint identity by shape.
+
+For NYUv2, run `python3 -m downstream.nyuv2 --config config.json --out run`
+with that component profile. In `results.json`, use `revision_depth.pooled`
+for the revised RMSE. The existing `final.rmse` averages batch metrics.
+The additional summary counts images, valid images and pixels, sums squared
+errors in double precision and reports the mean of per-image RMSE values.
+An empty mask contributes only to image count. Check 654 valid test images
+and 32,815,104 pixels at 224 × 224 for comparison with the 39 probe trials.
+
 ## Weight and model-size controls
 
 See [Appendix H checkpoint comparisons](CHECKPOINT_CONTROLS.md) for input
 arrays, transformations and discrepancies. For H.14 use the
 [104 model summaries](arxiv54/plane_ranks.csv) and the
 [family holdouts](AGREEMENT_PLANE.md#model-size-in-appendix-h14).
+
+Run `python3 -m downstream.feature_invariance` to compare the
+[transformed image coordinates](arxiv54/plane_invariant.csv) with the fixed
+patch coordinate. See [tie handling](AGREEMENT_PLANE.md#feature-transformations-in-appendix-h14).
 
 ## Scope
 

@@ -5,6 +5,27 @@ import unittest
 
 @unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy required")
 class CheckpointControls(unittest.TestCase):
+    def test_compression(self):
+        import numpy as np
+        from downstream import checkpoint_controls as c
+        self.assertTrue(hasattr(c, "compression"))
+        vectors = np.random.default_rng(753).normal(size=(4, 3, 10))
+        alt = np.random.default_rng(45).normal(size=(4, 3, 10))
+        def distances(x):
+            a = x / np.linalg.norm(x, axis=-1, keepdims=True)
+            return 1 - (a[:, 0]*a[:, 2]).sum(1)
+        before, after = distances(vectors), distances(alt)
+        stats = c.compression(vectors, alt)
+        self.assertAlmostEqual(stats["ratio_of_medians"], np.median(before) / np.median(after))
+        self.assertAlmostEqual(stats["median_of_ratios"], np.median(before / after))
+        self.assertAlmostEqual(stats["lower_middle_ratio"], sorted(before)[1] / sorted(after)[1])
+        self.assertAlmostEqual(stats["upper_middle_ratio"], sorted(before)[2] / sorted(after)[2])
+        with self.assertRaises(ValueError):
+            c.compression(vectors, alt[:-1])
+        alt[0, 2] = alt[0, 0]
+        with self.assertRaises(ValueError):
+            c.compression(vectors, alt)
+
     def test_geometry(self):
         import numpy as np
         from downstream import checkpoint_controls as c

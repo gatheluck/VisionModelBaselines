@@ -210,8 +210,8 @@
     {
       "label": "nyuv2 post-validation RNG boundary",
       "file": "downstream/nyuv2.py",
-      "old": "        metrics = dense_distributed.call(context, lambda: evaluate(model, val_loader, device, profile=profile), leader=True)\n        if continuation is not None:\n            continuation.save(epoch + 1)",
-      "new": "        if continuation is not None:\n            continuation.save(epoch + 1)\n        metrics = dense_distributed.call(context, lambda: evaluate(model, val_loader, device, profile=profile), leader=True)",
+      "old": "        metrics = dense_distributed.call(context, lambda: evaluate(model, val_loader, device, profile=profile, revision=captured), leader=True)\n        if continuation is not None:\n            continuation.save(epoch + 1)",
+      "new": "        if continuation is not None:\n            continuation.save(epoch + 1)\n        metrics = dense_distributed.call(context, lambda: evaluate(model, val_loader, device, profile=profile, revision=captured), leader=True)",
       "tests": [
         "tests.test_dense_continuation.Continuation.test_all_three_tasks_and_adaptations_resume_exactly"
       ]

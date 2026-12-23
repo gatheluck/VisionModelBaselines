@@ -101,3 +101,33 @@ Stable rank uses squared Frobenius norm divided by squared spectral norm.
 Effective rank uses the exponential of entropy of normalized singular values,
 following H.11. This is a sensitivity check across 9,788 matrices. The exact
 H.14 effective-rank convention and power-law fits remain unverified.
+
+## Feature transformations in Appendix H.14
+
+Run `python3 -m downstream.feature_invariance` with NumPy to recompute the
+four variants for five tasks. The [three additional coordinates](arxiv54/plane_invariant.csv)
+follow the 105 rows of the main plane. The patch coordinate remains fixed.
+The two failed COCO detectors are omitted before ranking. The same order of
+task directions holds in all four variants.
+
+To measure a new coordinate, call `measure(features, reference, labels, kind)`
+from that module with PyTorch. Supply the same 10,000 images in the same order
+in two float32 feature matrices and a matching int64 ImageNet label vector.
+The two widths may differ. Fit each transform separately. Use `raw`, `center`,
+`standard` or `whiten`. Standardization drops channels at or below one
+millionth of the largest sample standard deviation. Whitening floors covariance
+eigenvalues at one percent of their mean. Normalize rows, exclude self,
+measure overlap among ten neighbors and compute accuracy by voting among
+twenty. Positive similarity contributes a small tie breaker. The default
+uses a full similarity matrix as in the source. Passing a smaller
+`chunk_size` reduces memory and can affect neighbors at numerical ties.
+
+The local rank fit uses integer midranks and rational predictions for the
+one- and two-coordinate fits. This keeps exactly equal predictions tied
+before computing Spearman correlation. The maximum changes for the image
+coordinate and both coordinates are 0.06769 and 0.05913 globally, 0.09714
+and 0.05035 locally. For whitened COCO the ordinary least-squares calculation
+can split four groups of tied predictions at about 1.1e−16. The report
+retains `float_local_xy` for comparison. The observed floating-point change
+of 0.05206 depends on the numerical environment. The exact result satisfies
+the draft bound of 0.051. The source notes' 0.050030 is still unconfirmed.

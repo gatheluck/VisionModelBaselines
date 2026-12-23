@@ -31,6 +31,7 @@ from typing import cast
 
 import h5py
 import numpy as np
+import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -341,10 +342,12 @@ def masked_l1(pred, target, valid):
 
 
 @torch.no_grad()
-def evaluate(model, loader, device, *, profile="legacy") -> dict:
+def evaluate(model, loader, device, *, profile="legacy", revision=False) -> dict:
     model.eval()
     sq_sum = abs_rel_sum = 0.0
     count = 0
+    images = valid_images = 0
+    image_sum = 0.0
     batch_metrics = []
     for image, depth, valid in loader:
         image, depth = image.to(device), depth.to(device)
@@ -352,6 +355,18 @@ def evaluate(model, loader, device, *, profile="legacy") -> dict:
         mask = (valid.to(device) > 0) & torch.isfinite(depth) & (depth > 0)
         if profile == CAPTURE_PROFILE:
             mask = mask & (depth >= 0.1) & (depth <= 10.0)
+        if revision and profile == CAPTURE_PROFILE:
+            if pred.shape != depth.shape or valid.shape != depth.shape:
+                raise ValueError("Expected matched depth grids")
+            # Sum one image at a time in evaluation order, including partial batches.
+            images += len(depth)
+            for estimate, actual, keep in zip(pred, depth, mask):
+                residual = estimate[keep].double() - actual[keep].double()
+                if residual.numel():
+                    squared = residual.square().sum().item()
+                    sq_sum += squared
+                    valid_images += 1
+                    image_sum += math.sqrt(squared / residual.numel())
         if not mask.any():
             continue
         if profile == CAPTURE_PROFILE:
@@ -368,8 +383,14 @@ def evaluate(model, loader, device, *, profile="legacy") -> dict:
     if count == 0:
         raise RuntimeError("empty NYUv2 evaluation or no valid pixels")
     if profile == CAPTURE_PROFILE:
-        return {**{k: sum(m[k] for m in batch_metrics) / len(batch_metrics)
+        result = {**{k: sum(m[k] for m in batch_metrics) / len(batch_metrics)
                    for k in batch_metrics[0]}, "valid_pixels": count}
+        if revision:
+            result["revision_depth"] = dict(images=images, valid_images=valid_images,
+                                       valid_pixels=count, squared_error=sq_sum,
+                                       per_image=image_sum / valid_images,
+                                       pooled=math.sqrt(sq_sum / count))
+        return result
     return {"rmse": (sq_sum / count) ** 0.5,
             "abs_rel": abs_rel_sum / count, "valid_pixels": count}
 
@@ -468,14 +489,14 @@ def run(cfg: dict, out: Path, device_override: str | None = None, *, context=Non
                 optimizer.step()
                 if scheduler is not None:
                     scheduler.step()
-        metrics = dense_distributed.call(context, lambda: evaluate(model, val_loader, device, profile=profile), leader=True)
+        metrics = dense_distributed.call(context, lambda: evaluate(model, val_loader, device, profile=profile, revision=captured), leader=True)
         if continuation is not None:
             continuation.save(epoch + 1)
         print(f"[{epoch + 1}/{epochs}] rmse={metrics['rmse']:.4f} "
               f"abs_rel={metrics['abs_rel']:.4f}")
 
     if continuation is not None and continuation.start_epoch == epochs:
-        metrics = dense_distributed.call(context, lambda: evaluate(model, val_loader, device, profile=profile), leader=True)
+        metrics = dense_distributed.call(context, lambda: evaluate(model, val_loader, device, profile=profile, revision=captured), leader=True)
 
     def finish():
         raw = {"rmse": float(metrics["rmse"]), "abs_rel": float(metrics["abs_rel"]),
@@ -492,6 +513,7 @@ def run(cfg: dict, out: Path, device_override: str | None = None, *, context=Non
                         "profile": profile, "adaptation": adaptation, "reader_profile": cfg.get("reader_profile"), "canonical_eligible": False,
                         "training_color_jitter": train_ds.color_jitter,
                         "split_sha256": contract.sha256_file(split_path) if captured else None,
+                        **({"revision_depth": metrics["revision_depth"]} if captured else {}),
                         "metric_aggregation": "batch_mean" if captured else "global_valid_pixels",
                         "split": ("official splits.mat IDs" if captured else
                                   "labelled: first 795 train / remaining val (full); "
