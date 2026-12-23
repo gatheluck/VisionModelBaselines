@@ -74,8 +74,8 @@ six observed rows in Table 46, six in Table 47, five in Table 48 and nine
 in Table 49 agreed at the printed precision. These include the six
 concordance standard errors in Table 47 and the 18 standard errors in
 Table 49. This check starts after checkpoint training and encoding.
-It does not establish that rerunning Theta or the four task evaluations
-would produce the same inputs.
+See [Theta verification](THETA_REPLAY.md) for the independent extraction
+check. The four task evaluations were not repeated here.
 
 The optional Gaussian control draws 200 new panels of 72 × 121 independent
 standard normal coordinates. The original random seed was unavailable.

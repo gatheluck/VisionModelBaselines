@@ -26,6 +26,7 @@ def compare(raw, standard, scores):
 
 
 def tables(diagnostics, optimizers):
+    """Use standalone readouts for the first two rows and matched controls elsewhere."""
     observations = list(diagnostics)
     for task, prefix in (("ade", "A_truth"), ("nyu", "N_truth"), ("ssv2", "S_truth")):
         panel = {name: {} for name in DEFAULT + AFFINE + OPT}
@@ -42,10 +43,17 @@ def tables(diagnostics, optimizers):
             if not method or method in panel[name]:
                 raise ValueError("Missing or duplicate diagnostic method")
             panel[name][method] = float(row["value"])
+        # Appendix G pairs interventions with readouts at the same LayerNorm
+        # epsilon. The optimizer export contains both of these reference scores.
+        paired = {"raw": {}, "std": {}}
         for row in optimizers["tasks"][task]["grid10"]["methods"]:
             method = row["method"]
             if method in panel["sgd_raw"]:
                 raise ValueError("Duplicate optimizer result")
+            for arm, key in (("raw", prefix), ("std", prefix + "_std")):
+                if key not in row["values"]:
+                    raise ValueError(f"Missing paired readout {task} {method} {key}")
+                paired[arm][method] = float(row["values"][key])
             for name in OPT:
                 panel[name][method] = float(row["values"][prefix + "_" + name])
         expected = set(panel["raw"])
@@ -55,7 +63,8 @@ def tables(diagnostics, optimizers):
             eligible = expected - {"CMC", "SplitBrain"} if name in AFFINE else expected
             if eligible != scores.keys():
                 raise ValueError(f"Incomplete {task} {name} population")
-            a, b = compare(panel["raw"], panel["std"], scores)
+            references = panel if name in paired else paired
+            a, b = compare(references["raw"], references["std"], scores)
             yield [task, name, len(scores), f"{a:.2f}", f"{b:.2f}",
                    *(format(scores[m], ".3f" if task == "nyu" else ".2f") for m in DISPLAY)]
 
@@ -100,7 +109,8 @@ def removal(raw, standard):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("diagnostics", type=argparse.FileType("r", encoding="utf-8"))
-    parser.add_argument("optimizers", type=argparse.FileType("r", encoding="utf-8"))
+    parser.add_argument("optimizers", type=argparse.FileType("r", encoding="utf-8"),
+                        help="grid10 optimizer export including matched raw and standardized scores")
     args = parser.parse_args()
     rows = list(tables(csv.DictReader(args.diagnostics), json.load(args.optimizers)))
     writer = csv.writer(sys.stdout, lineterminator="\n")

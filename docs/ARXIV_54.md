@@ -23,12 +23,13 @@ inputs. They do not download models, train networks or infer missing scores.
   before comparing representations. Use [paired uncertainty](WEIGHT_UNCERTAINTY.md)
   to estimate the standard error of differences.
 - [Recalculated Tables 43–45](arxiv54/interventions.csv) give six selected
-  scores and two correlations per condition. Of 624 entries, 622 match at
-  printed precision. In Table 44 the NYUv2 raw-reference correlation for a
-  dense shift of 30 is 0.91 (manuscript 0.92). For the SGD dense shift of
-  10 it is 0.97 (manuscript 0.98). The experiment export and generated
-  source table agree with the recalculation. The reason for the two
-  manuscript differences is unresolved.
+  scores and two correlations per condition. All 624 match at printed precision.
+  For Table 44 the raw and SGD correlations on NYUv2 at dense shifts
+  30 and 10 are 0.92 and 0.98. Compare interventions against their own
+  raw reference with matching LayerNorm epsilon (1e-6). The standalone
+  readout rows use 1e-5 for VAE, Colorization and Rotation.
+- [Theta extraction and rescaling](THETA_REPLAY.md) covers the Table 2
+  queries and the original panel in Appendix H.
 
 ## Results and inputs
 

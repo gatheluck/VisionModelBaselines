@@ -70,6 +70,29 @@ def equalize(state, target_energy):
     return rescale(state, math.sqrt(target_energy / matrix_energy(state)))
 
 
+def epoch_predictions(x, panels):
+    """Fit on original runs only, querying each aligned panel in turn."""
+    import numpy as np
+
+    rows = x.reshape(len(x)*3, x.shape[-1])
+    runs, positions = divmod(np.arange(len(rows)), 3)
+    epochs = np.array([100, 200, 300])
+    predictions = np.empty(panels.shape[:-1])
+    for i in range(len(x)):
+        held_out = panels[:, i]
+        train = rows[runs != i]
+        center = train.mean(axis=0)
+        design = train - center
+        gram = design @ design.T
+        penalty = np.diag(gram).mean()
+        if penalty == 0:
+            raise ValueError("Constant training descriptors")
+        gram += np.eye(len(train)) * penalty
+        dual = np.linalg.solve(gram, epochs[positions[runs != i]] - 200)
+        predictions[:, i] = 200 + (held_out - center) @ (design.T @ dual)
+    return predictions
+
+
 def epoch_summary(panel):
     """Table 46: cosine neighbours and leave-one-run-out epoch predictions."""
     import numpy as np
@@ -87,18 +110,7 @@ def epoch_summary(panel):
     nearest = similarity.argmax(axis=1)
     runs, positions = divmod(np.arange(len(rows)), 3)
     epochs = np.array([100, 200, 300])
-    predictions = np.empty((len(x), 3))
-    for i, held_out in enumerate(x):
-        train = rows[runs != i]
-        center = train.mean(axis=0)
-        design = train - center
-        gram = design @ design.T
-        penalty = np.diag(gram).mean()
-        if penalty == 0:
-            raise ValueError("Constant training descriptors")
-        gram += np.eye(len(train)) * penalty
-        dual = np.linalg.solve(gram, epochs[positions[runs != i]] - 200)
-        predictions[i] = 200 + (held_out - center) @ (design.T @ dual)
+    predictions = epoch_predictions(x, x[None])[0]
     rounded = np.abs(predictions[:, :, None] - epochs).argmin(axis=2)
     return {
         "same_epoch": float(np.mean(positions[nearest] == positions)),
