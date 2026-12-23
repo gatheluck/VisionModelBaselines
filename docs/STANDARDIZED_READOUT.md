@@ -134,7 +134,8 @@ For the files included in the earlier portable release, see the [package scope](
 
 The [training CLI](READOUT_CLI.md) fits the paired heads. See also
 [gradient diagnostics](READOUT_DIAGNOSTICS.md) and [interventions](INTERVENTION_CLI.md).
-For the original per-method diagnostic CSV and optimizer JSON, run
+To rebuild [Tables 43–45](arxiv54/interventions.csv) from per-method
+exports, run
 
 ```sh
 python3 -m downstream.intervention_tables diagnostics.csv optimizers.json
@@ -143,11 +144,30 @@ python3 -m downstream.intervention_tables diagnostics.csv optimizers.json
 The CSV has set, method, epoch, task, recipe, seed and value fields. Only
 epoch 300 and seed 0 are used. The JSON contains tasks, then ade, nyu
 and ssv2, then grid10, then a methods list of method and values records.
-The values map uses the same task-prefixed recipe names as the training
-reports. This export includes the final LayerNorm controls and is a separate
-input from a single training run. Missing methods are errors. Only the
-LayerNorm controls exclude CMC and SplitBrain. Use unrounded scores for
-both references and rank again on each eligible set.
+Appendix G specifies two LayerNorm epsilon settings for VAE, Colorization
+and Rotation. Use the following inputs for those methods.
+
+- In `diagnostics.csv`, the raw and standardized Readout rows use 1e-5.
+  The remaining diagnostic scores, including the final LayerNorm controls,
+  use 1e-6.
+- In `optimizers.json`, use 1e-6 for both the optimizer interventions and
+  their paired AdamW raw and standardized references. Each method's
+  `values` map must include both references alongside the optimizer scores.
+  The keys are `A_truth` and `A_truth_std` for ADE20K, `N_truth` and
+  `N_truth_std` for NYUv2 and `S_truth` and `S_truth_std` for SSv2.
+
+Check epsilon in the feature extraction records. The aggregator cannot
+infer it from scores. Only the first two rows of each table use the CSV
+references. Every other row uses the paired JSON references, including
+the intervention scores supplied in the CSV. Missing methods are errors.
+Only the final LayerNorm controls exclude CMC and SplitBrain. Rank
+unrounded scores again on each eligible set.
+
+For example, on NYUv2 the raw-reference Spearman correlations for a dense
+shift of 30 and an SGD dense shift of 10 are 0.916056 and 0.976906.
+They print as 0.92 and 0.98 in Table 44. Mixing in the standalone
+references swaps Rotation with SeLa and VAE with Context Encoder in the
+raw ranking, giving 0.91 and 0.97 instead.
 
 To compare all 35,960 four-method exclusions, call
 `downstream.intervention_tables.removal(raw, standard)` with two dictionaries

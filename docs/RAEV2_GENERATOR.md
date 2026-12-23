@@ -39,13 +39,43 @@ to use the tokenizer encoder. For NYUv2 the published LP/AP RMSE
 uses squared errors pooled across valid pixels before the square
 root, not the mean of per-image RMSE values.
 
-The tests exercise the call sequence with lightweight components.
-We also compared the port with the study extractor on an H200 with
-PyTorch 2.5.1 and CUDA 12.4. Both used the same frozen weights. All
-12 comparisons matched element for element, including patch features
-from three ImageNet validation images before initializing the port.
-The video input repeated a single image for 16 frames. This checks
-batching and feature extraction only. Real video, downstream heads
-and full validation metrics remain unverified in this comparison.
+## Apply a trained task head
+
+Pass the initialized feature extractor above and a mapping of **trainable
+parameters only**. Extract these from a trusted checkpoint beforehand.
+Do not pass optimizer state, frozen weights, buffers or a resume bundle.
+
+```python
+import torch
+from downstream.raev2_probes import build_probe, load_head
+
+probe = build_probe(features, "ssv2", "AP")
+load_head(probe, head_tensors)
+probe = probe.to(clips.device).eval()
+with torch.inference_mode():
+    logits = probe(clips)
+```
+
+Use one extractor per probe. The methods are LP and AP. The task keys
+are `imagenet1k`, `ssv2`, `ade20k`, `nyuv2` and `coco`. The loader accepts
+the study parameter names or the module's own names. Missing, duplicate,
+extra, nonfinite, wrong-shape or wrong-dtype parameters fail before loading.
+For COCO, pass a list of RGB tensors in [0, 1] to the detector. It resizes
+to a short side of 800 with a maximum long side of 1333. The backbone
+produces a fixed grid. Anchor strides and region sampling use the padded
+batch height and width independently. Compare boxes in original image
+coordinates, including detection order, labels and scores.
+
+## Verification limits
+
+The first feature check used three validation images and a repeated frame.
+A second H200 comparison used three real inputs per task, including three
+distinct 16-frame clips, with LP and AP at seeds 0–2. The study and ported
+components shared frozen modules and input loading. All 90 outputs matched
+exactly, including 1,209 detections. This used a separate assembly script
+and final resume files alongside the selected results. Training-time hashes
+of those files were unavailable. The public builder and parameter loader
+were separately compared on synthetic inputs for all ten task/method pairs.
+These checks do not repeat training or compute full validation metrics.
 
 For the files included in the earlier portable release, see the [package scope](SUBMISSION_SCOPE.md).

@@ -1,7 +1,8 @@
 # Optimizer and feature interventions
 
 These table numbers refer to v54 and differ from the earlier submission.
-Use one fixed feature bank per method at 300 pretraining epochs. These
+Use a fixed feature bank per method and LayerNorm setting at 300 pretraining
+epochs. These
 commands train heads for the shift comparison in Table 36, the gradient
 measurement in Table 38 and a subset of Tables 43–45. No backbone is trained.
 
@@ -60,10 +61,19 @@ nonfinite loss or score. It does not reproduce failed-trial exclusion.
 metrics.json holds scores, selected rates, final held scores for SGD and
 gradient summaries for Adam. Its recipes field maps original experiment
 keys to scores for [table aggregation](../downstream/intervention_tables.py).
-Combine the Adam and SGD maps for a method's optimizer values. Use the
-AdamW map for diagnostic recipe and value columns. heads.pt stores selected states. statistics.pt
-stores the mean and population variance. For analysis across methods, use
-one report per method. This command omits final LayerNorm substitutions,
+Combine the Adam and SGD maps with AdamW raw and standardized scores
+from the same feature bank for each method. Use the AdamW map for
+diagnostic recipe and value columns. heads.pt stores selected states and
+statistics.pt stores the mean and population variance.
+
+For VAE, Colorization and Rotation, use backbone LayerNorm epsilon 1e-6
+for interventions and their paired AdamW controls. Train the two standalone
+readouts at 1e-5 for these three methods as specified in Appendix G.
+The feature bank determines epsilon before head training. See the
+[aggregation inputs](STANDARDIZED_READOUT.md#rebuilding-the-intervention-tables)
+for where each score goes.
+
+This command omits final LayerNorm substitutions,
 the multi-seed initialization study and per-epoch gradient dumps. The
 tests use small fixtures. Full training and exact GPU agreement have
 not been verified.
