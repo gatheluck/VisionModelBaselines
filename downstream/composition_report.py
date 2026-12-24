@@ -9,7 +9,26 @@ from downstream.weight_diagnostics import _normalize
 from downstream.weight_features import compare
 
 
-def report(data):
+def permutation(x, y, *controls, draws):
+    """Permute predictor labels, keeping the response and controls fixed."""
+    n = int((1 + np.sqrt(1 + 8*len(x))) / 2)
+    if draws < 1 or n*(n-1)//2 != len(x):
+        raise ValueError("Expected a complete upper triangle and positive draw count")
+    pairs = np.triu_indices(n, 1)
+    matrix = np.zeros((n, n))
+    matrix[pairs] = x
+    matrix += matrix.T
+    observed = partial(x, y, *controls)
+    rng = np.random.default_rng(20261219)
+    count = 0
+    for _ in range(draws):
+        order = rng.permutation(n)
+        shuffled = matrix[order[pairs[0]], order[pairs[1]]]
+        count += int(partial(shuffled, y, *controls) >= observed)
+    return dict(exceedances=count, draws=draws, p=(1+count)/(1+draws))
+
+
+def report(data, *, draws=0):
     def logarithms(name, shape):
         values = np.asarray(data[name], dtype=float)
         if (values.shape != shape or not np.isfinite(values).all()
@@ -55,7 +74,12 @@ def report(data):
                 (families[pairs[0]] != families[pairs[1]]).astype(float))
     gain = delta.mean(1)
     normalized_distance = gap(normalized)
-    return dict(normalized_median=float(np.median(normalized)), inside_range=int(inside.sum()),
+    diagnostics = {}
+    if draws:
+        diagnostics["permutations"] = dict(
+            normalized=permutation(normalized_distance, target, draws=draws),
+            cubic=permutation(gap(residual), target, *controls, draws=draws))
+    return dict(**diagnostics, normalized_median=float(np.median(normalized)), inside_range=int(inside.sum()),
                 normalized_profile=partial(normalized_distance, target),
                 composition=evaluate(composition), alignment=evaluate(alignment),
                 wins=wins, median_gain=float(np.median(gain)),
@@ -68,5 +92,7 @@ def report(data):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive")
-    with np.load(parser.parse_args().archive, allow_pickle=False) as archive:
-        print(json.dumps(report(archive), indent=2, allow_nan=False))
+    parser.add_argument("--draws", type=int, default=0)
+    args = parser.parse_args()
+    with np.load(args.archive, allow_pickle=False) as archive:
+        print(json.dumps(report(archive, draws=args.draws), indent=2, allow_nan=False))
