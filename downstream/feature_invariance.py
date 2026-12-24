@@ -4,7 +4,7 @@ import json
 
 import numpy as np
 
-from downstream.agreement_plane import _local
+from downstream.agreement_plane import _local, _rank_designs
 from downstream.arxiv54 import DATA, _rows, geometry
 from downstream.representation_plane import _correlation, fit_task
 
@@ -105,6 +105,20 @@ def _exact_local(columns, target, family):
     return _correlation([order[p] for p in predictions], target), len(order)
 
 
+def qr_diagnostic(columns, target, family):
+    """Measure sensitivity to QR fitting and an alternate dot-product order."""
+    from downstream.representation_nested import _relative_ranks
+    predictions = np.empty(len(target))
+    for group in np.unique(family):
+        held = family == group
+        train, test = _rank_designs(columns, ~held, held)
+        q, r = np.linalg.qr(train)
+        weights = np.linalg.solve(r, q.T @ _relative_ranks(target[~held], target[~held]))
+        order = [2, 0, 1]
+        predictions[held] = np.einsum("ij,j->i", np.ascontiguousarray(test[:, order]), weights[order])
+    return _correlation(predictions, target)
+
+
 def report(root=DATA):
     tasks = geometry(root)
     rows = _rows(root, "plane", 105)
@@ -133,6 +147,7 @@ def report(root=DATA):
                                       global_x=fit["rho_x"], global_xy=fit["rho_xy"],
                                       local_x=_exact_local([a], target, f)[0],
                                       local_xy=exact, distinct_local_xy=count,
+                                      qr_local_xy=qr_diagnostic([a, b], target, f),
                                       float_local_xy=_local([a, b], target, f))
     change = {key: max(abs(scores[k][t][key] - scores["raw"][t][key])
                        for k in VARIANTS[1:] for t in tasks)

@@ -28,6 +28,26 @@ class Invariance(unittest.TestCase):
         self.assertAlmostEqual(scores["ade20k"]["global_x"], .21, places=2)
         self.assertAlmostEqual(scores["nyuv2"]["global_x"], -.06, places=2)
 
+    def test_qr_sensitivity(self):
+        import numpy as np
+        from downstream import feature_invariance as fi
+        self.assertTrue(hasattr(fi, "qr_diagnostic"))
+        x, y = np.random.default_rng(4).normal(size=(2, 42))
+        f = np.repeat(np.arange(6), 7)
+        from unittest.mock import patch
+        from downstream.agreement_plane import _predict
+        # Near ties can change ranks. Compare predictions before ranking them.
+        for target in (x, x - 2*y):
+            expected = np.empty_like(target)
+            for group in np.unique(f):
+                held = f == group
+                expected[held] = _predict([x, y], target, ~held, held)
+            with patch.object(fi, "_correlation", side_effect=lambda a,b: (a,b)):
+                prediction, actual = fi.qr_diagnostic([x, y], target, f)
+            np.testing.assert_allclose(prediction, expected, rtol=0, atol=1e-12)
+            np.testing.assert_array_equal(actual, target)
+        self.assertIn("qr_local_xy", fi.report()["scores"]["whiten"]["coco"])
+
     def test_corrupt(self):
         from downstream.feature_invariance import DATA, report
         with tempfile.TemporaryDirectory() as d:

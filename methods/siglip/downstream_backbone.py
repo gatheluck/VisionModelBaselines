@@ -14,6 +14,7 @@ IMAGENET_FT_RECIPE = "captured_bicubic_random_python_v1"
 IMAGENET_PROBE_INTERPOLATION = "bicubic"
 IMAGENET_EXECUTION = dict(tail_policy="discard", rank_seed_stride=1000, distributed=True)
 DENSE_EXECUTION = {"tail_policy": "discard", "clip_frozen_detection": True, "distributed": True, "rank_seed_stride": 1000}
+SUPPORTS_REVISED_QUERY = True
 VIDEO_RECIPE = {'interpolation': 'bicubic', 'temporal_rng': 'python', 'augmentation': 'shared_random', 'batch_mixing': 'python'}
 COMPONENT_ONLY = True
 # Detection pads after normalization; the shared transform must be reconciled.

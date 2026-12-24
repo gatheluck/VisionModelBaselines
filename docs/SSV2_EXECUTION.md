@@ -97,7 +97,45 @@ including two-rank Gloo. Released-weight CUDA/BF16, native FSDP, original resume
 compatibility and full-data paper scores remain unverified. ImageNet and SSv2 share
 one classification execution engine; preprocessing and task contracts remain distinct.
 
+## Revised attentive probes
+
+For v54 Table 24 start from the [SSv2 example](examples/ssv2_execution.json).
+Keep the video recipe, schedule, 16 frames and optimizer batch of 256.
+Set these three fields together before supplying your data and checkpoint paths.
+
+```json
+{
+  "adaptation": "attentive",
+  "optimizer_profile": "basic5_frozen_v1",
+  "reader_profile": "ssv2_v54_query"
+}
+```
+
+Use a new output directory. For example, with the edited file run
+`python3 -m downstream.ssv2 --config video-ap.json --out results/video-ap`.
+The frozen encoder feeds a single cross-attention block with 32 learned
+queries. There is no extra query self-attention step. The same model
+name can refer to different readouts across editions.
+
+| Backbone kind | Reader input | Reader parameters | Reported mean top-1 (%) |
+| --- | --- | ---: | ---: |
+| `dinov3_hf` (7B) | 16 spatial means | 5,267,456 | 50.29 |
+| `siglip2_g` | 16 spatial means | 3,956,736 | 43.30 |
+| `vggt_omega` | All patch tokens across frames | 4,218,880 | 60.61 |
+| `vjepa2_1` | All spatiotemporal tokens | 3,891,200 | 70.92 |
+
+For RAEv2 use the [generator probe](../downstream/raev2_probes.py)
+with `build_probe(generator, "ssv2", "AP")`. It consumes 16 spatial
+means, with 4,218,880 reader parameters and 43.50% reported mean.
+The K7 tokenizer is a separate route. All five readers use a 512-to-174
+classifier with 89,262 additional parameters. The means come from the
+[three-seed observations](arxiv54/probe_trials.csv). Reader counts and
+small training checks do not establish full-data equivalence.
+
 ## Figure 3 attentive probes
+
+The table below describes earlier runs only. For v54 see
+[Revised attentive probes](#revised-attentive-probes).
 
 | Encoder | Reader input from the 16-frame clip | Reader after cross-attention | Original mean top-1 (%) |
 | --- | --- | --- | ---: |

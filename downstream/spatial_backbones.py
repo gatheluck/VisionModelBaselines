@@ -304,6 +304,12 @@ def imagenet_execution_policy(kind):
             if kind in _PROVIDERS else None)
 
 
+def supports_revised_query(kind):
+    """Whether the provider supports the v54 single-block video readout."""
+    return (kind in _PROVIDERS and
+            getattr(_load_provider(_PROVIDERS[kind]), "SUPPORTS_REVISED_QUERY", False) is True)
+
+
 def video_recipe_policy(kind):
     """Source-owned temporal, spatial and clip augmentation policy."""
     return (getattr(_load_provider(_PROVIDERS[kind]), "VIDEO_RECIPE", None)
