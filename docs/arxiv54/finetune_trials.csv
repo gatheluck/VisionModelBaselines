@@ -1,0 +1,105 @@
+study,method,arm,seed,epochs,lr,correct
+paired,DINO,canon,0,5,0.0001,8795
+paired,DINO,canon,1,5,0.0001,8761
+paired,DINO,canon,2,5,0.0001,8794
+paired,DINO,lngain,0,5,0.0001,8794
+paired,DINO,lngain,1,5,0.0001,8798
+paired,DINO,lngain,2,5,0.0001,8812
+paired,DINO,orig,0,5,0.0001,8815
+paired,DINO,orig,1,5,0.0001,8823
+paired,DINO,orig,2,5,0.0001,8831
+paired,DINO,resid4,0,5,0.0001,8832
+paired,DINO,resid4,1,5,0.0001,8850
+paired,DINO,resid4,2,5,0.0001,8846
+paired,MAE,canon,0,5,0.0001,7267
+paired,MAE,canon,1,5,0.0001,7250
+paired,MAE,canon,2,5,0.0001,7301
+paired,MAE,lngain,0,5,0.0001,7407
+paired,MAE,lngain,1,5,0.0001,7360
+paired,MAE,lngain,2,5,0.0001,7297
+paired,MAE,orig,0,5,0.0001,7348
+paired,MAE,orig,1,5,0.0001,7387
+paired,MAE,orig,2,5,0.0001,7323
+paired,MAE,resid4,0,5,0.0001,7526
+paired,MAE,resid4,1,5,0.0001,7566
+paired,MAE,resid4,2,5,0.0001,7477
+table50,SimCLR v2,lngain,0,5,0.0001,6195
+table50,SimCLR v2,lngain,1,5,0.0001,6159
+table50,SimCLR v2,orig,0,5,0.0001,6242
+table50,SimCLR v2,orig,1,5,0.0001,6199
+table50,SimCLR v2,resid0.25,0,5,0.0001,5011
+table50,SimCLR v2,resid0.25,1,5,0.0001,5034
+table50,SimCLR v2,resid16,0,5,0.0001,6483
+table50,SimCLR v2,resid16,1,5,0.0001,6435
+table50,SimCLR v2,resid4,0,5,0.0001,6496
+table50,SimCLR v2,resid4,1,5,0.0001,6346
+table50,SwAV,lngain,0,5,0.0001,3924
+table50,SwAV,lngain,1,5,0.0001,8879
+table50,SwAV,orig,0,5,0.0001,5946
+table50,SwAV,orig,1,5,0.0001,7094
+table50,SwAV,resid0.25,0,5,0.0001,8715
+table50,SwAV,resid0.25,1,5,0.0001,4779
+table50,SwAV,resid16,0,5,0.0001,7992
+table50,SwAV,resid16,1,5,0.0001,7368
+table50,SwAV,resid4,0,5,0.0001,8174
+table50,SwAV,resid4,1,5,0.0001,8921
+table50,BYOL,lngain,0,5,0.0001,8126
+table50,BYOL,lngain,1,5,0.0001,8100
+table50,BYOL,orig,0,5,0.0001,8128
+table50,BYOL,orig,1,5,0.0001,8113
+table50,BYOL,resid0.25,0,5,0.0001,7655
+table50,BYOL,resid0.25,1,5,0.0001,7671
+table50,BYOL,resid16,0,5,0.0001,8339
+table50,BYOL,resid16,1,5,0.0001,8325
+table50,BYOL,resid4,0,5,0.0001,8267
+table50,BYOL,resid4,1,5,0.0001,8246
+table50,MoCo v3,lngain,0,5,0.0001,7866
+table50,MoCo v3,lngain,1,5,0.0001,7898
+table50,MoCo v3,orig,0,5,0.0001,7943
+table50,MoCo v3,orig,1,5,0.0001,7947
+table50,MoCo v3,resid0.25,0,5,0.0001,7399
+table50,MoCo v3,resid0.25,1,5,0.0001,7342
+table50,MoCo v3,resid16,0,5,0.0001,8114
+table50,MoCo v3,resid16,1,5,0.0001,8166
+table50,MoCo v3,resid4,0,5,0.0001,8070
+table50,MoCo v3,resid4,1,5,0.0001,8089
+table50,DINO,lngain,0,5,0.0001,8794
+table50,DINO,lngain,1,5,0.0001,8798
+table50,DINO,orig,0,5,0.0001,8815
+table50,DINO,orig,1,5,0.0001,8823
+table50,DINO,resid0.25,0,5,0.0001,8590
+table50,DINO,resid0.25,1,5,0.0001,8629
+table50,DINO,resid16,0,5,0.0001,8828
+table50,DINO,resid16,1,5,0.0001,8868
+table50,DINO,resid4,0,5,0.0001,8832
+table50,DINO,resid4,1,5,0.0001,8850
+table50,iBOT,lngain,0,5,0.0001,9040
+table50,iBOT,lngain,1,5,0.0001,9060
+table50,iBOT,orig,0,5,0.0001,9051
+table50,iBOT,orig,1,5,0.0001,9047
+table50,iBOT,resid0.25,0,5,0.0001,8868
+table50,iBOT,resid0.25,1,5,0.0001,8899
+table50,iBOT,resid16,0,5,0.0001,9088
+table50,iBOT,resid16,1,5,0.0001,9112
+table50,iBOT,resid4,0,5,0.0001,9105
+table50,iBOT,resid4,1,5,0.0001,9092
+controls,MAE,lrwrites4,0,5,0.0001,7489
+controls,MAE,lrwrites4,1,5,0.0001,7569
+controls,MAE,lrwrites4,2,5,0.0001,7481
+controls,MAE,orig,0,15,0.0001,8436
+controls,MAE,orig,0,5,0.0001,7348
+controls,MAE,orig,0,5,0.000025,2858
+controls,MAE,orig,0,5,0.00005,5017
+controls,MAE,orig,1,15,0.0001,8415
+controls,MAE,orig,1,5,0.0001,7387
+controls,MAE,orig,1,5,0.000025,2961
+controls,MAE,orig,1,5,0.00005,5114
+controls,MAE,orig,2,5,0.0001,7323
+controls,MAE,resid4,0,15,0.0001,8533
+controls,MAE,resid4,0,5,0.0001,7526
+controls,MAE,resid4,1,15,0.0001,8516
+controls,MAE,resid4,1,5,0.0001,7566
+controls,MAE,resid4,2,5,0.0001,7477
+controls,MAE,resid4eps,0,5,0.0001,7552
+controls,MAE,resid4eps,1,5,0.0001,7520
+controls,MAE,resid4eps,2,5,0.0001,7540

@@ -176,3 +176,38 @@ used a separate self-attention step for two models. Do not select that
 reader for the revised comparison.
 
 For the files included in the earlier portable release, see the [package scope](SUBMISSION_SCOPE.md).
+
+## Appendix figures and checks
+
+```sh
+python3 -m downstream.appendix_plots 14 > ranks.svg
+python3 -m downstream.appendix_plots 15 > correlations.svg
+python3 -m downstream.appendix_plots 16 > trajectories.svg
+python3 -m downstream.readout_sensitivity
+python3 -m downstream.scale_controls panel.npz
+python3 -m downstream.finetune_trials
+```
+
+Figures 14–16 use the scores linked above. These SVGs reproduce the
+comparisons with a simplified layout. Colors in Figures 14 and 15 use the
+source table (12–19). Figure 14 retains tied ranks. Figure 15 excludes
+AlayaWorld v1.1, keeping 111 configurations, and uses native scores
+including depth error. Figure 16 joins 100, 200 and 300 epochs within
+each of 32 methods. The vertical axis places better scores higher.
+
+Appendix F uses the [Table 42 ranks](arxiv54/readout_ranks.csv) for
+ADE20K, NYUv2 and the SSv2 subset. Rounded depth scores introduce ties.
+For all SSv2 clips use the raw and controlled 300-epoch scores. Enumerating
+all 35,960 exclusions per comparison reproduces the single better NYUv2
+alternative (0.987411 versus 0.986316).
+
+Appendix H.11 uses the [Table 48 archive](CHECKPOINT_REPORT.md) with
+72 checkpoint rows and 24 final probe profiles. The command reports
+nearest matches from epoch 300 to 100, gain and rank association, partial
+correlations and fold-specific scaling. For the random check it samples 20
+of 121 coordinates without replacement 200 times with NumPy seed 20261221.
+The archive must be supplied separately. This does not recompute permutation
+p-values.
+
+[Final validation counts](arxiv54/finetune_trials.csv) support Table 50
+and the [H.15 controls and learning-rate discrepancy](WEIGHT_SPACE.md#appendix-h15-controls).

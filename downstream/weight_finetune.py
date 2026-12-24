@@ -1,4 +1,4 @@
-"""Five-epoch CIFAR-100 fine-tuning of paired CTRL checkpoints (Table 50)."""
+"""Appendix H.15 CIFAR-100 fine-tuning of paired CTRL checkpoints (Table 50)."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from downstream.weight_space import rescale
+from downstream.weight_space import _layout, rescale
 
 
 @torch.no_grad()
@@ -39,10 +39,15 @@ def _backbone(classes):
 
 def prepare(state, arm, *, factory=_backbone, size=224):
     factors = {"orig": 1., "resid0.25": .25, "resid4": 4., "resid16": 16., "lngain": 1.}
+    factors.update(resid4eps=4., lrwrites4=1., canon=1.)
     if arm not in factors:
-        raise ValueError("Unsupported Table 50 arm")
+        raise ValueError("Unsupported fine-tuning arm")
     scale = factors[arm]
-    changed = rescale(state, scale, arm="lngain" if arm == "lngain" else "residual")
+    if arm == "canon":
+        from downstream.weight_features import canonical
+        changed, scale = canonical(state)
+    else:
+        changed = rescale(state, scale, arm="lngain" if arm == "lngain" else "residual")
     error = check_equivalence(factory(0), state, changed, scale, size)
     model = factory(100)
     missing, extra = model.load_state_dict(changed, strict=False)
@@ -50,10 +55,30 @@ def prepare(state, arm, *, factory=_backbone, size=224):
         raise ValueError("Only the classifier may be missing")
     nn.init.zeros_(model.head.weight)
     nn.init.zeros_(model.head.bias)
+    if arm == "resid4eps":
+        for layer in model.modules():
+            if isinstance(layer, nn.LayerNorm):
+                layer.eps *= scale ** 2
+    model.slow_writes = arm == "lrwrites4"
     return model, error
 
 
-def fit(model, train, validation, *, device="cuda"):
+def optimizer(model, lr, *, slow_writes=False):
+    params = model.parameters()
+    if slow_writes:
+        named = dict(model.named_parameters())
+        backbone = {k: v for k, v in named.items() if k not in ("head.weight", "head.bias")}
+        _, writes, _ = _layout(backbone)
+        if len(writes) != 52:
+            raise ValueError("Expected 52 residual-write parameters")
+        params = [dict(params=[v for k, v in named.items() if k in writes], lr=lr / 4),
+                  dict(params=[v for k, v in named.items() if k not in writes], lr=lr)]
+    return torch.optim.AdamW(params, lr=lr, weight_decay=.05)
+
+
+def fit(model, train, validation, *, device="cuda", epochs=5, lr=.0001):
+    if epochs not in (5, 15) or lr not in (.0001, .00005, .000025):
+        raise ValueError("Unsupported schedule")
     steps = len(train)
     if not steps or not len(validation):
         raise ValueError("Training and validation must each contain at least one batch")
@@ -61,13 +86,13 @@ def fit(model, train, validation, *, device="cuda"):
     def multiplier(step):
         if step < steps:
             return (step + 1) / steps
-        return (1 + math.cos(math.pi * (step - steps) / (4 * steps))) / 2
+        return (1 + math.cos(math.pi * (step - steps) / ((epochs - 1) * steps))) / 2
 
     model.to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=.0001, weight_decay=.05)
+    opt = optimizer(model, lr, slow_writes=getattr(model, "slow_writes", False))
     schedule = torch.optim.lr_scheduler.LambdaLR(opt, multiplier)
     history = []
-    for epoch in range(1, 6):
+    for epoch in range(1, epochs + 1):
         model.train()
         total = seen = 0
         for images, labels in train:
@@ -115,7 +140,9 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--method", required=True)
     parser.add_argument("--arm", required=True)
-    parser.add_argument("--seed", type=int, required=True, choices=(0, 1))
+    parser.add_argument("--seed", type=int, required=True, choices=(0, 1, 2))
+    parser.add_argument("--epochs", type=int, default=5, choices=(5, 15))
+    parser.add_argument("--lr", type=float, default=.0001, choices=(.0001, .00005, .000025))
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose an unused output path")
@@ -123,10 +150,10 @@ def main():
     np.random.seed(args.seed)
     state = torch.load(args.state, map_location="cpu", weights_only=True)
     model, error = prepare(state, args.arm)
-    history = fit(model, *loaders(args.data, args.seed))
+    history = fit(model, *loaders(args.data, args.seed), epochs=args.epochs, lr=args.lr)
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(dict(method=args.method, arm=args.arm, seed=args.seed, history=history,
-                       max_abs=error, final_top1=history[-1]["val_top1"]), stream, allow_nan=False)
+                       epochs=args.epochs, lr=args.lr, max_abs=error, final_top1=history[-1]["val_top1"]), stream, allow_nan=False)
 
 
 if __name__ == "__main__":
