@@ -165,3 +165,48 @@ run the control sweeps or reproduce the original timing limits.
 
 Run `python3 -m unittest tests.test_directed` for CPU examples with
 small transformers and a substitute tokenizer and encoder.
+
+## Retrieval controls
+
+Run `python3 -m downstream.retrieval_panel` to summarize the
+[366 recorded controls](arxiv54/retrieval.csv) for H.9. Each of the
+three encoder sizes uses the same 300-epoch query, with either another
+method (Franca, `different`) or the query's 100-epoch checkpoint
+(`earlier`) as the target. The table stores target cosine similarities.
+Each pair has 20 sign draws, 20 permutations with random signs, 20
+signed scalar draws and one deterministic mean. The mean is excluded
+from the random control count. Position counts scores at least as high
+as the optimized score, plus one. The median fraction is the median
+change from the starting similarity divided by the optimized change.
+
+All 180 random draws toward Franca finished below the starting similarity.
+For the earlier checkpoint the sign draws retained median fractions of
+10.48%, 77.44% and 73.16% at 200M, 1B and 3B respectively.
+
+To regenerate a control, retain the trained transformation from
+`fit_orbit` with the same arguments as `optimize` in H.9. Use the
+original FP64 CPU state and the actual head count (12 for the study).
+For example, after fitting the 200M encoder toward Franca:
+
+```python
+from downstream.directed import control, control_plan, fold
+
+folded = fold(state)
+baseline = control(move, 12, "sign", 20261218)
+for kind, seed in control_plan("200M", past=False):
+    trial = control(move, 12, kind, seed)
+    changed, _ = trial(state)
+    embedding = encode(changed)
+```
+
+The earlier single sign baseline and affine folding are separate from
+the 366 trials. The scalar control preserves root mean square log scale
+per normalization vector and per attention head. The mean uses the signed
+mean log scale for each such group. The permutation operates on all
+coordinates within each parameter tensor before assigning random signs.
+
+For H.10, `scale_ranks(state, encode, bank, source, target)` returns ranks
+for residual scales 0.25, 0.5, 1, 2 and 4 in the split-attention layout.
+Take the minimum rank per pair. A separate factor-eight sensitivity check
+does not enter this comparison. The function validates the original
+embedding at scale one and keeps the source in the candidate bank.

@@ -186,7 +186,10 @@ For the files included in the earlier portable release, see the [package scope](
 ## Appendix figures and checks
 
 For H.9 and H.10, see [directed retrieval](WEIGHT_SPACE.md#directed-retrieval-h9-and-h10)
-for the two parameterizations, update counts and saved ranks.
+for the two parameterizations, update counts and saved ranks. See also
+[the 366 controls](arxiv54/retrieval.csv),
+[how to replay them](WEIGHT_SPACE.md#retrieval-controls) and
+[power-law sensitivity](AGREEMENT_PLANE.md#power-law-sensitivity-in-h14).
 For H.13, [composition ratios and alignment](WEIGHT_FEATURES.md#composition-and-alignment)
 are separate comparisons with 59 and 45 coordinates. For H.14 the
 [tie diagnostics](AGREEMENT_PLANE.md#feature-transformations-in-appendix-h14)

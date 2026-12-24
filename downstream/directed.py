@@ -1,4 +1,5 @@
 """Directed nearest-neighbor experiments on ViT weight embeddings (H.9–10)."""
+import copy
 import inspect
 import math
 
@@ -7,6 +8,8 @@ from torch import nn
 from torch.nn import functional as F
 from torch.utils.checkpoint import checkpoint
 
+from .retrieval_panel import control_plan
+from .weight_features import _affine, _blocks as fused_blocks
 from .weight_space import _layout
 
 
@@ -169,10 +172,21 @@ def theta_encoder(pipe, state, *, lape=None):
 
 def optimize(state, encoder, bank, source, target, steps, *, public=False):
     """Replay an explicit update count. Return the final state and all ranks."""
+    move, trace = fit_orbit(state, encoder, bank, source, target, steps, public=public)
+    with torch.no_grad():
+        return move({k: v.detach().double() for k, v in state.items()})[0], trace
+
+
+def _validate(bank, source, target, steps):
     if (bank.ndim != 2 or source == target or not 0 <= source < len(bank)
             or not 0 <= target < len(bank) or steps < 1
             or not torch.isfinite(bank).all() or not bank.norm(dim=1).all()):
         raise ValueError("Expected distinct indices, valid vectors and a positive step count")
+
+
+def fit_orbit(state, encoder, bank, source, target, steps, *, public=False):
+    """Keep the fitted parameters for replay and controls."""
+    _validate(bank, source, target, steps)
     base = {k: v.detach().double() for k, v in state.items()}
     orbit = Orbit(base, public=public)
     adam = torch.optim.Adam(orbit.parameters(), lr=.05)
@@ -200,4 +214,63 @@ def optimize(state, encoder, bank, source, target, steps, *, public=False):
                     raise ValueError("Missing or invalid search direction")
                 param.grad = grad
             adam.step()
-    return {k: v.detach() for k, v in changed.items()}, trace
+    return orbit.requires_grad_(False), trace
+
+
+@torch.no_grad()
+def control(orbit, heads, kind, seed=None):
+    """Draw an H.9 control in the original CPU generator order."""
+    depth, width = orbit.qk.shape
+    if orbit.public or heads < 1 or width % heads:
+        raise ValueError("Expected fused attention with equal-width heads")
+    if kind != "mean" and (kind not in ("sign", "permute", "scalar") or not isinstance(seed, int)):
+        raise ValueError("Expected a control name and integer seed")
+    out = copy.deepcopy(orbit).requires_grad_(False)
+    rng = torch.Generator()
+    if kind != "mean":
+        rng.manual_seed(seed)
+    for param in (out.gains, out.qk.view(depth, heads, width//heads)):
+        if kind == "mean":
+            param.copy_(param.tanh().mean(-1, keepdim=True).atanh())
+            continue
+        if kind == "sign":
+            values = param
+        elif kind == "permute":
+            order = torch.randperm(param.numel(), generator=rng)
+            values = param.abs().flatten()[order].view_as(param)
+        else:
+            values = param.tanh().square().mean(-1, keepdim=True).sqrt().atanh()
+        signs = torch.randint(2, values.shape, generator=rng).mul(2).sub(1)
+        param.copy_(values * signs.to(param))
+    return out
+
+
+def fold(state):
+    """Absorb both LayerNorm affine terms into their readers, keeping Q/K unbalanced."""
+    _layout(state)
+    out = state.copy()
+    for prefix in fused_blocks(state):
+        for layer, reader, w, b in _affine(state, prefix):
+            out[reader + ".weight"], out[reader + ".bias"] = w, b
+            out[layer + ".weight"] = torch.ones_like(state[layer + ".weight"])
+            out[layer + ".bias"] = torch.zeros_like(state[layer + ".bias"])
+    return out
+
+
+@torch.no_grad()
+def scale_ranks(state, encoder, bank, source, target):
+    """H.10 scale-only ranks including the original source and tied targets."""
+    _validate(bank, source, target, 1)
+    root, blocks = _blocks(state)
+    base = {k: v.double() for k, v in state.items()}
+    unit = F.normalize(bank.double(), dim=1)
+    result = {}
+    for c in (.25, .5, 1., 2., 4.):
+        e = encoder(_global(base, root, blocks, c)).to(unit)
+        if e.shape != unit[target].shape or not torch.isfinite(e).all() or not e.norm():
+            raise ValueError("Invalid embedding")
+        scores = unit @ F.normalize(e, dim=0)
+        if c == 1 and scores[source] <= 1 - 1e-5:
+            raise ValueError("Source embedding does not match bank")
+        result[c] = 1 + int((scores > scores[target]).sum())
+    return result
