@@ -115,3 +115,53 @@ rescaling (five methods excluding SwAV, two seeds). The MAE baseline is
 give 50.655%. At one quarter, 2,858 and 2,961 give 29.095%. The v54
 paragraph attributing 50.66% to a fourfold reduction conflicts with the
 recorded rates. We keep both results.
+
+## Directed retrieval (H.9 and H.10)
+
+Use a fixed bank of weight embeddings, one row per candidate in the
+original order. The query changes, the candidate bank stays fixed. A
+rank of one means no candidate has higher cosine similarity than the
+target. Include the source in the ranking. Ties share rank.
+
+For H.9 use a headless CTRL state with fused attention. For H.10 pass
+`public=True` for a ViT with separate query, key and value projections
+under `encoder.layer`. Keep the final normalization and classifier fixed.
+Both settings optimize positive gains on the normalization and reciprocal
+query/key scales, each bounded between 1/4 and 4. H.10 also balances the
+value and output projections and scales the residual stream. Compare
+predictions at the original epsilon and with the change in effective
+epsilon accounted for (original epsilon divided by the residual scale
+squared). Run `canonical_public` on both H.10 states to fold affine
+normalizations and balance paired weights at unit patch norm.
+
+Given the original frozen Theta pipeline in evaluation mode, a CPU state
+dictionary, its positional encoding argument and a CPU embedding bank:
+
+```python
+from downstream.directed import optimize, theta_encoder
+
+encode = theta_encoder(pipe, state, lape=lape)
+changed, trace = optimize(state, encode, bank, source, target, steps, public=True)
+print(trace[0], trace[-1])
+```
+
+Use the matching tokenizer and autoencoder with a differentiable
+`batch_encode` implementation under the inference decorator. The adapter
+uses FP32 tokens, fixed windows and the mean of valid latent rows.
+The first embedding must match the source direction. Optimize with Adam
+at 0.05 using FP32 cosine loss for H.9 and FP64 for H.10. The trace
+includes the starting point and one entry after each update. Supply the
+actual update count for each pair. The original jobs stopped according
+to available time. The six H.9 runs used 245–250, 71–72 and 27–28
+updates for the three increasing encoder sizes. The 21 H.10 runs used
+275–284 updates.
+
+The six recorded H.9 target ranks changed from 3, 3, 7 and 37, 54, 53
+to one. In H.10, 19 of 21 targets reached first place and the other
+two reached ninth. Scaling alone gave four first places and 13 in the
+top three. These counts come from saved outputs. The routines here
+do not load the original checkpoints, reconstruct the bank, automatically
+run the control sweeps or reproduce the original timing limits.
+
+Run `python3 -m unittest tests.test_directed` for CPU examples with
+small transformers and a substitute tokenizer and encoder.

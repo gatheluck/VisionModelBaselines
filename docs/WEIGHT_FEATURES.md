@@ -60,6 +60,18 @@ in rank, log energy and family. This gives 0.102461. These choices recover
 the reported rounded values. The final analysis script and the permutation
 procedure for p = 0.16 have not been verified.
 
+To check sensitivity, run
+`python3 -m downstream.composition_report panel.npz --draws 10000`.
+This diagnostic extends the recorded one-sided Mantel test to partial
+correlations. With seed 20261219, permute the rows and columns of the
+predictor distance matrix together and refit the controls for each draw.
+Count ties as exceedances and add one to the numerator and denominator.
+The cubic statistic gives 1,651 exceedances (p = 0.16518, rounding to
+0.17). For normalized alignment there are 2,610 (p = 0.26107).
+Its correlation, 0.063461, rounds directly to 0.063. Rounding to four
+decimals first can give the reported 0.064. The original rounding order
+is unknown.
+
 ## Compare the 300-epoch descriptors
 
 ```python

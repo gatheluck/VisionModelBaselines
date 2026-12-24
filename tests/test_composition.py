@@ -96,3 +96,23 @@ class Composition(unittest.TestCase):
         data["composition"][0, 0] = 0
         with np.errstate(divide="raise"), self.assertRaisesRegex(ValueError, "Invalid ratios"):
             report(data)
+
+    def test_permutation(self):
+        import numpy as np
+        from downstream import composition_report as module
+        from downstream.checkpoint_controls import partial
+        self.assertTrue(hasattr(module, "permutation"))
+        x = np.array([0., 1., 2., 4., 7., 11.])
+        y = np.array([2., 3., 9., 1., 5., 8.])
+        pairs = np.triu_indices(len(x), 1)
+        control = (pairs[0] < 2).astype(float)
+        def distance(z):
+            return np.abs(z[:, None] - z)[pairs]
+        def statistic(z):
+            return partial(distance(z), distance(y), control)
+        rng = np.random.default_rng(20261219)
+        hits = sum(statistic(rng.permutation(x)) >= statistic(x) for _ in range(99))
+        result = module.permutation(distance(x), distance(y), control, draws=99)
+        self.assertEqual(result, dict(exceedances=hits, draws=99, p=(1+hits)/100))
+        with self.assertRaises(ValueError):
+            module.permutation(distance(x), distance(y), draws=-1)

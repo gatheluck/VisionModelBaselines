@@ -1,5 +1,8 @@
 # Reproducing the revised study (v54)
 
+Table numbers here refer to v54 and can differ from those in the
+[earlier submission](SUBMISSION_SCOPE.md).
+
 Run these commands from the repository root. The first uses the Python standard
 library. The second adds NumPy for leave-one-family-out prediction.
 
@@ -48,6 +51,7 @@ inputs. They do not download models, train networks or infer missing scores.
   with [raw readouts](arxiv54/raw.csv) by method and epoch. The
   [readout examples](STANDARDIZED_READOUT.md) cover the separate ImageNet
   comparison, channel statistics, rank correlations and intervention inputs.
+  For Table 35, [train all three classifiers from images](PROBE_IMAGES.md).
 - **Figure 5.** The [40 settings](arxiv54/extended.csv) have two probes
   and five models each. For each probe and setting, divide percentages by
   100 or convert errors to 1/(1+error), then divide by the best quality.
@@ -181,6 +185,8 @@ For the files included in the earlier portable release, see the [package scope](
 
 ## Appendix figures and checks
 
+For H.9 and H.10, see [directed retrieval](WEIGHT_SPACE.md#directed-retrieval-h9-and-h10)
+for the two parameterizations, update counts and saved ranks.
 For H.13, [composition ratios and alignment](WEIGHT_FEATURES.md#composition-and-alignment)
 are separate comparisons with 59 and 45 coordinates. For H.14 the
 [tie diagnostics](AGREEMENT_PLANE.md#feature-transformations-in-appendix-h14)

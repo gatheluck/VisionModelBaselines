@@ -10,6 +10,8 @@ These helpers consume features directly and leave existing training entry points
 
 ## Three ImageNet heads
 
+For the full training loop, see [Table 35 from images](PROBE_IMAGES.md).
+
 Use the model's pooled **unnormalized** FP32 features with the frozen backbone in
 evaluation mode. Pass the initialized LP classifier to create three independent
 copies with identical parameters. The outputs are L2, BatchNorm alone, and L2
