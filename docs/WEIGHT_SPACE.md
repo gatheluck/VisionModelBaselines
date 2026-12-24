@@ -88,3 +88,30 @@ The saved 60 run summaries reproduce all 30 displayed means. Separately,
 tests compare ten optimizer updates and run the command with a small
 substitute backbone and CPU data. They do not verify a fresh GPU run
 of the full training command.
+
+## Appendix H.15 controls
+
+Keep these runs separate from the two-seed Table 50 comparison. Pass
+`--seed 0`, `1` or `2` for the five-epoch MAE and DINO comparisons
+of `orig`, `resid4`, `canon` (canonicalized weights) and `lngain`.
+For MAE, `resid4eps` also scales LayerNorm epsilon by 16 during training.
+`lrwrites4` starts from the original weights and quarters the learning
+rate only for the 52 residual-write tensors, retaining AdamW's epsilon and
+weight decay. Use the first two seeds for the 15-epoch comparison
+(`orig`, `resid4`) and the five-epoch global learning-rate controls
+(`orig` at 0.00005 or 0.000025). Warmup stays at one epoch.
+
+```sh
+python3 -m downstream.weight_finetune mae.pt cifar100 half.json --method MAE --arm orig --seed 0 --lr 0.00005
+python3 -m downstream.weight_finetune mae.pt cifar100 long.json --method MAE --arm resid4 --seed 0 --epochs 15
+python3 -m downstream.finetune_trials
+```
+
+The last command reads saved counts, independently of the training commands.
+It checks all 104 trial records, including 12 repeated conditions, and
+recomputes the two-sided sign-flip tests on ten paired differences per
+rescaling (five methods excluding SwAV, two seeds). The MAE baseline is
+73.675%. At half the base rate, 5,017 and 5,114 correct out of 10,000
+give 50.655%. At one quarter, 2,858 and 2,961 give 29.095%. The v54
+paragraph attributing 50.66% to a fourfold reduction conflicts with the
+recorded rates. We keep both results.
