@@ -33,6 +33,27 @@ def _cosine(x):
     return .5 * np.sum((unit[:, None] - unit)**2, axis=-1)
 
 
+def compression(original, equalized):
+    """Distinguish the appendix distance statistic from three alternatives."""
+    a, b = (np.asarray(x, dtype=np.float64) for x in (original, equalized))
+    if a.shape != b.shape or a.ndim != 3 or a.shape[1] != 3 or len(a) < 2:
+        raise ValueError("Expected matched panels at three epochs")
+
+    def endpoints(panel):
+        distances = _cosine(panel[:, (0, 2)].reshape(len(panel)*2, -1))
+        return distances[::2, 1::2].diagonal()
+
+    x, y = endpoints(a), endpoints(b)
+    if not (np.isfinite(x).all() and np.isfinite(y).all() and (y > 0).all()):
+        raise ValueError("Undefined endpoint ratio")
+    lower, upper = (len(x) - 1)//2, len(x)//2
+    ratios = np.sort(x) / np.sort(y)
+    return dict(ratio_of_medians=float(np.median(x) / np.median(y)),
+                median_of_ratios=float(np.median(x / y)),
+                lower_middle_ratio=float(ratios[lower]),
+                upper_middle_ratio=float(ratios[upper]))
+
+
 def geometry(panel):
     x = np.asarray(panel, dtype=np.float64)
     if x.ndim != 3 or len(x) < 2 or x.shape[1] != 3 or not np.isfinite(x).all():
@@ -152,7 +173,6 @@ def report(data):
     result["partial_shape_rank"] = partial(shape_gap, target, rank_gap)
     result["partial_shape_all"] = partial(shape_gap, target, rank_gap, log_gap, family)
     for size in ("200M", "1B", "3B"):
-        pair = []
         for kind in ("published", "equalized"):
             key = kind + "_" + size
             panel = data[key].astype(np.float64)
@@ -161,7 +181,6 @@ def report(data):
             metrics = geometry(panel)
             final = panel[:, 2]
             result[key] = dict(**metrics, **evaluate(final, _cosine(final)))
-            pair.append(metrics["endpoint_median"])
         result[key]["partial"] = partial(_cosine(final)[pairs], target, log_gap, family)
         original = data["published_" + size]
         result["permutation_" + size] = retrieval(original, data["permutation_" + size])
@@ -169,7 +188,9 @@ def report(data):
         result["spectral_" + size] = dict(
             **retrieval(original, spectral[:, None], final=True),
             **evaluate(spectral, _cosine(spectral)))
-        result[size + "_compression"] = pair[0] / pair[1]
+        variants = compression(original, data["equalized_" + size])
+        result[size + "_compression"] = variants["ratio_of_medians"]
+        result[size + "_sensitivity"] = variants
     return result
 
 

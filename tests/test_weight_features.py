@@ -115,6 +115,16 @@ class Profiles(unittest.TestCase):
                                              @ (z / np.linalg.norm(z, axis=1)[:, None]).T),
                          draws=31)
         np.testing.assert_allclose(result["concordance"], np.array([16, 23, 21, 20]) / 36)
+        self.assertEqual(result["correct_pairs"], [16, 23, 21, 20])
+        self.assertEqual(result["comparable_pairs"], [36]*4)
+        self.assertEqual(result["tied_predictions"], [0]*4)
+        tied = y.copy()
+        tied[1] = tied[0]
+        equal = compare(np.ones_like(x), tied, distances=1-np.eye(9)+np.diag(np.ones(8), 1)+np.diag(np.ones(8), -1), draws=3, scaling="raw")
+        self.assertEqual(equal["comparable_pairs"], [35]*4)
+        self.assertEqual(equal["correct_pairs"], [0]*4)
+        self.assertEqual(equal["tied_predictions"], [35]*4)
+        self.assertEqual(equal["mean"], .5)
         self.assertAlmostEqual(result["rho"], 0.1281853281853282)
         self.assertEqual(result["p"], 7/32)
         with self.assertRaises(ValueError):

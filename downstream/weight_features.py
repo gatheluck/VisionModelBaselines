@@ -170,6 +170,7 @@ def compare(descriptors, scores, *, distances, draws=10000, seed=20261219, scali
             predicted = np.zeros(4)
         truth = tasks[i] - tasks[j]
         votes.append(np.where(truth == 0, np.nan, .5 + .5 * np.sign(predicted * truth)))
+    votes = np.asarray(votes)
     rates = np.nanmean(votes, axis=0)
     z = (tasks - tasks.mean(0)) / tasks.std(0)
 
@@ -189,5 +190,8 @@ def compare(descriptors, scores, *, distances, draws=10000, seed=20261219, scali
     for _ in range(draws):
         order = rng.permutation(n)
         hits += int(ranked[order[pairs[0]], order[pairs[1]]] @ profile >= observed)
-    return {"concordance": rates.tolist(), "mean": float(rates.mean()),
+    return {"correct_pairs": (votes == 1).sum(0).tolist(),
+            "comparable_pairs": np.isfinite(votes).sum(0).tolist(),
+            "tied_predictions": (votes == .5).sum(0).tolist(),
+            "concordance": rates.tolist(), "mean": float(rates.mean()),
             "rho": float(observed / len(profile)), "p": (hits + 1) / (draws + 1)}

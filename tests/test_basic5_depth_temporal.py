@@ -175,6 +175,11 @@ class TestDepthComponents(unittest.TestCase):
             self.assertFalse(result["record_value"])
             self.assertFalse(result["subset_or_smoke"])
             self.assertFalse(result["canonical_eligible"])
+            revised = result["revision_depth"]
+            self.assertEqual(revised["images"], 3)
+            self.assertEqual(revised["valid_images"], 3)
+            self.assertEqual(revised["valid_pixels"], result["final"]["valid_pixels"])
+            self.assertAlmostEqual(revised["pooled"]**2, revised["squared_error"]/revised["valid_pixels"])
             self.assertEqual(result["split_sha256"], contract.sha256_file(root / "labeled/splits.mat"))
             for key in ("delta1", "delta2", "delta3"):
                 self.assertIn("nyuv2_" + key, json.loads((out / "metrics.json").read_text())["metrics"])

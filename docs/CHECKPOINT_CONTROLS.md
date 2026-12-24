@@ -49,10 +49,19 @@ The partial shape correlation is −0.0204 controlling for mean log rank alone.
 Adding the energy gap and family mismatch gives −0.0489. Only the latter
 matches −0.049. The report retains both specifications.
 
-The ratio of median endpoint distances before and after energy matching is
-13.13, 232.48 and 258.51. The middle value differs from the text's 240.
-The 200M concordance is 0.764493 before rounding (0.764 to three decimals,
-compared with 0.765 in the draft). No adjustment is applied.
+The ratios of median endpoint distances before and after energy matching
+are 13.13, 232.48 and 258.51. For 1B, the two medians are 0.12529128 and
+0.0005389381. Changing to single precision yields 232.46. The median of
+paired ratios is 246.07. Using the lower middle value of each sorted list
+instead of averaging both central values gives 240.50, close to the draft's
+240. The upper middle values give 224.98. The original choice is unknown.
+See `1B_sensitivity` in the report. The default still averages the central pair.
+
+The 200M concordance has 221, 202, 214 and 207 correct orderings out of
+276 per task, with no ties. The exact fraction 844/1,104 rounds directly
+to 0.764 as in the saved text. Rounding first to 0.7645 and then rounding
+half up gives the draft's 0.765. This is a possible explanation. The
+report exposes correct, comparable and tied prediction counts per task.
 
 ## Additional comparisons
 

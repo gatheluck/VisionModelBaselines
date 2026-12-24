@@ -45,6 +45,8 @@ def build_vision(spec, *, family, expected, trainable=False, load_dtype=None):
         raise ValueError("checkpoint config does not match the requested vision family")
     if spec.get("arch") not in ("released", "fixture"):
         raise ValueError("arch must explicitly select released or fixture")
+    if callable(expected):
+        expected = expected(config)
     if spec["arch"] == "released" and any(getattr(config, k, None) != v for k, v in expected.items()):
         raise ValueError("checkpoint architecture differs from the released model profile")
     if config.patch_size != spec["patch_size"] or config.image_size != spec["img_size"]:
