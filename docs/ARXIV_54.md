@@ -168,6 +168,8 @@ reader = QueryReader(context.size(-1)).to(context)
 features = reader(context)
 ```
 
+Use the [v54 SSv2 configuration](SSV2_EXECUTION.md#revised-attentive-probes)
+for the four direct providers and the generator path for RAEv2.
 The reader takes 16 spatial means for DINOv3-7B, SigLIP 2-G and RAEv2.
 The generator's video_frame_tokens already returns these means. V-JEPA
 2.1-g and VGGT-Ω keep all spatiotemporal tokens, allowing temporal
@@ -178,6 +180,11 @@ reader for the revised comparison.
 For the files included in the earlier portable release, see the [package scope](SUBMISSION_SCOPE.md).
 
 ## Appendix figures and checks
+
+For H.13, [composition ratios and alignment](WEIGHT_FEATURES.md#composition-and-alignment)
+are separate comparisons with 59 and 45 coordinates. For H.14 the
+[tie diagnostics](AGREEMENT_PLANE.md#feature-transformations-in-appendix-h14)
+distinguish exact ranks and floating-point sensitivity.
 
 ```sh
 python3 -m downstream.appendix_plots 14 > ranks.svg

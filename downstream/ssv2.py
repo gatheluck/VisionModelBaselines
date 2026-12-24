@@ -78,6 +78,23 @@ def _named(missing, unknown, where: str) -> None:
         raise ConfigError(f"{where}: unknown {', '.join(sorted(unknown))}")
 
 
+REVISED_QUERY = "ssv2_v54_query"
+
+
+def _video_adaptation(cfg):
+    if cfg.get("reader_profile") != REVISED_QUERY:
+        return validate_adaptation(cfg)
+    from downstream.spatial_backbones import attentive_profile, supports_revised_query
+    from downstream.video_recipe import PROFILE
+    kind = cfg["backbone"]["kind"]
+    if (cfg.get("task") != TASK or cfg.get("video_recipe") != PROFILE
+            or cfg.get("adaptation") != "attentive"
+            or not supports_revised_query(kind)):
+        raise ValueError("The v54 query reader requires an inspected SSv2 AP provider")
+    # Validate the underlying provider contract without changing the recorded recipe.
+    return validate_adaptation(dict(cfg, reader_profile=attentive_profile(kind)))
+
+
 def validate_config(cfg: dict) -> None:
     for key in ("output", "out", "result_dir"):
         if key in cfg:
@@ -85,7 +102,7 @@ def validate_config(cfg: dict) -> None:
                 f"config: {key} is set; the output location is fixed at --out")
     _named(TOP_KEYS - set(cfg), set(cfg) - (TOP_KEYS | {"profile", "adaptation", "optimizer_profile", "scheduler_profile", "reader_profile", "video_recipe", "execution", "resume"}), "config")
     try:
-        validate_adaptation(cfg)
+        _video_adaptation(cfg)
     except ValueError as exc:
         raise ConfigError(str(exc)) from exc
     if cfg.get("profile", "legacy") not in ("legacy", CAPTURE_PROFILE):
@@ -269,7 +286,13 @@ class FrozenFrameAverageClassifier(nn.Module):
         super().__init__()
         self.backbone = backbone
         self.adaptation = adaptation
-        self.reader = query_reader(backbone, reader_profile) if adaptation == "attentive" else None
+        if reader_profile == REVISED_QUERY:
+            from downstream.attention import QueryReader
+            if adaptation != "attentive":
+                raise ValueError("The v54 query reader requires attentive probing")
+            self.reader = QueryReader(backbone.out_channels)
+        else:
+            self.reader = query_reader(backbone, reader_profile) if adaptation == "attentive" else None
         self.classifier = nn.Linear(512 if self.reader is not None else getattr(backbone, "global_channels", backbone.out_channels),
                                     num_classes)
         if hasattr(backbone, "classifier_init_std"):
@@ -348,7 +371,7 @@ def run(cfg: dict, out: Path, device_override: str | None = None) -> dict:
     make_deterministic(seed)
     probe = cfg["probe"]
     profile = cfg.get("profile", "legacy")
-    adaptation = validate_adaptation(cfg)
+    adaptation = _video_adaptation(cfg)
     optimization = resolve_optimization(cfg, TASK)
     root = Path(cfg["data_root"])
     num_frames, image_size = int(probe["num_frames"]), int(probe["image_size"])

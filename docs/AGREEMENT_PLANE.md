@@ -130,4 +130,9 @@ and 0.05035 locally. For whitened COCO the ordinary least-squares calculation
 can split four groups of tied predictions at about 1.1e−16. The report
 retains `float_local_xy` for comparison. The observed floating-point change
 of 0.05206 depends on the numerical environment. The exact result satisfies
-the draft bound of 0.051. The source notes' 0.050030 is still unconfirmed.
+the draft bound of 0.051. The additional `qr_local_xy` diagnostic
+fits by QR decomposition and adds the patch term, intercept and image
+term in an alternative evaluation order. On the tested system this
+reproduced the source notes' change of 0.050030 (0.548699 to 0.598729).
+This is a sensitivity check. The original numerical environment remains
+unknown, so the exact tied result stays primary.

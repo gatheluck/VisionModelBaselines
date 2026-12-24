@@ -195,3 +195,30 @@ def compare(descriptors, scores, *, distances, draws=10000, seed=20261219, scali
             "tied_predictions": (votes == .5).sum(0).tolist(),
             "concordance": rates.tolist(), "mean": float(rates.mean()),
             "rho": float(observed / len(profile)), "p": (hits + 1) / (draws + 1)}
+
+
+def composition(state, *, heads=12):
+    """H.13 Frobenius composition ratios, distinct from spectral alignment."""
+    import torch
+
+    def ratio(left, right):
+        denominator = _positive(left.norm() * right.norm())
+        return (left @ right).norm() / denominator
+
+    s = rescale(state, 1.)
+    result = []
+    previous = None
+    for block in _blocks(s):
+        (_, _, qkv, _), (_, _, first, _) = _affine(s, block)
+        if type(heads) is not int or heads < 1 or qkv.shape[1] % heads:
+            raise ValueError("Head count must divide the token width")
+        if previous is not None:
+            result.append(ratio(qkv, previous))
+        output = s[block + "attn.proj.weight"]
+        previous = s[block + "mlp.fc2.weight"]
+        query, key, value = qkv.chunk(3)
+        ov = [ratio(a, b) for a, b in zip(output.chunk(heads, 1), value.chunk(heads))]
+        qk = [ratio(q.T, k) for q, k in zip(query.chunk(heads), key.chunk(heads))]
+        result.extend((torch.quantile(torch.stack(ov), .5), torch.quantile(torch.stack(qk), .5),
+                       ratio(previous, first), ratio(first, output)))
+    return torch.stack(result)

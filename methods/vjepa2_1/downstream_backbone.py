@@ -38,6 +38,7 @@ DENSE_EXECUTION = {
     "distributed_finetune_tasks": ("coco_detection",),
     "ade_ap_revision": "dense_ap_fp32_norm_bias_v1",
 }
+SUPPORTS_REVISED_QUERY = True
 VIDEO_RECIPE = {'interpolation': 'bilinear', 'temporal_rng': 'torch', 'augmentation': 'independent_zero', 'batch_mixing': 'torch'}
 _VARIANTS = {"vit_large": "ema_encoder", "vit_giant_xformers": "target_encoder"}
 

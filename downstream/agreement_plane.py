@@ -44,11 +44,14 @@ def patch_agreement(maps, *, center_positions=False, chunk_size=1024):
     return result
 
 
-def _predict(columns, target, train, test):
-    """Project both splits on training midranks, including the target fit."""
-    designs = [np.column_stack([np.ones(mask.sum()), *(
+def _rank_designs(columns, train, test):
+    """Project both splits on training midranks."""
+    return [np.column_stack([np.ones(mask.sum()), *(
         _relative_ranks(c[train], c[mask]) for c in columns)]) for mask in (train, test)]
-    return _predictions(designs, target[train], len(columns))
+
+
+def _predict(columns, target, train, test):
+    return _predictions(_rank_designs(columns, train, test), target[train], len(columns))
 
 
 def _local(columns, scores, families):

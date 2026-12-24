@@ -63,6 +63,38 @@ class Video(unittest.TestCase):
                 cfg["reader_profile"] = attentive_profile(kind)
         return cfg
 
+    def test_revised_query(self):
+        from downstream.attention import QueryReader
+        from downstream import video_execution
+        for kind, width, count in (("siglip2_g",1536,3956736), ("vggt_omega",2048,4218880),
+                                   ("dinov3_hf",4096,5267456), ("vjepa2_1",1408,3891200)):
+            cfg = self.config(adaptation="attentive", kind=kind)
+            old = cfg.get("reader_profile")
+            cfg["reader_profile"] = "ssv2_v54_query"
+            ssv2.validate_config(cfg)
+            self.assertEqual(cfg["reader_profile"], "ssv2_v54_query")
+            backbone = torch.nn.Identity()
+            backbone.out_channels = width
+            backbone.reader_profile = old
+            backbone.video_tokens = lambda x: x.clone()
+            with mock.patch.object(ssv2, "build_frozen_backbone", return_value=backbone):
+                net = video_execution.model(cfg, "cpu", ssv2)
+            self.assertIsInstance(net.reader, QueryReader)
+            self.assertEqual(sum(p.numel() for p in net.reader.parameters()), count)
+            self.assertEqual(sum(p.numel() for p in net.classifier.parameters()), 89262)
+            tokens = torch.randn(1, 16, width, requires_grad=True)
+            with torch.no_grad():
+                net.classifier.weight.normal_()
+            logits = net(tokens)
+            torch.testing.assert_close(logits, net.classifier(net.reader(tokens)))
+            logits.sum().backward()
+            self.assertIsNone(tokens.grad)
+            self.assertGreater(net.reader.queries.grad.norm().item(), 0)
+            for changes in (dict(task="coco"), dict(adaptation="frozen"),
+                            dict(backbone=cfg["backbone"] | {"kind":"raev2_k7"})):
+                with self.assertRaises(ssv2.ConfigError):
+                    ssv2.validate_config(cfg | changes)
+
     def test_twenty_four_video_recipes_and_source_metadata(self):
         for kind in image_ft.PROFILES:
             for adaptation in ("frozen", "attentive", "finetune"):
@@ -348,15 +380,20 @@ class Video(unittest.TestCase):
             if owner:
                 owner.setUp()
             try:
-                for adaptation in ("frozen", "attentive", "finetune"):
+                cases = [("frozen", False), ("attentive", False), ("finetune", False)]
+                if kind in ("siglip2_g", "vggt_omega", "dinov3_hf", "vjepa2_1"):
+                    cases.append(("attentive", True))
+                for adaptation, revised in cases:
                     with (
-                        self.subTest(kind=kind, adaptation=adaptation),
+                        self.subTest(kind=kind, adaptation=adaptation, revised=revised),
                         tempfile.TemporaryDirectory() as tmp,
                     ):
                         root = Path(tmp)
                         data = root / "data"
                         self.fixture(data)
                         cfg = self.config(data, adaptation, kind)
+                        if revised:
+                            cfg["reader_profile"] = "ssv2_v54_query"
                         cfg["probe"]["batch_size"] = 1
                         cfg["execution"] = {
                             "profile": "captured_video_v1",
@@ -412,6 +449,11 @@ class Video(unittest.TestCase):
                         )
                         self.assertTrue(all(p.grad is None for p in model.parameters()))
                         report = json.loads((root / "out/results.json").read_text())
+                        if revised:
+                            from downstream.attention import QueryReader
+                            self.assertIsInstance(model.reader, QueryReader)
+                            self.assertEqual(report["reader_profile"], "ssv2_v54_query")
+                            self.assertFalse(torch.equal(model.reader.queries, initial["reader.queries"]))
                         self.assertEqual(report["execution"]["updates"], 2)
                         self.assertEqual(
                             report["execution"]["discarded_microbatches"], 1

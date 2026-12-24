@@ -5,10 +5,11 @@ headless pre-LayerNorm state in the [weight-space format](WEIGHT_SPACE.md).
 Use PyTorch for these operations and NumPy for the statistics.
 
 ```python
-from downstream.weight_features import alignment, canonical, descriptors
+from downstream.weight_features import alignment, canonical, composition, descriptors
 
 balance, function = descriptors(state, heads=12)
 transformed, multiplier = canonical(state)
+ratios = composition(state, heads=12)
 mean_log_alignment = alignment(state).log().mean().item()
 ```
 
@@ -30,6 +31,34 @@ mean_log_alignment = alignment(state).log().mean().item()
 - **Section H.13.** The 45 alignment ratios omit the three missing outgoing
   comparisons in the last block. Each row starts with attention to MLP,
   then MLP to attention, attention to attention and MLP to MLP.
+
+## Composition and alignment
+
+For H.13, `composition` uses the Frobenius norm of each product
+divided by the product of the two Frobenius norms. Fold the input
+LayerNorm gains into QKV and the first MLP projection. Ignore biases.
+Each block contributes the median output/value and query/key ratios
+across heads, the MLP product and the attention-to-MLP product. All
+but the last also contribute the MLP-to-next-QKV product. This yields
+59 values. The 45 spectral alignment scores above use a different denominator.
+
+Run `python3 -m downstream.composition_report panel.npz` on a local
+NumPy archive. Use the same 24 methods in all arrays. Provide the
+[checkpoint controls](CHECKPOINT_CONTROLS.md) arrays `matrix_spectra`
+(24, 3, 49, 8), `families` (24) and `scores` (24, 4). Add positive
+`composition` (72, 59) and `alignment` (72, 45) arrays in method-major
+order, epochs 100, 200, 300, and `copies` (24, 45) for the matched
+300-epoch random singular-vector controls. Supply ratios before taking
+logs and omit absent final-block transitions.
+
+Standardize log columns across all 72 checkpoints, then compare the
+24 final checkpoints (every third row). The alignment profile
+correlation is 0.787889 with cosine distance and 0.772002 with Euclidean
+distance. The cubic diagnostic regresses the mean log composition ratio
+on mean log effective rank at epoch 300. Adjust pair ranks for differences
+in rank, log energy and family. This gives 0.102461. These choices recover
+the reported rounded values. The final analysis script and the permutation
+procedure for p = 0.16 have not been verified.
 
 ## Compare the 300-epoch descriptors
 
