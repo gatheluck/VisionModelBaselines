@@ -9,7 +9,7 @@ from downstream.weight_diagnostics import _normalize
 from downstream.weight_features import compare
 
 
-def permutation(x, y, *controls, draws):
+def permutation(x, y, *controls, draws, seed=20261219):
     """Permute predictor labels, keeping the response and controls fixed."""
     n = int((1 + np.sqrt(1 + 8*len(x))) / 2)
     if draws < 1 or n*(n-1)//2 != len(x):
@@ -19,7 +19,7 @@ def permutation(x, y, *controls, draws):
     matrix[pairs] = x
     matrix += matrix.T
     observed = partial(x, y, *controls)
-    rng = np.random.default_rng(20261219)
+    rng = np.random.default_rng(seed)
     count = 0
     for _ in range(draws):
         order = rng.permutation(n)
@@ -28,7 +28,12 @@ def permutation(x, y, *controls, draws):
     return dict(exceedances=count, draws=draws, p=(1+count)/(1+draws))
 
 
-def report(data, *, draws=0):
+def study_report(data):
+    """Use the separate permutation counts in the H.13 verification scripts."""
+    return report(data, draws=10000, cubic_draws=2000)
+
+
+def report(data, *, draws=0, cubic_draws=None):
     def logarithms(name, shape):
         values = np.asarray(data[name], dtype=float)
         if (values.shape != shape or not np.isfinite(values).all()
@@ -75,10 +80,14 @@ def report(data, *, draws=0):
     gain = delta.mean(1)
     normalized_distance = gap(normalized)
     diagnostics = {}
+    if cubic_draws is None:
+        cubic_draws = draws
+    elif not draws:
+        raise ValueError("Both permutation counts are required")
     if draws:
         diagnostics["permutations"] = dict(
             normalized=permutation(normalized_distance, target, draws=draws),
-            cubic=permutation(gap(residual), target, *controls, draws=draws))
+            cubic=permutation(gap(residual), target, *controls, draws=cubic_draws))
     return dict(**diagnostics, normalized_median=float(np.median(normalized)), inside_range=int(inside.sum()),
                 normalized_profile=partial(normalized_distance, target),
                 composition=evaluate(composition), alignment=evaluate(alignment),
@@ -92,7 +101,10 @@ def report(data, *, draws=0):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive")
-    parser.add_argument("--draws", type=int, default=0)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--draws", type=int, default=0)
+    group.add_argument("--study", action="store_true", help="H.13 counts for the two tests")
     args = parser.parse_args()
     with np.load(args.archive, allow_pickle=False) as archive:
-        print(json.dumps(report(archive, draws=args.draws), indent=2, allow_nan=False))
+        result = study_report(archive) if args.study else report(archive, draws=args.draws)
+        print(json.dumps(result, indent=2, allow_nan=False))

@@ -9,7 +9,7 @@ from downstream.weight_diagnostics import _matrix, neighbour_rates, summary_bloc
 from downstream.weight_features import compare
 
 
-def report(data):
+def report(data, *, draws=0):
     scores = _matrix(data["scores"])
     if scores.shape != (24, 4):
         raise ValueError("Expected four probe scores for each of 24 methods")
@@ -38,12 +38,38 @@ def report(data):
     qk = _euclidean(per_block[2::3, :, 6:8].reshape(24, 24))[pairs]
     adjusted = dict(balance=partial(a, target, b), function=partial(b, target, a),
                     query_key=partial(qk, target, b))
-    return dict(gain_matches=int((nearest == np.arange(24)).sum()), gain_rank=gain_rank,
+    extra = {}
+    if draws:
+        from downstream.composition_report import permutation
+        extra["permutations"] = {
+            key: permutation(x, target, control, draws=draws, seed=1)
+            for key, x, control in (("balance", a, b), ("function", b, a), ("query_key", qk, b))}
+    return dict(**extra, gain_matches=int((nearest == np.arange(24)).sum()), gain_rank=gain_rank,
                 subsets=subsets, fold=fold, partial=adjusted)
+
+
+def study_report(data, method_ids):
+    """Reorder complete runs as in the seeded H.11 verification."""
+    ids = np.asarray(method_ids)
+    if ids.shape != (24,) or ids.dtype.kind not in "iu" or len(np.unique(ids)) != 24:
+        raise ValueError("Expected 24 distinct integer study identifiers")
+    order = ids.argsort()
+    rows = (3 * order[:, None] + np.arange(3)).ravel()
+    ordered = {}
+    for key in ("scores", "balance", "function"):
+        x = _matrix(data[key])
+        index = order if key == "scores" else rows
+        if len(x) != len(index):
+            raise ValueError("Mismatched study rows")
+        ordered[key] = x[index]
+    return report(ordered, draws=10000)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive")
-    with np.load(parser.parse_args().archive, allow_pickle=False) as archive:
-        print(json.dumps(report(archive), indent=2, allow_nan=False))
+    parser.add_argument("--study", action="store_true", help="run 10,000 permutations per comparison")
+    args = parser.parse_args()
+    with np.load(args.archive, allow_pickle=False) as archive:
+        result = study_report(archive, archive["method_ids"]) if args.study else report(archive)
+        print(json.dumps(result, indent=2, allow_nan=False))

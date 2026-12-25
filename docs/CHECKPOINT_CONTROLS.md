@@ -54,7 +54,13 @@ are 13.13, 232.48 and 258.51. For 1B, the two medians are 0.12529128 and
 0.0005389381. Changing to single precision yields 232.46. The median of
 paired ratios is 246.07. Using the lower middle value of each sorted list
 instead of averaging both central values gives 240.50, close to the draft's
-240. The upper middle values give 224.98. The original choice is unknown.
+240. The upper middle values give 224.98. The earlier verification code
+takes the reciprocal of the median of the paired after/before distances.
+This gives 12.88319, 245.79151 and 255.57822, available as
+`inverse_median_change` (null if a starting distance is zero). At two
+significant digits the middle value gives 250, so it does not recover
+the printed 240. A later panel with a different aggregation gives
+243.56250, which rounds to 240. Keep the two versions separate.
 See `1B_sensitivity` in the report. The default still averages the central pair.
 
 The 200M concordance has 221, 202, 214 and 207 correct orderings out of
@@ -74,3 +80,52 @@ indices and their scaled embeddings separately for each factor (0.5, 2, 4).
 Only 3 of 117 queries retrieve their own model. For the reverse comparison,
 use archived similarities for the same 72 checkpoints at each size. The random
 reference is closer in 52, 66 and 66 cases respectively.
+
+## Public weight statistics
+
+For each of 36 public checkpoints, use the complete state dictionary
+in the same order as the family labels and the three original Theta
+embedding matrices. The matrices use one row per model.
+
+```python
+from downstream.copy_comparisons import norm_descriptor, norm_report
+
+rows = [norm_descriptor(state) for state in states]
+result = norm_report(rows, families, embeddings)
+```
+
+Use keys `200M`, `1B`, `3B` for the embedding matrices. The first
+42 coordinates are percentiles from zero to 100 in steps of five for
+the log RMS of floating-point tensors, first matrices and higher-order
+tensors, then vectors. Floor mean squares at 1e-24. The extended version
+adds the log count of all floating elements and the log summed squared
+weight of the matrix group. Standardize columns across models and use
+cosine distance. Exclude the query from nearest-family retrieval and
+compare all 630 unordered pairs using Spearman correlation.
+
+| Recorded input | Family matches | 200M | 1B | 3B |
+| --- | ---: | ---: | ---: | ---: |
+| Quantiles | 24/36 | 0.415626 | 0.416843 | 0.251035 |
+| With count and energy | 25/36 | 0.442337 | 0.424058 | 0.256644 |
+
+These are archived results. The tests use small tensors and generated
+embeddings. They do not download the original 36 checkpoints.
+
+### Transfer across encoder sizes
+
+Run `python3 -c 'from downstream.copy_comparisons import transfer; print(transfer())'`
+to read the [transfer results](arxiv54/transfer.csv). The primary query is
+SimCLR v1 and the secondary one is Jigsaw Puzzles++, both at epoch 300.
+Targets are Franca at epoch 300, the same method at epoch 100, or a random
+initialization added to the 72-checkpoint bank. Each fitted transformation
+is evaluated with all three encoder sizes. Only the 200M optimizer includes
+the secondary query and random targets.
+
+Use `retrieval(query, bank, source, target)` with zero-based indices for
+new observations. Ranks start at one and ties share rank. The two norm
+statistics divide the query norm and Euclidean distance by the target
+norm. Raw token and invariant spectral ranks use their own cosine banks.
+For the primary query targeting Franca, all six changes of encoder size
+return the original source as nearest. For the earlier checkpoint only
+the two transfers between 1B and 3B retain cosine rank one. Their
+Euclidean ranks are 6 and 9.
