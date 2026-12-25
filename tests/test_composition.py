@@ -52,6 +52,12 @@ class Composition(unittest.TestCase):
                     alignment=rng.uniform(.2, .9, (72, 45)))
         data["copies"] = data["alignment"][2::3] / 2
         data["copies"][0, :] = data["alignment"][2, :] * 1.01
+        from unittest.mock import patch
+        from downstream import composition_report
+        self.assertTrue(hasattr(composition_report, "study_report"))
+        with patch.object(composition_report, "permutation", return_value={}) as permute:
+            composition_report.study_report(data)
+            self.assertEqual([call.kwargs["draws"] for call in permute.call_args_list], [10000,2000])
         out = report(data)
         self.assertEqual(out["wins"], [23]*4)
         self.assertAlmostEqual(out["median_gain"], np.log(2))

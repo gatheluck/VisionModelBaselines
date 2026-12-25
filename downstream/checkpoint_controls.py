@@ -34,7 +34,7 @@ def _cosine(x):
 
 
 def compression(original, equalized):
-    """Distinguish the appendix distance statistic from three alternatives."""
+    """Distinguish the appendix distance statistic from related alternatives."""
     a, b = (np.asarray(x, dtype=np.float64) for x in (original, equalized))
     if a.shape != b.shape or a.ndim != 3 or a.shape[1] != 3 or len(a) < 2:
         raise ValueError("Expected matched panels at three epochs")
@@ -49,6 +49,7 @@ def compression(original, equalized):
     lower, upper = (len(x) - 1)//2, len(x)//2
     ratios = np.sort(x) / np.sort(y)
     return dict(ratio_of_medians=float(np.median(x) / np.median(y)),
+                inverse_median_change=float(1 / np.median(y / x)) if np.all(x > 0) else None,
                 median_of_ratios=float(np.median(x / y)),
                 lower_middle_ratio=float(ratios[lower]),
                 upper_middle_ratio=float(ratios[upper]))

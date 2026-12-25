@@ -16,6 +16,10 @@ class CheckpointControls(unittest.TestCase):
             return 1 - (a[:, 0]*a[:, 2]).sum(1)
         before, after = distances(vectors), distances(alt)
         stats = c.compression(vectors, alt)
+        self.assertAlmostEqual(stats["inverse_median_change"], 1 / np.median(after / before))
+        equal = vectors.copy()
+        equal[:, 2] = equal[:, 0]
+        self.assertIsNone(c.compression(equal, alt)["inverse_median_change"])
         self.assertAlmostEqual(stats["ratio_of_medians"], np.median(before) / np.median(after))
         self.assertAlmostEqual(stats["median_of_ratios"], np.median(before / after))
         self.assertAlmostEqual(stats["lower_middle_ratio"], sorted(before)[1] / sorted(after)[1])

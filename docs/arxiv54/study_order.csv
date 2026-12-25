@@ -1,0 +1,25 @@
+method,study_id
+BYOL,19
+Barlow Twins,21
+Context Encoder,4
+Context Prediction,1
+DINO,23
+DINOv2,28
+Franca,36
+Instance Discrimination,10
+Jigsaw Puzzles,5
+Jigsaw Puzzles++,9
+LeJEPA,37
+MAE,25
+MSN,34
+MoCo v1,13
+MoCo v2,15
+MoCo v3,22
+PIRL,33
+Rotation,6
+SeLa,18
+SimCLR v1,14
+SimCLR v2,16
+SimSiam,20
+SwAV,17
+iBOT,27

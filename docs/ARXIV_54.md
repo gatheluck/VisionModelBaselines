@@ -190,6 +190,8 @@ for the two parameterizations, update counts and saved ranks. See also
 [the 366 controls](arxiv54/retrieval.csv),
 [how to replay them](WEIGHT_SPACE.md#retrieval-controls) and
 [power-law sensitivity](AGREEMENT_PLANE.md#power-law-sensitivity-in-h14).
+See [public weight statistics and transfer](CHECKPOINT_CONTROLS.md#public-weight-statistics)
+for the [30 transfer trials](arxiv54/transfer.csv).
 For H.13, [composition ratios and alignment](WEIGHT_FEATURES.md#composition-and-alignment)
 are separate comparisons with 59 and 45 coordinates. For H.14 the
 [tie diagnostics](AGREEMENT_PLANE.md#feature-transformations-in-appendix-h14)
@@ -222,8 +224,16 @@ Appendix H.11 uses the [Table 48 archive](CHECKPOINT_REPORT.md) with
 nearest matches from epoch 300 to 100, gain and rank association, partial
 correlations and fold-specific scaling. For the random check it samples 20
 of 121 coordinates without replacement 200 times with NumPy seed 20261221.
-The archive must be supplied separately. This does not recompute permutation
-p-values.
+Supply the archive separately. To recompute the three H.11 p-values,
+add an integer vector named `method_ids` using the
+[study identifiers](arxiv54/study_order.csv) aligned to your 24 methods.
+Run `python3 -m downstream.scale_controls panel.npz --study`.
+Only this verification sorts entire runs by study ID. Each comparison
+starts a fresh NumPy generator at seed 1 and permutes predictor labels
+10,000 times. The numbers of draws at or above the observed correlations
+are 3,410 (balance), 2 (function) and 0 (query/key). Add one to the
+count and denominator to obtain 0.341066, 0.000300 and 0.000100.
+Do not change the row order for H.13.
 
 [Final validation counts](arxiv54/finetune_trials.csv) support Table 50
 and the [H.15 controls and learning-rate discrepancy](WEIGHT_SPACE.md#appendix-h15-controls).

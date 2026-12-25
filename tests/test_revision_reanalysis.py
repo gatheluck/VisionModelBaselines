@@ -123,6 +123,29 @@ class Results(unittest.TestCase):
         qk = b[2::3][:, [j for j in range(1, 121) if j % 10 in (7, 8)]]
         self.assertAlmostEqual(result["partial"]["query_key"],
                                np.corrcoef(residual(qk), residual(data["scores"]))[0, 1])
+        import inspect
+        self.assertIn("draws", inspect.signature(report).parameters)
+        rng = np.random.default_rng(1)
+        def rho(x):
+            return np.corrcoef(residual(x), residual(data["scores"]))[0, 1]
+        count = sum(rho(qk[rng.permutation(24)]) >= rho(qk) for _ in range(29))
+        simulated = report(data, draws=29)["permutations"]
+        self.assertEqual(set(simulated), {"balance", "function", "query_key"})
+        self.assertEqual(simulated["query_key"], dict(draws=29, exceedances=count, p=(count+1)/30))
+        import downstream.scale_controls as scale
+        self.assertTrue(hasattr(scale, "study_report"))
+        ids = np.arange(24)[::-1]
+        from unittest.mock import patch
+        with patch.object(scale, "report", return_value={}) as mocked:
+            scale.study_report(data, ids)
+            ordered = mocked.call_args.args[0]
+            np.testing.assert_array_equal(ordered["scores"], data["scores"][::-1])
+            for k in ("balance", "function"):
+                np.testing.assert_array_equal(ordered[k], data[k].reshape(24,3,-1)[::-1].reshape(data[k].shape))
+            self.assertEqual(mocked.call_args.kwargs["draws"],10000)
+        for invalid in (ids[:-1], ids*0, ids+0.5):
+            with self.assertRaises(ValueError):
+                scale.study_report(data, invalid)
         for v in result["partial"].values():
             self.assertLessEqual(abs(v), 1)
         with self.assertRaises(ValueError):

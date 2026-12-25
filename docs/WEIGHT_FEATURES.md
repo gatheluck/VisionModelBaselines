@@ -57,20 +57,25 @@ correlation is 0.787889 with cosine distance and 0.772002 with Euclidean
 distance. The cubic diagnostic regresses the mean log composition ratio
 on mean log effective rank at epoch 300. Adjust pair ranks for differences
 in rank, log energy and family. This gives 0.102461. These choices recover
-the reported rounded values. The final analysis script and the permutation
-procedure for p = 0.16 have not been verified.
+the reported rounded values. The supplementary verification
+scripts use separate permutation counts.
 
-To check sensitivity, run
-`python3 -m downstream.composition_report panel.npz --draws 10000`.
-This diagnostic extends the recorded one-sided Mantel test to partial
-correlations. With seed 20261219, permute the rows and columns of the
-predictor distance matrix together and refit the controls for each draw.
-Count ties as exceedances and add one to the numerator and denominator.
-The cubic statistic gives 1,651 exceedances (p = 0.16518, rounding to
-0.17). For normalized alignment there are 2,610 (p = 0.26107).
-Its correlation, 0.063461, rounds directly to 0.063. Rounding to four
-decimals first can give the reported 0.064. The original rounding order
-is unknown.
+Run `python3 -m downstream.composition_report panel.npz --study`.
+Use the original panel order, as listed in the
+[checkpoint index](arxiv54/study_order.csv), without sorting by ID.
+Restart the generator at seed 20261219 for each one-sided test. Permute
+the predictor's rows and columns together and refit any controls. Count
+ties as exceedances and add one to both count and denominator.
+
+| Comparison | Draws | Exceedances | Corrected p |
+| --- | ---: | ---: | ---: |
+| Normalized alignment | 10,000 | 2,610 | 0.261074 |
+| Cubic adjustment | 2,000 | 318 | 0.159420 |
+
+These match the archived statistics for v54. Using `--draws 10000` for
+both instead gives 0.16518 for the cubic test. The normalized correlation
+0.063461 rounds directly to 0.063. Rounding to four decimals first can
+give the reported 0.064. The original rounding order is unknown.
 
 ## Compare the 300-epoch descriptors
 
