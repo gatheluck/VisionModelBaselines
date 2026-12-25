@@ -136,3 +136,44 @@ term in an alternative evaluation order. On the tested system this
 reproduced the source notes' change of 0.050030 (0.548699 to 0.598729).
 This is a sensitivity check. The original numerical environment remains
 unknown, so the exact tied result stays primary.
+
+## Power-law sensitivity in H.14
+
+The original per-matrix exponent fitter is unavailable. To compare
+explicit alternatives, use the positive squared singular values of each
+weight matrix with both dimensions at least 32. Fit a continuous Pareto
+tail by maximum likelihood. Try each lower cutoff through the 80th
+percentile (index rounded down). `left` minimizes the maximum absolute
+difference at the left edge of each empirical CDF step. `two_sided`
+uses both edges. `fixed` uses only the final cutoff. Discard no matrices
+silently. A constant spectrum cannot define this fit.
+
+Given a mapping from each of the 104 model names in
+[the parameter table](arxiv54/plane_ranks.csv) to its eligible singular
+value vectors, run:
+
+```python
+import numpy as np
+from downstream.parameter_plane import power_law, power_report
+
+panel = {name: np.mean([power_law(s, "left") for s in spectra], axis=0)
+         for name, spectra in by_model.items()}
+print(power_report(panel))
+```
+
+Each row averages the exponent and the product of the exponent with
+the base-10 logarithm of that matrix's largest eigenvalue. To analyze
+known estimates directly, supply those two means in the same order.
+The output is the change in held-out correlation when adding one
+statistic to image agreement, patch agreement and model size.
+The three checks below use 9,788 matrices. All fits hold out families.
+
+| Cutoff | SSv2 global, exponent | ADE20K local, weighted | NYUv2 local, weighted |
+|---|---:|---:|---:|
+| Study record | 0.005735 | 0.018044 | 0.017244 |
+| Left | 0.004961 | 0.017735 | 0.016135 |
+| Two-sided | 0.005388 | 0.017170 | 0.016540 |
+| Fixed | 0.005895 | 0.019912 | 0.018706 |
+
+None matches all three recorded values. Treat the alternatives as
+sensitivity checks until the original fitter or estimates are available.
