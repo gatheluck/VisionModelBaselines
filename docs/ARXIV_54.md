@@ -85,7 +85,43 @@ inputs. They do not download models, train networks or infer missing scores.
   for Tables 46–49 and [five-epoch fine-tuning](WEIGHT_SPACE.md)
   for Table 50.
 
-## Check the 3D and 4D classification sweeps
+## Replay held-out selection across tasks
+
+The [47 recorded decisions](arxiv54/heldout.csv) give the selected rate,
+raw validation score and printed value. For the 41 available conditions
+the last column lists the attempted rates in ascending order. Run the
+following on one or more saved result files, one per condition.
+
+```sh
+python3 -m downstream.heldout_selection run1/result.json run2/result.json
+```
+
+The JSON output separates an exact rate and score match (`matches`) from
+a match at printed precision (`display_matches`). It lists every condition
+omitted from the invocation under `unverified`. Exit status 0 covers only
+the supplied records. A discrepancy returns 1. Invalid histories, repeated
+conditions and missing or unverified grids return 2.
+
+| Selection rule | Conditions | Held-out criterion |
+| --- | ---: | --- |
+| count | 19 | Most correct predictions on cached 3D and 4D features |
+| percentage | 1 | Highest raw ImageNet Top-1 for V-JEPA, allowing the upper endpoint 10 |
+| maximum | 18 | Highest Top-1 or segmentation mIoU |
+| minimum | 9 | Lowest NYUv2 RMSE in metres |
+
+Use the final epoch and break ties toward the smaller learning rate.
+The two dense tasks use 40 epochs. ADE20K holds out 1,010 training images
+and NYUv2 holds out 80. Keep divergent trials in the grid and exclude them
+from selection. The final validation score never selects a rate.
+
+Across the 41 available records, all 301 trials were accounted for,
+including ten divergent attempts. All 41 selected rates, raw scores and
+displayed values matched. Six v54 records were removed in a later
+release. Both classification tasks for MonST3R and D²USt3R and the
+NYUv2 and SSv2 runs for Cosmos 3 Super retain their reported scores
+with blank grids. They have not been independently replayed.
+
+### Check the 3D and 4D classification sweeps
 
 For one saved ASIS classification result with cached features, run
 

@@ -1,4 +1,4 @@
-"""Recompute the revised 3D/4D cached classifier selection from one result.json.
+"""Recompute held-out selections and compare with the revised study.
 
 The paper's cached-feature classification protocol uses held-out training
 examples to pick a rate and validation only to report the final score.
@@ -146,3 +146,238 @@ def audit_selection(record):
         return _audit(record)
     except (KeyError, TypeError, AttributeError, OverflowError) as exc:
         raise ValueError("Malformed classification sweep") from exc
+
+
+def references():
+    """Return the 47 v54 learning-rate decisions at recorded and printed precision."""
+    from .arxiv54 import DATA, _rows
+
+    rows = {}
+    for row in _rows(DATA, "heldout", 47):
+        key = row["model"], row["task"]
+        _require(
+            key not in rows
+            and row["rule"] in ("count", "percentage", "maximum", "minimum"),
+            "Duplicate or invalid reference",
+        )
+        rows[key] = dict(row, rate=float(row["rate"]), value=float(row["value"]))
+    return rows
+
+
+def _trial_scores(record, rule):
+    import math
+
+    task = record["task"]
+    train, n, val, epochs = {
+        **_SPLITS,
+        "nyuv2": (715, 80, 654, 40),
+        "ade20k": (19200, 1010, 2000, 40),
+    }[task]
+    metric = {"nyuv2": "RMSE_m", "ade20k": "mIoU"}.get(task, "top1")
+    _require(
+        record["protocol"] == "heldout_lr_v1"
+        and record["status"] == "COMPLETED_VALID"
+        and record["smoke"] is False
+        and type(record["seed"]) is int
+        and record["seed"] == 0
+        and record["epochs"] == epochs
+        and record.get("selection_split", "train_heldout") == "train_heldout",
+        "Invalid protocol",
+    )
+    grid = sorted(record["grid"])
+    _require(
+        len(grid) >= 3
+        and all(type(x) in (float, int) and math.isfinite(x) and x > 0 for x in grid)
+        and len(set(grid)) == len(grid),
+        "Invalid grid",
+    )
+    trials = record["per_lr"]
+    if rule == "percentage":
+        spec, sizes = record["heldout_spec"], record["sizes"]
+        _require(
+            grid == [0.01, 0.03, 0.1, 0.3, 1, 3, 10]
+            and record["selection_split"] == "train_heldout"
+            and (sizes["train"], sizes["heldout"], sizes["val"]) == (train, n, val)
+            and spec["n"] == n
+            and spec["seed"] == 0
+            and re.fullmatch("[a-f0-9]{64}", spec["sha256"]),
+            "Wrong percentage sweep",
+        )
+        _require(sorted(map(float, trials)) == grid, "Incomplete sweep")
+        scores = {}
+        for key, t in trials.items():
+            for name in ("heldout", "val"):
+                h = t[name + "_history"]
+                _require(
+                    len(h) == epochs
+                    and all(map(_percentage, h))
+                    and h[-1] == t[name + "_final"],
+                    "Invalid classification history",
+                )
+            _require(
+                t.get("diverged", False) is False
+                and t.get("lr", float(key)) == float(key),
+                "Invalid trial",
+            )
+            scores[float(key)] = (t["heldout_final"], t["val_final"])
+        return grid, scores
+
+    sizes = record["split_sizes"]
+    digest = record["heldout_ids_sha256"]
+    _require(
+        record["metric"] == metric
+        and re.fullmatch("[a-f0-9]{64}", digest)
+        and sizes["heldout_ids_sha256"] == digest
+        and (
+            sizes["train"],
+            sizes["heldout"],
+            sizes["validation"],
+            sizes["raw_train"],
+            sizes["raw_validation"],
+        )
+        == (train, n, val, train + n, val),
+        "Wrong metric or split",
+    )
+    _require(sorted(t["lr"] for t in trials) == grid, "Incomplete sweep")
+    scores = {}
+    for t in trials:
+        lr = t["lr"]
+        if t.get("diverged") is True:
+            _require(
+                1 <= t["diverged_epoch"] <= epochs
+                and t["diverged_step"] >= 0
+                and t.get("heldout") is None
+                and t.get("validation") is None
+                and "history" not in t,
+                "Invalid divergence",
+            )
+            continue
+        history = t["history"]
+        _require(
+            t.get("diverged", False) is False and len(history) == epochs == t["epoch"],
+            "Incomplete training",
+        )
+        for epoch, row in enumerate(history, 1):
+            _require(
+                row["epoch"] == epoch and row.get("lr", lr) == lr, "Wrong epoch or rate"
+            )
+            for field in ("heldout", "validation"):
+                value = row[field]
+                _require(
+                    type(value) in (int, float) and math.isfinite(value),
+                    "Nonfinite history",
+                )
+        pair = t["heldout"], t["validation"]
+        _require(
+            pair == (history[-1]["heldout"], history[-1]["validation"]),
+            "Inconsistent final epoch",
+        )
+        scores[lr] = pair
+    return grid, scores
+
+
+def replay(record, refs=None):
+    """Verify the selection first, then flag differences from the published run."""
+    if refs is None:
+        refs = references()
+    try:
+        ref = refs[record["model"], record["task"]]
+        expected = list(map(float, ref["grid"].split()))
+        _require(
+            expected and sorted(record["grid"]) == expected,
+            "Unverified or different rate grid",
+        )
+        rule = ref["rule"]
+        if rule == "count":
+            report = audit_selection(record)
+            lr, value = report["selected_lr"], report["validation_top1"]
+        else:
+            grid, scores = _trial_scores(record, rule)
+            direction = 1 if rule == "minimum" else -1
+            lr = min(scores, key=lambda r: (direction * scores[r][0], r))
+            value = scores[lr][1]
+            inside = grid[0] < lr < grid[-1]
+            _require(
+                record["interior"] is inside
+                and (inside or (rule == "percentage" and lr == 10)),
+                "Unexpected endpoint",
+            )
+            field = (
+                "reported_val_final_top1" if rule == "percentage" else "reported_value"
+            )
+            _require(
+                lr == record["selected_lr"]
+                and value == record[field] == record["final_epoch_value"],
+                "Inconsistent report",
+            )
+            for field, step in (("next_smaller", -1), ("next_larger", 1)):
+                if field not in record:
+                    continue
+                i = grid.index(lr) + step
+                neighbor = grid[i] if 0 <= i < len(grid) else None
+                if neighbor is None:
+                    outcome = "grid_end"
+                elif neighbor not in scores:
+                    outcome = "diverged"
+                else:
+                    outcome = (
+                        "tied" if scores[neighbor][0] == scores[lr][0] else "worse"
+                    )
+                _require(
+                    record[field]["lr"] == neighbor
+                    and record[field]["outcome"] == outcome,
+                    "Wrong neighboring rate",
+                )
+        digits = len(ref["display"].split(".")[1])
+        return {
+            "model": record["model"],
+            "task": record["task"],
+            "selected_lr": lr,
+            "value": value,
+            "matches": lr == ref["rate"] and value == ref["value"],
+            "display_matches": f"{value:.{digits}f}" == ref["display"],
+        }
+    except (KeyError, TypeError, AttributeError, OverflowError) as exc:
+        raise ValueError("Malformed or unknown sweep") from exc
+
+
+def main():
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("files", type=Path, nargs="+")
+    args = parser.parse_args()
+    refs = references()
+    remaining = set(refs)
+    results = []
+    total = 0
+    for path in args.files:
+        try:
+            record = json.loads(path.read_bytes())
+            result = replay(record, refs)
+            key = result["model"], result["task"]
+            _require(key in remaining, "Duplicate condition")
+            remaining.remove(key)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        results.append(result)
+        total += len(record["grid"])
+    matched = sum(r["matches"] and r["display_matches"] for r in results)
+    print(
+        json.dumps(
+            {
+                "trials": total,
+                "matched": matched,
+                "results": results,
+                "unverified": sorted(remaining),
+            },
+            indent=2,
+        )
+    )
+    return int(matched != len(results))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

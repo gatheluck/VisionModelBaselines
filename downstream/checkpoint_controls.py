@@ -12,9 +12,9 @@ def statistics(spectra):
             or np.any(a[..., [0, 1, 5]] <= 0) or np.any(a[..., 1] > 1)):
         raise ValueError("Expected three epochs and 49 valid spectra per method")
     energy = a[..., 0]**2 / a[..., 1]
-    return dict(energy=energy.sum(-1), rank=np.log(a[..., 5]).mean(-1),
-                blocks=energy[..., 1:].reshape(len(a), 3, 12, 4).sum(-1),
-                shape=a[..., 1:7].reshape(len(a), 3, 294))
+    return {"energy": energy.sum(-1), "rank": np.log(a[..., 5]).mean(-1),
+                "blocks": energy[..., 1:].reshape(len(a), 3, 12, 4).sum(-1),
+                "shape": a[..., 1:7].reshape(len(a), 3, 294)}
 
 
 def _counts(distance):
@@ -22,7 +22,7 @@ def _counts(distance):
     np.fill_diagonal(d, np.inf)
     idx = np.arange(len(d))
     nn = d.argmin(1)
-    return dict(own_run=int((nn//3 == idx//3).sum()), same_epoch=int((nn%3 == idx%3).sum()))
+    return {"own_run": int((nn//3 == idx//3).sum()), "same_epoch": int((nn%3 == idx%3).sum())}
 
 
 def _cosine(x):
@@ -48,11 +48,16 @@ def compression(original, equalized):
         raise ValueError("Undefined endpoint ratio")
     lower, upper = (len(x) - 1)//2, len(x)//2
     ratios = np.sort(x) / np.sort(y)
-    return dict(ratio_of_medians=float(np.median(x) / np.median(y)),
-                inverse_median_change=float(1 / np.median(y / x)) if np.all(x > 0) else None,
-                median_of_ratios=float(np.median(x / y)),
-                lower_middle_ratio=float(ratios[lower]),
-                upper_middle_ratio=float(ratios[upper]))
+    # Diagnostic only. Rounding a relative distance before taking its
+    # reciprocal can change the last printed significant digit.
+    change = np.median(y / x) if np.all(x > 0) else None
+    early = float(format(1 / float(format(change, ".2g")), ".2g")) if change is not None else None
+    return {"rounded_before_inversion": early,
+                "ratio_of_medians": float(np.median(x) / np.median(y)),
+                "inverse_median_change": float(1 / change) if change is not None else None,
+                "median_of_ratios": float(np.median(x / y)),
+                "lower_middle_ratio": float(ratios[lower]),
+                "upper_middle_ratio": float(ratios[upper])}
 
 
 def geometry(panel):
@@ -105,9 +110,9 @@ def retrieval(panel, copies, *, final=False):
     gaps = d[np.arange(0, len(bank), 3), np.arange(2, len(bank), 3)]
     if not gaps.all():
         raise ValueError("Source endpoints must differ")
-    return dict(source=int((nearest == source).sum()),
-                own_run=int((nearest//3 == source//3).sum()),
-                relative_distance=float(np.median(matches[np.arange(len(source)), source])/np.median(gaps)))
+    return {"source": int((nearest == source).sum()),
+                "own_run": int((nearest//3 == source//3).sum()),
+                "relative_distance": float(np.median(matches[np.arange(len(source)), source])/np.median(gaps))}
 
 
 def random_targets(energy):
@@ -137,8 +142,8 @@ def random_probe(panel, queries):
         raise ValueError("No variation in training embeddings")
     weights = np.linalg.solve(gram + np.eye(72)*gram.trace()/72, np.tile([-100, 0, 100], 24))
     prediction = 200 + (y - pool.mean(0)) @ (design.T @ weights)
-    return dict(nearest=nearest.tolist(), cosine=(1-distances[72:, :72].min(1)).tolist(),
-                trained_median=float(np.median(1-trained.min(1))), epoch=prediction.tolist())
+    return {"nearest": nearest.tolist(), "cosine": (1-distances[72:, :72].min(1)).tolist(),
+                "trained_median": float(np.median(1-trained.min(1))), "epoch": prediction.tolist()}
 
 
 def report(data):
@@ -148,9 +153,9 @@ def report(data):
         raise ValueError("Expected 24 CTRL methods")
     middle = np.median(energy)
     factors = np.sqrt(middle / energy)
-    result = dict(random_targets=random_targets(energy), median_energy=float(middle), factors=[float(factors.min()), float(factors.max())],
-                  decreasing=int((np.diff(energy, axis=1) < 0).all(1).sum()),
-                  ratio=np.median(energy/energy[:, :1], axis=0).tolist())
+    result = {"random_targets": random_targets(energy), "median_energy": float(middle), "factors": [float(factors.min()), float(factors.max())],
+                  "decreasing": int((np.diff(energy, axis=1) < 0).all(1).sum()),
+                  "ratio": np.median(energy/energy[:, :1], axis=0).tolist()}
     for name, x in (("energy", np.log(energy)), ("blocks", np.log(values["blocks"])),
                     ("shape", values["shape"])):
         result[name] = _counts(_euclidean(x.reshape(72, -1)))
