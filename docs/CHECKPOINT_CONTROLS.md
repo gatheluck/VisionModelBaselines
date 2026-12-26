@@ -66,7 +66,9 @@ See `1B_sensitivity` in the report. The default still averages the central pair.
 The 200M concordance has 221, 202, 214 and 207 correct orderings out of
 276 per task, with no ties. The exact fraction 844/1,104 rounds directly
 to 0.764 as in the saved text. Rounding first to 0.7645 and then rounding
-half up gives the draft's 0.765. This is a possible explanation. The
+half up gives the draft's 0.765. The same rule would turn the 1B
+comparison (791/1,104) into 0.717 instead of the recorded 0.716. A
+single double-rounding rule therefore cannot explain both values. The
 report exposes correct, comparable and tied prediction counts per task.
 
 ## Additional comparisons
@@ -129,3 +131,48 @@ For the primary query targeting Franca, all six changes of encoder size
 return the original source as nearest. For the earlier checkpoint only
 the two transfers between 1B and 3B retain cosine rank one. Their
 Euclidean ranks are 6 and 9.
+
+
+### Offline public checkpoint controls
+
+Use the [36-model inventory](arxiv54/public_models.csv) with
+[public_copies](../downstream/public_copies.py). The name separates
+the Hub owner and model with `__`. Supply local weights, the original
+config, and a list of keys in model registration order. With Transformers
+4.53.1 this is the model state dictionary order including persistent
+buffers. Older checkpoints can require restoring position or attention
+indices. An alphabetically sorted file can have the right names and
+still produce a different randomization.
+
+```python
+from downstream import public_copies as controls
+
+row = controls.inventory()[i]  # zero-based study index
+state = controls.load(weights_path, config_path, keys, row)
+randomized = controls.spectral(state, i)
+if row["copies"] == "yes":
+    changed = controls.permute(state, model.config.to_dict(), i, level=50)
+if row["family"] in ("vit", "deit"):
+    scaled, reference_eps = controls.rescale(state, 2, model.config.layer_norm_eps)
+```
+
+Pass paths as `pathlib.Path`. Loading checks SHA-256 of each file,
+family, key order and floating element count. Use CPU tensors. Run each
+operation independently on the original state. Unchanged entries may
+share storage. Keep inputs and outputs read-only.
+
+* For the 30 eligible models, move 10, 50 or 100 percent of hidden units
+  and attention heads (at least two), preserving groups and paired axes.
+  Compare the hidden output against the original with the same input.
+* For all 36, randomize the two singular bases of each eligible floating
+  weight after flattening dimensions after the first. This control
+  preserves singular values before the final cast, not predictions.
+* For the 13 split-attention ViT and DeiT models use factors 0.5, 2 and 4.
+  Compare the modified model at its original epsilon with the original
+  weights at `reference_eps`. The reference epsilon is divided by the
+  squared factor.
+
+Run `python3 -m unittest tests.test_public_copies` for small CPU examples.
+The recorded orders match all 36 digests. Full checkpoint files and
+order lists are external inputs. Model-wide inference and extraction
+from these files have not been repeated here.

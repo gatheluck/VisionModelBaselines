@@ -85,6 +85,32 @@ inputs. They do not download models, train networks or infer missing scores.
   for Tables 46–49 and [five-epoch fine-tuning](WEIGHT_SPACE.md)
   for Table 50.
 
+## Check the 3D and 4D classification sweeps
+
+For one saved ASIS classification result with cached features, run
+
+```sh
+python3 -c 'import json, sys; from downstream.heldout_selection import audit_selection; print(audit_selection(json.load(sys.stdin)))' < result.json
+```
+
+The [selection code](../downstream/heldout_selection.py) checks the
+`heldout_lr_v1` record, split sizes, learning rates, training histories and
+final validation score. For ImageNet-1K use 10,000 held-out training
+images and 100 epochs. For SSv2 use 8,450 held-out examples and 50 epochs.
+Convert the last held-out percentage to a correct count (within 0.01 of an
+integer). Prefer the lower rate on ties. Only then read validation Top-1.
+
+Start with 0.0001, 0.0005, 0.001, 0.005, 0.01, 0.05 and 0.1. Extend to
+0.5 and 1 if the upper endpoint wins, then to 5 and 10 if 1 wins.
+The recorded ImageNet run for π³ stopped at 1. Do not apply this grid
+to the generative or world-model sweeps.
+
+Of 19 v54 conditions, the 15 available records cover 151 trials. The
+selected rates and validation scores match the study records. The later
+release removed both tasks for MonST3R and D²USt3R. These four conditions
+remain unverified for v54. Checking trial summaries cannot establish
+feature identity or replace retraining.
+
 ## Recompute the probe tables
 
 Each model, task and probe has seeds 0, 1 and 2. The trial table uses the
@@ -191,7 +217,9 @@ for the two parameterizations, update counts and saved ranks. See also
 [how to replay them](WEIGHT_SPACE.md#retrieval-controls) and
 [power-law sensitivity](AGREEMENT_PLANE.md#power-law-sensitivity-in-h14).
 See [public weight statistics and transfer](CHECKPOINT_CONTROLS.md#public-weight-statistics)
-for the [30 transfer trials](arxiv54/transfer.csv).
+for the [36 public checkpoints](arxiv54/public_models.csv),
+[copy generation](CHECKPOINT_CONTROLS.md#offline-public-checkpoint-controls) and
+the [30 transfer trials](arxiv54/transfer.csv).
 For H.13, [composition ratios and alignment](WEIGHT_FEATURES.md#composition-and-alignment)
 are separate comparisons with 59 and 45 coordinates. For H.14 the
 [tie diagnostics](AGREEMENT_PLANE.md#feature-transformations-in-appendix-h14)
