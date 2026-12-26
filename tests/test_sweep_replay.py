@@ -232,3 +232,139 @@ class Batch(unittest.TestCase):
             self.assertFalse(
                 json.loads(mismatch.stdout)["results"][0]["display_matches"]
             )
+
+
+class Evidence(unittest.TestCase):
+    def test_metadata(self):
+        for case in (
+            {"metric": "RMSE_m"},
+            {"next_larger": {"lr": 8, "outcome": "worse"}},
+            {"selected_lr_float_rule": 999},
+            {"heldout_ids_sha256": "b" * 64},
+        ):
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                h.replay(dict(sweep(), **case))
+        for case in (
+            {"code_provenance": {"protocol": "other"}},
+            {"selected_lr": 0.01, "seed": False},
+        ):
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                h.replay(dict(depth(), **case))
+
+    def test_evaluation_ids(self):
+        d = depth()
+        d["split_sizes"]["evaluation_ids"] = list(range(654))
+        self.assertTrue(h.replay(d)["matches"])
+        d["split_sizes"]["evaluation_ids"][-1] = 0
+        with self.assertRaises(ValueError):
+            h.replay(d)
+
+    def test_evidence(self):
+        for change in (
+            {"diverged_epoch": 1.25},
+            {"diverged_step": True},
+            {"diverged_phase": "train"},
+            {"history": []},
+            {"diverged_reason": "unverified"},
+        ):
+            t = {
+                "lr": 0.001,
+                "diverged": True,
+                "diverged_epoch": 1,
+                "diverged_step": 0,
+                "heldout": None,
+                "validation": None,
+            }
+            d = depth()
+            d["per_lr"][0] = dict(t, **change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                h.replay(d)
+
+    def test_float_rule(self):
+        d = sweep()
+        d["selected_lr_float_rule"] = 5
+        d["next_larger"] = {"lr": 10, "outcome": "worse"}
+        self.assertTrue(h.replay(d)["matches"])
+        d["per_lr"]["10"]["heldout_final"] = d["per_lr"]["10"]["heldout_history"][
+            -1
+        ] = d["per_lr"]["5"]["heldout_final"] + 0.000001
+        d["next_larger"]["outcome"] = "tied"
+        with self.assertRaises(ValueError):
+            h.replay(d)
+        d["selected_lr_float_rule"] = 10
+        self.assertTrue(h.replay(d)["matches"])
+
+
+class FirstPass(unittest.TestCase):
+    def test_repeat(self):
+        d = sweep()
+        old = copy.deepcopy(d)
+        old.update(grid=d["grid"][:9], selected_lr=1, interior=False)
+        old["per_lr"] = {k: t for k, t in old["per_lr"].items() if float(k) <= 1}
+        old["final_epoch_value"] = 90
+        old["reported_val_final_top1"] = 90
+        pin = d["first_pass_check"]
+        pin.update(
+            atol=1e-6,
+            per_lr=[{"lr": x, "heldout": 0.0, "validation": 0.0} for x in old["grid"]],
+            largest_delta=0.0,
+        )
+        self.assertTrue(hasattr(h, "compare_passes"))
+        self.assertEqual(h.compare_passes(old, d)["rates"], 9)
+        for key, val in (
+            ("seed", 4),
+            ("model", "other"),
+            ("selected_lr", 0.1),
+            ("final_epoch_value", 89.0),
+        ):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                h.compare_passes(dict(old, **{key: val}), d)
+        trial = old["per_lr"]["1"]
+        trial["val_history"][-1] = trial["val_final"] = old["final_epoch_value"] = old[
+            "reported_val_final_top1"
+        ] = 90 - 1e-8
+        with self.assertRaises(ValueError):
+            h.compare_passes(old, d)
+        pin["per_lr"][-1]["validation"] = 90 - trial["val_final"]
+        with self.assertRaises(ValueError):
+            h.compare_passes(old, d)
+        pin["largest_delta"] = 90 - trial["val_final"]
+        self.assertGreater(h.compare_passes(old, d)["largest_delta"], 0.0)
+        pin["per_lr"][-1]["validation"] *= -1
+        with self.assertRaises(ValueError):
+            h.compare_passes(old, d)
+        trial["val_history"][-1] = trial["val_final"] = old["final_epoch_value"] = old[
+            "reported_val_final_top1"
+        ] = 89
+        pin["per_lr"][-1]["validation"] = pin["largest_delta"] = 1.0
+        with self.assertRaises(ValueError):
+            h.compare_passes(old, d)
+
+    def test_split_change(self):
+        d = depth()
+        old = copy.deepcopy(d)
+        old["per_lr"] = old["per_lr"][:3] + old["per_lr"][4:5]
+        old["grid"] = [t["lr"] for t in old["per_lr"]]
+        old["selected_lr"] = 0.001
+        for rec in (d, old):
+            t = rec["per_lr"][0]
+            t["heldout"] = t["history"][-1]["heldout"] = 0.6
+            rec["selected_lr"] = 0.001
+            rec["reported_value"] = rec["final_epoch_value"] = t["validation"]
+            rec["checkpoint_sha256"] = "a" * 64
+        old["interior"] = False
+        d["first_pass_check"] = {
+            "selected_lr": 0.001,
+            "grid": old["grid"],
+            "per_lr": [
+                {"lr": x, "heldout": 0.0, "validation": 0.0} for x in old["grid"]
+            ],
+            "atol": 1e-6,
+            "largest_delta": 0.0,
+        }
+        self.assertEqual(h.compare_passes(old, d)["rates"], 4)
+        with self.assertRaises(ValueError):
+            h.compare_passes(dict(old, checkpoint_sha256="b" * 64), d)
+        old["heldout_ids_sha256"] = old["split_sizes"]["heldout_ids_sha256"] = "a" * 64
+        with self.assertRaises(ValueError):
+            h.compare_passes(old, d)

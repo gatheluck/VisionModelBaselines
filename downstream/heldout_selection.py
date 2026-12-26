@@ -42,7 +42,83 @@ def _score(trial, epochs, n):
     return hits, trial["val_final"]
 
 
+def _neighbors(record, grid, scores, lr):
+    for field, step in (("next_smaller", -1), ("next_larger", 1)):
+        if field not in record:
+            continue
+        i = grid.index(lr) + step
+        neighbor = grid[i] if 0 <= i < len(grid) else None
+        if neighbor is None:
+            outcome = "grid_end"
+        elif neighbor not in scores:
+            outcome = "diverged"
+        else:
+            outcome = "tied" if scores[neighbor][0] == scores[lr][0] else "worse"
+        _require(
+            record[field]["lr"] == neighbor and record[field]["outcome"] == outcome,
+            "Wrong neighboring rate",
+        )
+
+
+def _metadata(record):
+    task = record["task"]
+    if task in _SPLITS:
+        _require(
+            record.get("metric", "top1") == "top1", "Unexpected classification metric"
+        )
+    if "code_provenance" in record:
+        _require(
+            record["code_provenance"].get("protocol", record["protocol"])
+            == record["protocol"],
+            "Inconsistent protocol",
+        )
+    sizes = record.get("split_sizes", {})
+    if "evaluation_ids" in sizes:
+        ids = sizes["evaluation_ids"]
+        _require(
+            len(ids) == len(set(ids)) == sizes["validation"],
+            "Incomplete or duplicate validation IDs",
+        )
+    if "heldout_spec" in record:
+        digest = record["heldout_spec"]["sha256"]
+        for entry in (record, sizes):
+            _require(
+                entry.get("heldout_ids_sha256", digest) == digest,
+                "Inconsistent held-out identifiers",
+            )
+    trials = record["per_lr"]
+    for trial in trials.values() if isinstance(trials, dict) else trials:
+        if trial.get("diverged") is True:
+            _require(
+                type(trial["diverged_epoch"]) is int
+                and type(trial["diverged_step"]) is int
+                and trial.get("diverged_phase", "evaluation") == "evaluation"
+                and (
+                    "diverged_reason" not in trial
+                    or (
+                        task == "ssv2"
+                        and trial["diverged_reason"] in ("logits", "loss")
+                    )
+                )
+                and set(trial)
+                <= {
+                    "lr",
+                    "diverged",
+                    "diverged_epoch",
+                    "diverged_step",
+                    "diverged_phase",
+                    "diverged_reason",
+                    "heldout",
+                    "validation",
+                }
+                and trial["heldout"] is None
+                and trial["validation"] is None,
+                "Invalid divergence evidence",
+            )
+
+
 def _audit(record):
+    _metadata(record)
     model, task = record["model"], record["task"]
     train, n, val, epochs = _SPLITS[task]
     _require(
@@ -118,6 +194,18 @@ def _audit(record):
         )
 
     lr = winner(grid)
+    if "selected_lr_float_rule" in record:
+        rates = {
+            float(key): trial["heldout_final"]
+            for key, trial in trials.items()
+            if not trial.get("diverged")
+        }
+        _require(
+            record["selected_lr_float_rule"]
+            == min(rates, key=lambda rate: (-rates[rate], rate)),
+            "Incorrect unrounded winner",
+        )
+    _neighbors(record, grid, scores, lr)
     interior = grid[0] < lr < grid[-1]
     exception = (model, task, lr, grid[-1]) == ("pi3", "imagenet1k", 1, 1)
     _require(
@@ -166,6 +254,8 @@ def references():
 
 def _trial_scores(record, rule):
     import math
+
+    _metadata(record)
 
     task = record["task"]
     train, n, val, epochs = {
@@ -310,24 +400,7 @@ def replay(record, refs=None):
                 and value == record[field] == record["final_epoch_value"],
                 "Inconsistent report",
             )
-            for field, step in (("next_smaller", -1), ("next_larger", 1)):
-                if field not in record:
-                    continue
-                i = grid.index(lr) + step
-                neighbor = grid[i] if 0 <= i < len(grid) else None
-                if neighbor is None:
-                    outcome = "grid_end"
-                elif neighbor not in scores:
-                    outcome = "diverged"
-                else:
-                    outcome = (
-                        "tied" if scores[neighbor][0] == scores[lr][0] else "worse"
-                    )
-                _require(
-                    record[field]["lr"] == neighbor
-                    and record[field]["outcome"] == outcome,
-                    "Wrong neighboring rate",
-                )
+            _neighbors(record, grid, scores, lr)
         digits = len(ref["display"].split(".")[1])
         return {
             "model": record["model"],
@@ -339,6 +412,106 @@ def replay(record, refs=None):
         }
     except (KeyError, TypeError, AttributeError, OverflowError) as exc:
         raise ValueError("Malformed or unknown sweep") from exc
+
+
+def compare_passes(previous, current, refs=None):
+    """Recompute signed differences between the original and extended sweeps."""
+    if refs is None:
+        refs = references()
+    replay(current, refs)
+    try:
+        rule = refs[current["model"], current["task"]]["rule"]
+        pin = current["first_pass_check"]
+        for name in ("checkpoint_sha256", "heldout_ids_sha256"):
+            _require(
+                previous.get(name) == current.get(name)
+                and pin.get(name, current.get(name)) == current.get(name),
+                "Changed checkpoint or held-out split",
+            )
+        _require(
+            all(
+                previous[k] == current[k]
+                for k in ("task", "model", "seed", "protocol", "epochs", "smoke")
+            )
+            and previous["status"] == "COMPLETED_VALID",
+            "Different trials",
+        )
+        grid = previous["grid"]
+        rate = previous["selected_lr"]
+        _require(
+            grid == pin["grid"]
+            and rate == pin["selected_lr"]
+            and rate in (min(grid), max(grid))
+            and set(grid) < set(current["grid"])
+            and len(grid) + 2 == len(current["grid"]),
+            "Invalid extension",
+        )
+        _require(
+            pin["atol"] == 1e-6 and len(pin["per_lr"]) == len(grid),
+            "Invalid comparison size or tolerance",
+        )
+
+        def values(record):
+            if rule != "count":
+                return _trial_scores(record, rule)[1]
+            _metadata(record)
+            _require(
+                previous["heldout_spec"] == current["heldout_spec"]
+                and previous["sizes"] == current["sizes"],
+                "Different held-out examples",
+            )
+            data = {}
+            for key, t in record["per_lr"].items():
+                if not t.get("diverged"):
+                    _score(t, record["epochs"], record["sizes"]["heldout"])
+                    data[float(key)] = (t["heldout_final"], t["val_final"])
+            _require(
+                sorted(map(float, record["per_lr"])) == sorted(record["grid"]),
+                "Incomplete sweep",
+            )
+            return data
+
+        before, after = values(previous), values(current)
+
+        def rank(lr):
+            score = before[lr][0]
+            if rule == "count":
+                score = round(score * previous["sizes"]["heldout"] / 100)
+            return (score if rule == "minimum" else -score, lr)
+
+        _require(
+            min(before, key=rank) == rate
+            and previous["final_epoch_value"] == before[rate][1],
+            "Incorrect first-pass winner",
+        )
+        largest = 0.0
+        seen = set()
+        for row in pin["per_lr"]:
+            lr = row["lr"]
+            _require(lr in grid and lr not in seen, "Unexpected rate")
+            seen.add(lr)
+            if lr not in before or lr not in after:
+                _require(
+                    lr not in before
+                    and lr not in after
+                    and row["diverged"] is True
+                    and row["heldout"] is None
+                    and row["validation"] is None,
+                    "Divergence mismatch",
+                )
+                continue
+            _require(row.get("diverged", False) is False, "Invalid divergence flag")
+            for i, column in enumerate(("heldout", "validation")):
+                diff = after[lr][i] - before[lr][i]
+                _require(
+                    diff == row[column] and abs(diff) <= 1e-6,
+                    "Incorrect or excessive difference",
+                )
+                largest = max(largest, abs(diff))
+        _require(largest == pin["largest_delta"], "Incorrect maximum")
+        return {"rates": len(grid), "largest_delta": largest}
+    except (KeyError, TypeError, AttributeError, OverflowError) as exc:
+        raise ValueError("Malformed first pass") from exc
 
 
 def main():

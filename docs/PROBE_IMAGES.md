@@ -75,3 +75,43 @@ PY
 ```
 
 See [the v54 guide](ARXIV_54.md) and [the earlier submission](SUBMISSION_SCOPE.md).
+
+## Verify saved training histories
+
+For each model, pass the three original training summaries and the
+independent ImageNet LP Top-1 scores for seeds 0, 1 and 2, in that order,
+from [the probe trials](arxiv54/probe_trials.csv). For example, given
+the DINOv3-7B summaries in the current directory:
+
+```python
+import json
+from pathlib import Path
+from downstream.probe_history import audit
+
+records = {key: json.loads(Path(key + ".json").read_text())
+           for key in ("l2", "bn", "l2bn")}
+print(audit(records, [86.546, 86.56, 86.56]))
+```
+
+The [history check](../downstream/probe_history.py) expects the original
+summary format including optimizer, checkpoint digests, run attempts,
+learning rates and the comparison with the three original seeds. The
+compact history returned by `train_probes` alone lacks this information.
+Run `python3 -m unittest tests.test_probe_history` for a synthetic example.
+
+Use final validation Top-1, rounded half up to two decimals. In 14 of
+the 15 histories the first best epoch preceded the last. The L2 score
+must be within the observed three-seed range of seed zero and within
+0.02 percentage points of the displayed three-seed mean.
+
+| Model | L2 | Batch normalization | L2 then batch normalization |
+| --- | ---: | ---: | ---: |
+| DINOv3-7B | 86.55 | 85.00 | 85.04 |
+| SigLIP 2-G | 84.62 | 86.23 | 86.22 |
+| RAEv2 | 81.42 | 84.16 | 84.03 |
+| V-JEPA 2.1-g | 57.58 | 75.81 | 75.84 |
+| VGGT-Ω | 10.78 | 79.79 | 79.91 |
+
+All 1,500 epoch entries matched the 500 individual epoch files for the
+five models. These are checks on recorded runs. Full training from images
+has not been repeated.
