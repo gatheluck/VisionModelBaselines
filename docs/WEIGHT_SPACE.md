@@ -114,7 +114,9 @@ rescaling (five methods excluding SwAV, two seeds). The MAE baseline is
 73.675%. At half the base rate, 5,017 and 5,114 correct out of 10,000
 give 50.655%. At one quarter, 2,858 and 2,961 give 29.095%. The v54
 paragraph attributing 50.66% to a fourfold reduction conflicts with the
-recorded rates. We keep both results.
+recorded rates. In all six five-epoch runs (base, half and quarter
+rates for two seeds), the final epoch also gave the highest validation
+accuracy. Selecting the best epoch cannot explain the difference.
 
 ## Directed retrieval (H.9 and H.10)
 

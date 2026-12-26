@@ -61,15 +61,20 @@ This gives 12.88319, 245.79151 and 255.57822, available as
 significant digits the middle value gives 250, so it does not recover
 the printed 240. A later panel with a different aggregation gives
 243.56250, which rounds to 240. Keep the two versions separate.
+A separate diagnostic, `rounded_before_inversion`, rounds the median
+relative distance to two significant digits before taking its reciprocal
+and again rounds to two significant digits. With the original observations
+this gives 13, 240 and 260. For 1B the intermediate value is 0.0041.
+The original rounding sequence is unconfirmed.
 See `1B_sensitivity` in the report. The default still averages the central pair.
 
-The 200M concordance has 221, 202, 214 and 207 correct orderings out of
-276 per task, with no ties. The exact fraction 844/1,104 rounds directly
-to 0.764 as in the saved text. Rounding first to 0.7645 and then rounding
-half up gives the draft's 0.765. The same rule would turn the 1B
-comparison (791/1,104) into 0.717 instead of the recorded 0.716. A
-single double-rounding rule therefore cannot explain both values. The
-report exposes correct, comparable and tied prediction counts per task.
+For ridge regression without standardization, 200M has 221, 202, 214 and
+207 correct orderings out of 276 per task, with no ties. The three totals
+are 844, 783 and 696 out of 1,104. Direct rounding gives 0.764, 0.709 and
+0.630. Rounding to four decimals first and then rounding half up gives the
+draft's 0.765, 0.709 and 0.630. The separate standardized 1B comparison
+(791/1,104) would change from 0.716 to 0.717 under that rule. There is
+no evidence for applying one rounding policy to both series.
 
 ## Additional comparisons
 
