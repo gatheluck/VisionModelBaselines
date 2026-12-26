@@ -181,3 +181,32 @@ Run `python3 -m unittest tests.test_public_copies` for small CPU examples.
 The recorded orders match all 36 digests. Full checkpoint files and
 order lists are external inputs. Model-wide inference and extraction
 from these files have not been repeated here.
+
+### Compare hidden states after conversion
+
+With Transformers and Safetensors installed, continue the offline example
+for a supported permutation or rescaling. Supply a full configuration
+dictionary (including the model type). Use only trusted local checkpoints.
+Each load writes a temporary local Safetensors copy and configuration.
+The model loader runs offline with remote code disabled.
+
+```python
+config = model.config.to_dict()
+if row["copies"] == "yes":
+    print(controls.verify_hidden(state, changed, config))
+if row["family"] in ("vit", "deit"):
+    print(controls.verify_hidden(state, scaled, config, reference_eps=reference_eps))
+```
+
+Both passes use two synthetic images drawn on CPU with seed 20261211.
+The permutation check accounts for renamed tensors in the vision tower
+and requires maximum absolute FP64 error at most 1e-8. The scale check
+uses 1e-9 times one plus the reference maximum absolute value. Specify
+`device="cuda"` for a local GPU. The spectral control changes predictions
+and is outside this comparison.
+
+The archived checks cover 90 permutations and 39 rescalings per encoder
+size. The largest errors were about 7.51e-12 and zero, respectively.
+The same 30 and 13 models recur across the three sizes. The new offline
+loader was exercised on a small ViT using `python3 -m unittest
+tests.test_public_inference`. The full panel still needs fresh inference.

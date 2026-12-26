@@ -235,3 +235,130 @@ def rescale(state, factor, eps=1e-12):
     if factor not in (0.5, 2, 4):
         raise ValueError("Expected a recorded scale")
     return _global(state, *split_blocks(state), factor), eps / factor**2
+
+
+def check_loaded(loaded, changed):
+    """Account for renamed keys in the vision tower, preserving multiplicity."""
+    from collections import defaultdict
+
+    def signature(name, t):
+        shared = (
+            name.endswith("relative_position_bias.relative_position_bias_table")
+            and ".layer." not in name
+            and ".layers." not in name
+        )
+        return shared, tuple(t.shape), t.flatten()[0].item()
+
+    candidates = defaultdict(list)
+    for key, value in loaded.items():
+        if value.numel() and key.startswith(
+            (
+                "encoder.",
+                "layers.",
+                "blocks.",
+                "stages.",
+                "layer.",
+                "relative_position_bias.",
+                "shared_relative_position_bias.",
+            )
+        ):
+            candidates[signature(key, value)].append(value)
+    for key, value in changed.items():
+        group = candidates[signature(key, value)]
+        for i, candidate in enumerate(group):
+            if torch.equal(candidate, value):
+                group.pop(i)
+                break
+        else:
+            raise ValueError(f"Missing converted tensor: {key}")
+
+
+def _unused(family, key):
+    from transformers import BeitConfig, CLIPConfig, SiglipConfig
+
+    if key.startswith("classifier."):
+        return True
+    if family == "deit":
+        return key.startswith(("cls_classifier.", "distillation_classifier."))
+    if family == "vit_mae":
+        return key.startswith("decoder.")
+    if family == BeitConfig.model_type and key.startswith(("lm_head.", "layernorm.")):
+        return True
+    if family in ("swin", BeitConfig.model_type):
+        return key.endswith(".relative_position_index")
+    return key in (
+        "text_model.embeddings.position_ids",
+        "vision_model.embeddings.position_ids",
+    ) and family in (CLIPConfig.model_type, SiglipConfig.model_type)
+
+
+@torch.no_grad()
+def _hidden(state, cfg, device, moved=None):
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    from safetensors.torch import save_file
+    from transformers import AutoModel, BeitConfig
+
+    family = cfg["model_type"]
+    options = {}
+    if family in ("vit", "deit", BeitConfig.model_type):
+        options["add_pooling_layer"] = any("pooler." in k for k in state)
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "config.json").write_text(json.dumps(cfg))
+        save_file(
+            {k: v.contiguous() for k, v in state.items()},
+            str(root / "model.safetensors"),
+            metadata={"format": "pt"},
+        )
+        model, info = AutoModel.from_pretrained(
+            directory,
+            local_files_only=True,
+            trust_remote_code=False,
+            output_loading_info=True,
+            **options,
+        )
+    if any(
+        info.get(k) for k in ("missing_keys", "mismatched_keys", "error_msgs")
+    ) or any(not _unused(family, k) for k in info["unexpected_keys"]):
+        raise ValueError("Incomplete model conversion")
+    tower = getattr(model, "vision_model", model)
+    if moved:
+        check_loaded(tower.state_dict(), moved)
+    tower = tower.double().eval().to(device)
+    side = getattr(tower.config, "image_size", 224)
+    hw = (side, side) if isinstance(side, int) else side
+    rng = torch.Generator().manual_seed(20261211)
+    pixels = torch.randn(2, 3, *hw, generator=rng, dtype=torch.float64)
+    kwargs = {}
+    if family == "vit_mae":
+        patches = (hw[0] // tower.config.patch_size) ** 2
+        kwargs["noise"] = torch.rand(2, patches, generator=rng).to(device)
+    out = tower(pixel_values=pixels.to(device), **kwargs).last_hidden_state
+    if out.dtype != torch.float64 or not torch.isfinite(out).all():
+        raise ValueError("Expected finite FP64 outputs")
+    return out.cpu()
+
+
+def verify_hidden(state, changed, cfg, *, device="cpu", reference_eps=None):
+    """Check a public permutation or scale change on two seeded synthetic images."""
+    if list(state) != list(changed) or all(
+        torch.equal(state[k], changed[k]) for k in state
+    ):
+        raise ValueError("Expected modified tensors and identical key order")
+    config = cfg if reference_eps is None else dict(cfg, layer_norm_eps=reference_eps)
+    x = _hidden(state, config, device)
+    moved = (
+        {k: v for k, v in changed.items() if not torch.equal(state[k], v)}
+        if reference_eps is None
+        else None
+    )
+    y = _hidden(changed, cfg, device, moved)
+    if x.shape != y.shape:
+        raise ValueError("Different hidden shapes")
+    error = float((x - y).abs().max())
+    limit = 1e-8 if reference_eps is None else 1e-9 * (1 + float(x.abs().max()))
+    if error > limit:
+        raise ValueError(f"Hidden output error {error} exceeds {limit}")
+    return error

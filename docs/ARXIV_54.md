@@ -51,7 +51,8 @@ inputs. They do not download models, train networks or infer missing scores.
   with [raw readouts](arxiv54/raw.csv) by method and epoch. The
   [readout examples](STANDARDIZED_READOUT.md) cover the separate ImageNet
   comparison, channel statistics, rank correlations and intervention inputs.
-  For Table 35, [train all three classifiers from images](PROBE_IMAGES.md).
+  For Table 35, [train all three classifiers from images](PROBE_IMAGES.md)
+  or [check the training histories](PROBE_IMAGES.md#verify-saved-training-histories).
 - **Figure 5.** The [40 settings](arxiv54/extended.csv) have two probes
   and five models each. For each probe and setting, divide percentages by
   100 or convert errors to 1/(1+error), then divide by the best quality.
@@ -120,6 +121,23 @@ displayed values matched. Six v54 records were removed in a later
 release. Both classification tasks for MonST3R and D²USt3R and the
 NYUv2 and SSv2 runs for Cosmos 3 Super retain their reported scores
 with blank grids. They have not been independently replayed.
+
+### Check a repeat with an extended grid
+
+Use `compare_passes(previous, current)` from
+[heldout_selection](../downstream/heldout_selection.py) on two decoded
+JSON records. The second must contain the first sweep's comparison
+record. Verify that the same model, checkpoint and training split were
+used, then compare the signed held-out and validation differences at
+every repeated rate. The tolerance is 0.000001. The records alone cannot
+establish file identity. Check the original digests separately.
+
+The 11 pairs share 88 rates. All 176 differences agree with the saved
+comparisons. Ten pairs match exactly. The largest absolute difference,
+about 7.78 × 10⁻⁹, occurs for LTX on NYUv2. Where supplied, the replay also
+checks evaluation ID uniqueness, protocol and metric consistency,
+neighboring rates and the unrounded classification winner. Divergence
+requires integer epoch and update counters.
 
 ### Check the 3D and 4D classification sweeps
 
