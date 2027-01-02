@@ -115,5 +115,37 @@ def additional(root=DATA):
     }
 
 
+def size_controls(root=DATA):
+    """Fit the Appendix H.14 controls with the fixed patch reference excluded."""
+    from downstream.feature_invariance import compare_transforms
+    from downstream.parameter_plane import RANKS, _fit
+
+    models, _, _, _, candidates, matrix = _observations(root)
+    patch = next(i for i, r in enumerate(candidates) if r["model"] == PATCH_REFERENCE)
+    rows = [r for r in _rows(root, "plane", 97) if r["model"] != PATCH_REFERENCE]
+    meta = _rows(root, "plane_controls", 96)
+    for r, c, y in zip(rows, meta, matrix[patch, models != PATCH_REFERENCE], strict=True):
+        if r["model"] != c["model"] or int(c["parameters"]) <= 0:
+            raise ValueError("Expected aligned model labels and positive parameter counts")
+        ranks = np.array([float(c[k]) for k in RANKS])
+        if not np.isfinite(ranks).all() or np.any(ranks > 0):
+            raise ValueError("Expected finite log rank fractions")
+        r.update(c, patch_agreement=y)
+    result = {mode: {task: _fit(rows, task, mode == "local") for task in TASKS}
+              for mode in ("global", "local")}
+    result["max_rank_gain"] = {
+        mode: max(row[field] - row["parameters"] for row in tasks.values() for field in RANKS)
+        for mode, tasks in result.items()
+    }
+    result["omit"] = {}
+    for name, omit in (("supervised", ("Supervised Models",)), ("vssl", ("VSSL",)),
+                       ("both", ("Supervised Models", "VSSL"))):
+        fit = _fit(rows, "nyuv2", False, omit)
+        result["omit"][name] = fit["parameters"] - fit["agreement"]
+    result["transforms"] = compare_transforms(rows, meta, TASKS)
+    return result
+
+
 if __name__ == "__main__":
-    print(json.dumps({"fixed": fixed(), "nested": nested(), **additional()}, allow_nan=False, indent=2))
+    print(json.dumps({"fixed": fixed(), "nested": nested(), **additional(),
+                      "size_controls": size_controls()}, allow_nan=False, indent=2))

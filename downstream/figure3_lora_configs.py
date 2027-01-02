@@ -8,14 +8,19 @@ MODELS_FILE = Path(__file__).resolve().parents[1] / 'configs' / 'figure3-lora-mo
 WORKERS = {'imagenet': 10, 'ssv2': 10, 'coco': 6}
 
 
-def write_configs(paths, out, *, revision="v54"):
-    if not isinstance(paths, dict) or paths.keys() != {'encoders', 'datasets'}:
-        raise ValueError('paths must specify encoders and datasets')
+def panel_models(revision):
     models = json.loads(MODELS_FILE.read_bytes())
     if revision == 'v68':
         del models['raev2_k7']
     elif revision != 'v54':
         raise ValueError('Unknown revision')
+    return models
+
+
+def write_configs(paths, out, *, revision="v54"):
+    if not isinstance(paths, dict) or paths.keys() != {'encoders', 'datasets'}:
+        raise ValueError('paths must specify encoders and datasets')
+    models = panel_models(revision)
     for key, required in [('encoders', models), ('datasets', WORKERS)]:
         bindings = paths[key]
         if not isinstance(bindings, dict) or bindings.keys() != required.keys():

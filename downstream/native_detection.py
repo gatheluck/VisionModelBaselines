@@ -6,6 +6,8 @@ from torch import nn
 from downstream.captured_readers import spatial_adapter
 
 PROFILE = 'captured_native_detection_v1'
+CONTROLLED = 'v68_controlled_detection'
+NATIVE_PROFILES = (PROFILE, CONTROLLED)
 
 
 class TransposedFeaturePyramid(nn.Module):
@@ -61,8 +63,12 @@ def validate_profile(cfg):
         if cfg.get('adaptation') == 'attentive' and attentive_profile(cfg.get('backbone',{}).get('kind')):
             raise ValueError('family attentive detection requires detector_profile')
         return
-    from downstream.spatial_backbones import supports_native_detection
-    if (cfg['detector_profile'] != PROFILE or cfg.get('profile') != 'capture_basic5_components'
+    from downstream.spatial_backbones import supports_controlled_detection, supports_native_detection
+    if cfg['detector_profile'] == CONTROLLED and (
+            cfg.get('adaptation', 'frozen') != 'frozen'
+            or not supports_controlled_detection(cfg.get('backbone', {}).get('kind'))):
+        raise ValueError('v68 requires a verified frozen controlled ViT')
+    if (cfg['detector_profile'] not in NATIVE_PROFILES or cfg.get('profile') != 'capture_basic5_components'
             or not supports_native_detection(cfg.get('backbone',{}).get('kind'))):
         raise ValueError('detector_profile requires an explicitly verified native provider and component profile')
 

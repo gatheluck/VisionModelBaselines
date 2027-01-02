@@ -8,7 +8,7 @@ From the repository root with NumPy installed, run
 python3 -m downstream.v68_plane
 ```
 
-This prints JSON for three comparisons. All use seven held-out families.
+This prints JSON for Figure 7 and the appendix comparisons. All use seven held-out families.
 The [v54 comparison](AGREEMENT_PLANE.md) has different populations and
 detector exclusions. Neither training nor image feature extraction runs
 in this command.
@@ -61,6 +61,31 @@ selects a matrix, a distance transform and two to four principal coordinates
 inside each training fold. The resulting correlations are 0.62 and 0.52.
 The `dense_rho` comparison excludes π³ and correlates patch agreement on
 ImageNet with that on ADE20K (0.96) and NYUv2 (0.95).
+
+## Appendix H.14
+
+The `size_controls` section pairs the fixed-reference sample with
+[parameter counts, rank fractions and transformed image agreements](arxiv68/plane_controls.csv).
+It uses 96 models (95 for video). The revised measurements for
+Colorization, Jigsaw Puzzles and I-JEPA include the updated spectra. The
+revised image transforms also cover GoogLeNet, CoAtNet, EfficientNetV2
+and MLP-Mixer. The two rank columns average the logs of the effective and
+stable ranks divided by the smaller matrix dimension over eligible matrices.
+
+Rank order is unchanged by taking the log of positive parameter counts.
+With ranks over all models, adding size raises ADE20K correlation from
+0.679 to 0.814 and NYUv2 from 0.661 to 0.750. With ranks fitted inside
+each training fold the changes are 0.706 to 0.860 and 0.722 to 0.760.
+Dropping supervised models, VSSL or both gives NYUv2 changes of −0.062,
+−0.204 and −0.090. Across tasks, the largest further gains from the
+two rank statistics are 0.04342 and 0.06919. The separate power-law
+statistics still require the exact original fitting routine.
+
+The `transforms` output fits the alternative image coordinates without and
+with the original patch coordinate. It gives maximum absolute changes
+of 0.281 and 0.086 for global ranks and 0.280 and 0.085 for fold-local
+ranks, respectively. These calculations use stored measurements. They
+do not rerun the feature extractors.
 
 ## Provenance and limits
 

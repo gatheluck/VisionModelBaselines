@@ -93,8 +93,8 @@ def epoch_predictions(x, panels):
     return predictions
 
 
-def epoch_summary(panel):
-    """Table 46: cosine neighbours and leave-one-run-out epoch predictions."""
+def nearest_checkpoints(panel):
+    """Return the flat index of each checkpoint's closest other cosine neighbour."""
     import numpy as np
 
     x = np.asarray(panel, dtype=np.float64)
@@ -107,8 +107,16 @@ def epoch_summary(panel):
     unit = rows / lengths
     similarity = unit @ unit.T
     np.fill_diagonal(similarity, -np.inf)
-    nearest = similarity.argmax(axis=1)
-    runs, positions = divmod(np.arange(len(rows)), 3)
+    return similarity.argmax(axis=1)
+
+
+def epoch_summary(panel):
+    """Table 46: cosine neighbours and leave-one-run-out epoch predictions."""
+    import numpy as np
+
+    x = np.asarray(panel, dtype=np.float64)
+    nearest = nearest_checkpoints(x)
+    runs, positions = divmod(np.arange(len(nearest)), 3)
     epochs = np.array([100, 200, 300])
     predictions = epoch_predictions(x, x[None])[0]
     rounded = np.abs(predictions[:, :, None] - epochs).argmin(axis=2)

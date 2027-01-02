@@ -250,7 +250,7 @@ def main():
     plan = json.loads(args.config.read_text())
     if plan.get('schema') == 'portable_figure3_comparison_v1':
         from downstream.figure3_comparison import compare_panel
-        report = compare_panel(plan['cells'])
+        report = compare_panel(plan['cells'], revision=plan.get('revision', 'v54'))
     elif plan.get('schema') == 'native_figure3_v1':
         from downstream.revised_native_reporting import audit_native
         report = audit_native(plan['cells'])

@@ -42,6 +42,8 @@ the accuracy of a newly trained model.
   [DINOv3 scaling](arxiv54/scaling.csv). There are 84 adaptation trials.
   For depth, pool squared errors over valid pixels within each probe run.
   The extra models in the earlier study remain in the historical files.
+  [Generate 36 training configurations and compare 28 adaptation cells](LORA_FULL_REPRODUCTION.md).
+  Select v68 in both the generator and comparison plan.
 - **Figure 5.** [Tables 29–30](arxiv68/extended.csv) compare four models
   on 40 settings each for LP and AP. For each setting and probe, divide
   percentages by 100, convert errors to 1/(1+error), then divide all four
@@ -79,10 +81,27 @@ resolution. The tables report their results without rerunning those models.
   1e-6. Recompute both Spearman correlations on each row's eligible methods
   and compare six displayed scores against the [78 rows](arxiv68/interventions.csv).
   All 624 values match. From v54, 99 correlations changed.
-- [Table 53](V68_THETA.md) needs the separate study embeddings and scores.
-  Its CLI checks nine panels. This does not regenerate the embeddings.
+- [Tables 49 and 53](V68_THETA.md) need the separate study embeddings and
+  scores. The epoch probe and the nine-panel comparison reuse those inputs.
+  The [distance comparisons](V68_THETA.md#table-49-and-appendix-h3) in
+  Appendix H.3 round the ratios of medians to two significant figures,
+  giving 13, 240 and 260.
+- [Appendix H.14](V68_PLANE.md#appendix-h14) uses the Figure 7 command
+  above for parameter counts, matrix ranks and image transformations.
+- For Table 54 and the paired controls, run
+  `python3 -m downstream.finetune_trials --revision v68`. It checks 30
+  two-seed means and the seed-level contrasts in Appendix H.15. A mismatch
+  gives exit status 1. The default remains v54.
 
 ### Rectangular ViT detection input
+
+For [the three frozen scaling providers](SCALING_BASIC5_EVALUATION.md),
+set `profile` to `capture_basic5_components`, `adaptation` to `frozen` and
+`detector_profile` to `v68_controlled_detection` in the COCO JSON. Use
+four positive integer anchor sizes and a matching local encoder export.
+Run `python3 -m downstream.coco --config detector.json --out new-run`.
+The detector records the selected profile in `results.json`. Other
+providers cannot opt in. The earlier native profile remains available.
 
 For compatible CTRL encoders with a single class token, a square learned
 position grid and a stride-16 convolutional patch projection, use the
@@ -102,14 +121,21 @@ positions undergo bicubic interpolation, with aligned corners and
 antialiasing both disabled. This option affects the detection method only.
 The older public wrapper already kept the class position but used a
 different interpolation filter. The comparison covers synthetic
-rectangular inputs, class gradients and the frozen output path. It does
-not replace every provider or certify end-to-end detector training.
+rectangular inputs, class gradients and small detection runs through all
+three task entry points. Full COCO training remains unverified.
 
 ## Scope and remaining checks
 
-The archived Table 54 MAE control now agrees with the
+Table 54 covers six methods and five arms. MAE is a separate experiment
+reported in the text of Appendix H.15. Its learning-rate control agrees with the
 [trial counts](arxiv54/finetune_trials.csv): 2,858 and 2,961 correct
 out of 10,000 at one quarter of the base learning rate give 29.095%.
+Rounding half up yields the printed 29.10%. For Table 54, average
+the two binary floating-point percentages before formatting each mean.
+BYOL and MoCo v3 differ by exactly 1.755 points from integer counts.
+Subtracting the two floating-point means gives 1.7549999999999955,
+which displays as 1.75. This explains one way to obtain the printed
+value without establishing the authors' rounding procedure.
 The [v54 discrepancy](WEIGHT_SPACE.md#appendix-h15-controls) concerns the
 previous manuscript.
 
@@ -117,6 +143,5 @@ No full retraining, new closed-model answers or checkpoint distribution
 are included. The FLUX.2 video record counts seven repeated entries
 (24,784 versus 24,777 in the revised procedure). The original Context
 Encoder first 100 epochs have incomplete provenance. The original
-power-law fitter in H.14 and the rounding order for the 240-fold distance
-change remain unresolved. The v54 weight analyses are not substitutes
+power-law fitter in H.14 remains unresolved. The v54 weight analyses are not substitutes
 for the revised observations. See each linked guide for its required inputs.

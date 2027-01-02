@@ -538,7 +538,7 @@ when the command successfully writes a report.
 
 ## Auditing portable Figure 3 training outputs
 
-For comparison with all 35 printed LoRA/DPT entries, use the
+For 28 LoRA/DPT entries in v68 or 35 in the earlier submission, use the
 [Figure 3 panel reporting mode](LORA_FULL_REPRODUCTION.md#compare-public-outputs-with-figure-3).
 For a single artifact audit, create a private plan for each model,
 task and track with `schema: portable_figure3_v1`, `expected_seeds: [0, 1, 2]`
