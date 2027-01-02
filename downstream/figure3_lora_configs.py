@@ -1,4 +1,4 @@
-"""Write the 45 full-data ImageNet, SSv2 and COCO bbox LoRA configurations."""
+"""Write full-data ImageNet, SSv2 and COCO bbox LoRA configurations."""
 import argparse
 import json
 from pathlib import Path
@@ -8,10 +8,14 @@ MODELS_FILE = Path(__file__).resolve().parents[1] / 'configs' / 'figure3-lora-mo
 WORKERS = {'imagenet': 10, 'ssv2': 10, 'coco': 6}
 
 
-def write_configs(paths, out):
+def write_configs(paths, out, *, revision="v54"):
     if not isinstance(paths, dict) or paths.keys() != {'encoders', 'datasets'}:
         raise ValueError('paths must specify encoders and datasets')
     models = json.loads(MODELS_FILE.read_bytes())
+    if revision == 'v68':
+        del models['raev2_k7']
+    elif revision != 'v54':
+        raise ValueError('Unknown revision')
     for key, required in [('encoders', models), ('datasets', WORKERS)]:
         bindings = paths[key]
         if not isinstance(bindings, dict) or bindings.keys() != required.keys():
@@ -50,9 +54,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--paths', type=Path, required=True, help='JSON containing local path bindings')
     parser.add_argument('--out', type=Path, required=True, help='new configuration directory')
+    parser.add_argument('--revision', choices=('v54', 'v68'), default='v54')
     args = parser.parse_args()
     try:
-        write_configs(json.loads(args.paths.read_bytes()), args.out)
+        write_configs(json.loads(args.paths.read_bytes()), args.out, revision=args.revision)
     except (ValueError, OSError) as exc:
         parser.exit(1, f'{exc}\n')
 

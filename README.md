@@ -26,9 +26,9 @@
   <a href="#repository-guide">Repository guide</a>
 </p>
 
-[**Explore the v54 experiments**](docs/ARXIV_54.md) · [All 40 extended settings](docs/arxiv54/extended.csv) · [Unified results](docs/arxiv54/unified.csv)
+[**Explore the v68 experiments**](docs/ARXIV_68.md) · [All 40 extended settings](docs/arxiv68/extended.csv) · [Unified results](docs/arxiv68/unified.csv)
 
-Across 40 evaluation settings, DINOv3-7B ranks first on **29 with LP** and **26 with AP**. Each setting compares the same five models using frozen features, with a task head (LP) or an attentive reader or spatial adapter (AP).
+Across 40 evaluation settings, DINOv3-7B ranks first on **29 with LP** and **31 with AP**. Each setting compares the same four models using frozen features, with a task head (LP) or an attentive reader or spatial adapter (AP).
 
 <details>
 <summary>Earlier release: extended transfer chart</summary>
@@ -37,7 +37,7 @@ Across 40 evaluation settings, DINOv3-7B ranks first on **29 with LP** and **26 
   <a href="docs/figures/extended-transfer.png"><img src="docs/figures/extended-transfer.png" alt="Earlier release: extended transfer results for DINOv3-7B, VGGT-Ω, RAEv2, V-JEPA 2.1-G and SigLIP 2-G on 40 evaluation settings. Each panel shows linear or task-head probing and attentive probing."></a>
 </p>
 
-[Open the full-resolution figure](docs/figures/extended-transfer.png). This image predates the revised results. See the [current scores](docs/arxiv54/extended.csv) for comparisons.
+[Open the full-resolution figure](docs/figures/extended-transfer.png). This image predates the revised results. See the [current scores](docs/arxiv68/extended.csv) for comparisons.
 
 </details>
 
@@ -45,50 +45,51 @@ Across 40 evaluation settings, DINOv3-7B ranks first on **29 with LP** and **26 
 
 ## Highlights
 
-- **Rankings vary by task.** RAEv2 ranks first on ADE20K segmentation and eighth on SSv2 video recognition in the historical comparison.
-- **Probing methods can give different rankings.** Switching from LP to AP reverses 3 of 10 model pairs on SSv2 and none on COCO. [Readout comparison](docs/arxiv54/unified.csv).
-- **Patch similarity improves predictions on two tasks.** Adding patch-level agreement to image-level agreement raises Spearman rank correlation on held-out model families from 0.15 to 0.73 on ADE20K and from −0.12 to 0.73 on NYUv2. These estimates use fixed reference models. [Prediction analysis](docs/ARXIV_54.md).
+- **Rankings vary by task.** DINOv3-7B ranks first on ADE20K segmentation and fifth on SSv2 video recognition in the historical comparison.
+- **Probing methods can give different rankings.** Switching from LP to AP reverses 2 of 6 model pairs on SSv2 and none on COCO. [Readout comparison](docs/arxiv68/unified.csv).
+- **Patch similarity improves predictions on two tasks.** Adding patch-level agreement to image-level agreement raises Spearman rank correlation on held-out model families from 0.12 to 0.68 on ADE20K and from −0.39 to 0.66 on NYUv2. These estimates use fixed reference models. [Prediction analysis](docs/ARXIV_68.md).
 
 ## Model rankings
 
-30 of 112 model configurations are shown below, through overall rank 30. Overall rank comes from averaging the five task ranks. Rank 1 is best. Each entry uses its own family’s evaluation protocol.
+31 of 102 model configurations are shown below, through overall rank 30. Overall rank comes from averaging the five task ranks. Rank 1 is best. Each entry uses its own family’s evaluation protocol.
 
 SSv2 is Something-Something v2. On narrow screens, scroll within the table to see all five tasks.
 
 | Overall | Model | ImageNet-1K | COCO | ADE20K | NYUv2 | SSv2 |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | RAEv2 | 2 | 7 | 1 | 10 | 8 |
-| 2 | DINOv3-7B | 1 | 6 | 11 | 21 | 5 |
-| 3 | RAE | 4 | 11 | 2 | 20 | 11 |
-| 3 | DINOv2 | 9 | 12 | 5 | 6 | 16 |
-| 5 | Cosmos 3 Super | 13 | 1 | 7 | 44 | 7 |
-| 6 | SigLIP 2-G | 3 | 2 | 4 | 70 | 9 |
-| 7 | V-JEPA 2.1 | 47 | 4 | 17 | 23 | 1 |
-| 8 | Franca | 14 | 25 | 8 | 13 | 34 |
-| 9 | ConvNeXt-L | 5 | 19 | 24 | 38 | 28 |
-| 10 | ConvNeXt V2 | 15 | 31 | 20 | 32 | 40 |
-| 11 | CLIP | 19 | 9 | 9 | 94 | 10 |
-| 12 | InternVideo2 | 33 | 3 | 3 | 28 | 77 |
-| 13 | MambaVision | 12 | 41 | 22 | 51 | 25 |
-| 14 | AIM | 24 | 14 | 15 | 14 | 89 |
-| 15 | VGGT-Ω aggregator | 54 | 8 | 56 | 4 | 36 |
-| 16 | VMamba | 18 | 13 | 38 | 57 | 37 |
-| 17 | Swin-B | 10 | 37 | 23 | 55 | 41 |
-| 18 | ConvNeXt | 21 | 54 | 34 | 37 | 22 |
-| 19 | MAE | 53 | 18 | 12 | 12 | 75 |
-| 19 | ViT-L/16 | 38 | 15 | 43 | 42 | 32 |
-| 19 | SwinV2-B | 8 | 48 | 26 | 46 | 42 |
-| 22 | I-JEPA | 56 | 48 | 18 | 28 | 23 |
-| 23 | DUSt3R | 80 | 40 | 14 | 16 | 27 |
-| 24 | π³ | 69 | 28 | 68 | 1 | 20 |
-| 25 | VGGT-Ω scene | 72 | 21 | 6 | 3 | 88 |
-| 25 | Focal Transformer | 25 | 29 | 35 | 53 | 48 |
-| 27 | ResNet-50 | 28 | 21 | 65 | 58 | 21 |
-| 28 | ViT-B/16 | 30 | 33 | 53 | 36 | 44 |
-| 29 | ResNet-152 | 40 | 10 | 47 | 66 | 35 |
-| 30 | MAGE | 35 | 24 | 10 | 63 | 67 |
+| 1 | DINOv3-7B | 1 | 5 | 1 | 17 | 5 |
+| 2 | DINOv2 | 7 | 9 | 4 | 5 | 14 |
+| 3 | SigLIP 2-G | 2 | 1 | 3 | 64 | 7 |
+| 4 | Franca | 11 | 25 | 5 | 11 | 29 |
+| 5 | V-JEPA 2.1 | 45 | 3 | 14 | 19 | 1 |
+| 6 | ConvNeXt-L | 4 | 17 | 20 | 33 | 25 |
+| 7 | CaiT | 9 | 22 | 9 | 21 | 45 |
+| 8 | ConvNeXt V2 | 12 | 31 | 16 | 27 | 35 |
+| 9 | CLIP | 17 | 7 | 6 | 86 | 9 |
+| 10 | InternVideo2 | 31 | 2 | 2 | 24 | 73 |
+| 11 | MambaVision | 10 | 41 | 18 | 45 | 22 |
+| 12 | AIM | 22 | 12 | 11 | 12 | 85 |
+| 12 | VMamba | 15 | 11 | 33 | 51 | 32 |
+| 14 | VGGT-Ω | 52 | 6 | 51 | 3 | 31 |
+| 15 | Swin-B | 8 | 37 | 19 | 49 | 36 |
+| 16 | I-JEPA | 38 | 44 | 12 | 16 | 41 |
+| 16 | ViT-L/16 | 35 | 13 | 39 | 37 | 27 |
+| 18 | SwinV2-B | 6 | 49 | 22 | 40 | 37 |
+| 19 | ConvNeXt | 19 | 54 | 30 | 32 | 20 |
+| 20 | MAE | 51 | 16 | 8 | 10 | 71 |
+| 21 | DUSt3R | 75 | 40 | 10 | 14 | 24 |
+| 22 | Focal Transformer | 23 | 29 | 31 | 47 | 43 |
+| 23 | π³ | 65 | 28 | 63 | 1 | 18 |
+| 24 | ResNet-50 | 26 | 19 | 60 | 52 | 19 |
+| 25 | ResNet-152 | 37 | 8 | 42 | 60 | 30 |
+| 26 | SWAG | 34 | 21 | 37 | 37 | 50 |
+| 26 | ViT-B/16 | 28 | 33 | 48 | 31 | 39 |
+| 28 | MAGE | 33 | 23 | 7 | 57 | 63 |
+| 29 | Swin V2 | 18 | 51 | 32 | 48 | 38 |
+| 30 | MASt3R | 78 | 32 | 23 | 8 | 47 |
+| 30 | ThinkingViT | 20 | 45 | 24 | 50 | 49 |
 
-[All 112 configurations and their exact ranks](docs/BASIC_FIVE_RANKS.md) · [Interactive rankings](https://gatheluck.github.io/VisionModelBaselines/leaderboard.html#leaderboard) (the project site may show an earlier release)
+[All 102 configurations and their exact ranks](docs/BASIC_FIVE_RANKS.md) · [Interactive rankings](https://gatheluck.github.io/VisionModelBaselines/leaderboard.html#leaderboard) (the project site may show an earlier release)
 
 ## Comparison settings
 
@@ -105,10 +106,10 @@ SSv2 is Something-Something v2. On narrow screens, scroll within the table to se
 From the repository root, run this command with Python 3.12 to generate sample LoRA training files. It uses the Python standard library and requires a new output directory.
 
 ```sh
-python3 -m downstream.figure3_lora_configs --paths configs/figure3-lora-paths.example.json --out figure3-configs
+python3 -m downstream.figure3_lora_configs --revision v68 --paths configs/figure3-lora-v68.example.json --out figure3-configs
 ```
 
-The command writes **45 JSON files** in `figure3-configs/` for three tasks, five encoders and three random seeds. Open one to inspect the dataset path, encoder and seed. For training, supply real paths and follow the [LoRA run instructions](docs/LORA_FULL_REPRODUCTION.md). To exercise the evaluators on local fixtures, follow the [environment setup and smoke tests](OPERATING_GUIDE.md#quick-verification).
+The command writes **36 JSON files** in `figure3-configs/` for three tasks, four encoders and three random seeds. Open one to inspect the dataset path, encoder and seed. For training, supply real paths and follow the [LoRA run instructions](docs/LORA_FULL_REPRODUCTION.md). To exercise the evaluators on local fixtures, follow the [environment setup and smoke tests](OPERATING_GUIDE.md#quick-verification).
 
 ## Results
 
@@ -122,8 +123,6 @@ Each cell shows mean ± standard deviation over three runs. ↑ Higher is better
 | DINOv3-7B | LoRA | 87.90<sup>†</sup><br><sub>±0.03</sub> | 52.63<br><sub>±0.04</sub> | 51.67<br><sub>±0.16</sub> | 0.396<br><sub>±0.002</sub> | 56.12<sup>†</sup><br><sub>±0.11</sub> |
 | VGGT-Ω | LP | 10.77<br><sub>±0.01</sub> | 23.34<br><sub>±0.02</sub> | 37.39<br><sub>±0.37</sub> | 0.583<br><sub>±0.017</sub> | 5.40<br><sub>±0.02</sub> |
 | VGGT-Ω | LoRA | 85.49<br><sub>±0.05</sub> | 42.61<br><sub>±0.16</sub> | 44.46<br><sub>±0.24</sub> | 0.418<br><sub>±0.003</sub> | 68.12<br><sub>±0.10</sub> |
-| RAEv2 | LP | 81.42<br><sub>±0.01</sub> | 23.18<br><sub>±0.11</sub> | 45.24<br><sub>±0.08</sub> | 0.645<br><sub>±0.002</sub> | 11.69<br><sub>±0.03</sub> |
-| RAEv2 | LoRA | 87.34<br><sub>±0.01</sub> | 47.37<br><sub>±0.11</sub> | 46.70<br><sub>±0.22</sub> | 0.472<br><sub>±0.002</sub> | 48.70<br><sub>±0.15</sub> |
 | V-JEPA 2.1-g | LP | 57.60<br><sub>±0.02</sub> | 36.35<br><sub>±0.05</sub> | 37.68<br><sub>±0.16</sub> | 0.620<br><sub>±0.004</sub> | 20.71<br><sub>±0.00</sub> |
 | V-JEPA 2.1-g | LoRA | 83.88<br><sub>±0.03</sub> | 46.82<br><sub>±0.04</sub> | 44.99<br><sub>±0.13</sub> | 0.461<br><sub>±0.003</sub> | 75.72<br><sub>±0.20</sub> |
 | SigLIP 2-G | LP | 84.63<br><sub>±0.01</sub> | 37.23<br><sub>±0.07</sub> | 37.26<br><sub>±0.06</sub> | 0.874<br><sub>±0.008</sub> | 9.54<br><sub>±0.02</sub> |
@@ -134,9 +133,9 @@ Each cell shows mean ± standard deviation over three runs. ↑ Higher is better
 <details>
 <summary>Sources and run notes</summary>
 
-The 50 scores come from Figure 3 and Appendix Tables 23 and 26. COCO LP uses a detection head. NYUv2 uses no median alignment. [All four tracks](docs/arxiv54/unified.csv).
+The 40 scores come from Figure 3 and Appendix Tables 25 and 28. COCO LP uses a detection head. NYUv2 uses no median alignment. [All four tracks](docs/arxiv68/unified.csv).
 
-RAEv2 uses generator block 29 at t = 0.1 for LP and AP. Its LoRA and DPT runs use the DINOv3-L encoder of the K=7 tokenizer. See the [v54 guide](docs/ARXIV_54.md) for the scope of the implementation. The [earlier reproduction guide](docs/PAPER_REPRODUCTION_GUIDE.md#figure-3--unified-readout-and-adaptation) and [run audit](docs/BASIC5_V1_AUDIT.md) describe the earlier release.
+For the previous experiments with RAEv2, see the [v54 guide](docs/ARXIV_54.md). See the [v68 guide](docs/ARXIV_68.md) for the scope of the implementation. The [earlier reproduction guide](docs/PAPER_REPRODUCTION_GUIDE.md#figure-3--unified-readout-and-adaptation) and [run audit](docs/BASIC5_V1_AUDIT.md) describe the earlier release.
 
 </details>
 
@@ -152,7 +151,7 @@ RAEv2 uses generator block 29 at t = 0.1 for LP and AP. Its LoRA and DPT runs us
 | Find a model implementation | [Method index](OPERATING_GUIDE.md#methods) |
 | Train a model | [Prepare training settings](OPERATING_GUIDE.md#reproducibility-the-resolved-config) and [run training](OPERATING_GUIDE.md#training-a-method) |
 | Run a downstream evaluation | [Task guide](docs/DOWNSTREAM.md) and [output checks](OPERATING_GUIDE.md#checking-an-adapters-output-against-the-contract) |
-| Reproduce a reported result | [v54 guide](docs/ARXIV_54.md), [earlier reproduction guide](docs/PAPER_REPRODUCTION_GUIDE.md), [package scope](docs/SUBMISSION_SCOPE.md) and [study terminology](docs/PAPER_TERMINOLOGY.md) |
+| Reproduce a reported result | [v68 guide](docs/ARXIV_68.md), [earlier reproduction guide](docs/PAPER_REPRODUCTION_GUIDE.md), [package scope](docs/SUBMISSION_SCOPE.md) and [study terminology](docs/PAPER_TERMINOLOGY.md) |
 | Run an extended evaluation | [Image classification](docs/EXTENDED_CLASSIFICATION.md), [semantic segmentation](docs/EXTENDED_SEGMENTATION.md) or [video](docs/EXTENDED_VIDEO.md) |
 
 <a name="find-a-figure-or-table"></a>
@@ -160,7 +159,7 @@ RAEv2 uses generator block 29 at t = 0.1 for LP and AP. Its LoRA and DPT runs us
 <details>
 <summary>Earlier release: figure and table index</summary>
 
-These links and counts refer to the earlier release. For revised tables and new analyses, see the [v54 guide](docs/ARXIV_54.md).
+These links and counts refer to the earlier release. For revised tables and new analyses, see the [v68 guide](docs/ARXIV_68.md).
 
 | Figure | Question and companion tables | Instructions | Code or protocol |
 | --- | --- | --- | --- |
@@ -183,7 +182,7 @@ For Table 30 (model scaling) and the supplement's separately numbered figures, u
 <details>
 <summary>Evaluation protocols</summary>
 
-The original protocol files and execution notes below document earlier experiments. In the earlier release’s Table 26, 18 of 25 full fine-tuning entries have three runs, VGGT-Omega on SSv2 has one run, and six entries are blank. See [COCO metrics and completed FT repeats](docs/BASIC5_V1_AUDIT.md#coco-evaluation-and-completed-repeats). In v54, Table 26 covers LoRA.
+The original protocol files and execution notes below document earlier experiments. In the earlier release’s Table 26, 18 of 25 full fine-tuning entries have three runs, VGGT-Omega on SSv2 has one run, and six entries are blank. See [COCO metrics and completed FT repeats](docs/BASIC5_V1_AUDIT.md#coco-evaluation-and-completed-repeats). In v68, Table 28 covers LoRA.
 
 | Method | Protocol | Training and evaluation details |
 | --- | --- | --- |
@@ -202,7 +201,7 @@ For the earlier 40-setting evaluation, see the [datasets and metrics used in Fig
 <details>
 <summary>Appendix protocol files</summary>
 
-This earlier release index includes full fine-tuning files for historical reference. See the [v54 guide](docs/ARXIV_54.md) for the revised scope and protocol differences.
+This earlier release index includes full fine-tuning files for historical reference. See the [v68 guide](docs/ARXIV_68.md) for the revised scope and protocol differences.
 
 | Appendix section | Companion files |
 | --- | --- |

@@ -1,0 +1,13 @@
+table,model,task,annotation
+13,Context Encoder,ade20k,standardized
+13,Context Encoder,ssv2,standardized
+13,SplitBrain,ssv2,standardized
+13,MSN,ssv2,standardized
+14,SWAG,coco,standardized
+17,DiT-XL/2,ssv2,standardized
+17,JiT-L/16,ssv2,standardized
+21,Context Encoder,ssv2,not converged
+22,Context Encoder,ssv2,not converged
+23,Context Encoder,ssv2,not converged
+29,VGGT-Ω,12,not converged
+29,VGGT-Ω,23,not converged

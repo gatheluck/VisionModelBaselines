@@ -84,7 +84,7 @@
     {
       "label": "Unusable example",
       "file": "README.md",
-      "old": "--paths configs/figure3-lora-paths.example.json",
+      "old": "--paths configs/figure3-lora-v68.example.json",
       "new": "--paths configs/missing.json",
       "tests": [
         "tests.test_public_readme"

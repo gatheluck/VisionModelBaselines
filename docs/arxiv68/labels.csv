@@ -1,0 +1,103 @@
+model,source
+DINOv3-7B,DINOv3-7B (ASIS)
+DINOv2,DINOv2
+SigLIP 2-G,SigLIP 2-G
+Franca,Franca
+V-JEPA 2.1,V-JEPA 2.1-g
+ConvNeXt-L,ConvNeXt-L
+CaiT,CaiT
+ConvNeXt V2,ConvNeXt V2
+CLIP,CLIP
+InternVideo2,InternVideo2
+MambaVision,MambaVision
+AIM,AIM
+VMamba,VMamba
+VGGT-Ω,VGGT-Ω
+Swin-B,Swin-B
+I-JEPA,I-JEPA
+ViT-L/16,ViT-L/16
+SwinV2-B,Swin V2-B
+ConvNeXt,ConvNeXt
+MAE,MAE
+DUSt3R,DUSt3R
+Focal Transformer,Focal Transformer
+π³,π3
+ResNet-50,ResNet-50
+ResNet-152,ResNet-152
+SWAG,SWAG
+ViT-B/16,ViT-B/16
+MAGE,MAGE / ViT-B/16
+Swin V2,Swin V2
+MASt3R,MASt3R
+ThinkingViT,ThinkingViT
+T2T-ViT,T2T-ViT
+SwAV,SwAV
+RAVLT-S,RAVLT-S
+iBOT,iBOT
+Swin,Swin
+ViT-H/14,ViT-H/14
+MoCo v3,MoCo v3
+Wan2.2,"Wan2.2 / block 14, t = 0.1"
+DINO,DINO
+PVT,PVT
+V-JEPA 2,V-JEPA 2 / ViT-H
+NASNet,NASNet
+SimCLRv2,SimCLR v2
+BYOL,BYOL
+LeJEPA,LeJEPA
+V-JEPA (ViT-H),V-JEPA
+SimCLR,SimCLR v1
+CvT,CvT
+Barlow Twins,Barlow Twins
+MaxViT,MaxViT
+CoAtNet,CoAtNet
+EfficientNet,EfficientNet
+Déjà View,Deja View
+VGGT,VGGT
+SENet,SENet
+LTX-2.3,"LTX-2.3 / block 24, t = 0.1"
+EfficientNetV2,EfficientNetV2
+SENet-154,SENet-154
+Xception,Xception
+ResNeXt,ResNeXt
+StreamVGGT,StreamVGGT
+PoolFormer,PoolFormer
+MoCo v2,MoCo v2
+V-JEPA (ViT-L),V-JEPA 1 / ViT-L
+V-DPM,V-DPM
+ShuffleNet,ShuffleNet
+MobileNet,MobileNet
+DenseNet-161,DenseNet-161
+RegNet,RegNet
+CroCo,CroCo v2
+VGG,VGG
+DenseNet-121,DenseNet-121
+DA3,DA3
+MobileNetV2,MobileNetV2
+SimSiam,SimSiam
+GoogLeNet,GoogLeNet
+AlayaWorld v1.1,AlayaWorld v1.1
+MSN,MSN
+MnasNet,MnasNet
+MoCo,MoCo v1
+Vid2World,Vid2World
+SeLa,SeLa
+PIRL,PIRL
+VideoMAE,VideoMAE / ViT-B
+HunyuanVideo 1.5,HunyuanVideo-1.5
+InstDisc,Instance Discrimination
+MLP-Mixer,MLP-Mixer
+SqueezeNet,SqueezeNet
+AlexNet,AlexNet
+CMC,CMC
+DiT,DiT-XL/2
+FLUX.2,FLUX.2
+Jigsaw++,Jigsaw Puzzles++
+RotNet,Rotation
+JiT,JiT-L/16
+Context Pred.,Context Prediction
+Split-Brain,SplitBrain
+Jigsaw,Jigsaw Puzzles
+Colorization,Colorization
+Context Enc.,Context Encoder
+VAE,VAE

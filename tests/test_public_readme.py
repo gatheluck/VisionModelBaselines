@@ -1,13 +1,13 @@
 """Exercise the public paper entry points from a source checkout."""
 import json
 import os
-from pathlib import Path
 import re
 import shlex
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = 'https://gatheluck.github.io/VisionModelBaselines/'
@@ -18,7 +18,7 @@ HTML_LINK = re.compile(r'<a href="([^"]+)">([^<]+)</a>')
 
 def anchors(text):
     return {re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-')
-            for h in re.findall(r'^#+ (.+)$', text, re.M)}
+            for h in re.findall(r'^#+ (.+)$', text, re.MULTILINE)}
 
 
 class PublicReadme(unittest.TestCase):
@@ -79,7 +79,7 @@ class PublicReadme(unittest.TestCase):
     def test_operating_guide_names_the_default_checkout_directory(self):
         guide = (ROOT / 'OPERATING_GUIDE.md').read_text()
         layout = guide.split('## Repository layout\n', 1)[1]
-        tree = re.search(r'^\x60\x60\x60\n([^\n]+)\n├── bin/', layout, re.M)
+        tree = re.search(r'^\x60\x60\x60\n([^\n]+)\n├── bin/', layout, re.MULTILINE)
         self.assertIsNotNone(tree, 'The repository layout must show its root directory')
         self.assertEqual(tree[1], PAGE.rstrip('/').rsplit('/', 1)[1] + '/')
 
@@ -102,7 +102,7 @@ class PublicReadme(unittest.TestCase):
         self.assertEqual(set(re.findall(r'<a name="([^"]+)"></a>', self.text)), old_fragments)
 
     def test_first_example_writes_documented_three_seed_configs(self):
-        block = re.search(r'^```sh\n(.*?)\n```', self.text, re.M | re.S)
+        block = re.search(r'^```sh\n(.*?)\n```', self.text, re.MULTILINE | re.DOTALL)
         self.assertIsNotNone(block)
         args = shlex.split(block[1])
         self.assertEqual(args[:3], ['python3', '-m', 'downstream.figure3_lora_configs'])
@@ -113,7 +113,8 @@ class PublicReadme(unittest.TestCase):
                            env={**os.environ, 'PYTHONPATH': str(ROOT)})
             files = list((root / 'figure3-configs').glob('*.json'))
             configs = [json.loads(f.read_text()) for f in files]
-            self.assertEqual(len(configs), 45)
+            self.assertEqual(len(configs), 36)
+            self.assertNotIn("raev2_k7", {c["backbone"]["kind"] for c in configs})
             self.assertEqual(len({(c['task'], c['backbone']['kind'], c['seed'])
-                                  for c in configs}), 45)
+                                  for c in configs}), 36)
             self.assertEqual({c['seed'] for c in configs}, {0, 1, 2})
