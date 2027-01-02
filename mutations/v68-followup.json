@@ -1,0 +1,436 @@
+{
+  "targets": [
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "v68_epochs imagenet > np.median",
+      "old": "imagenet > np.median",
+      "new": "imagenet < np.median",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "v68_epochs if stronger.sum() != 36:",
+      "old": "if stronger.sum() != 36:",
+      "new": "if False:",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "v68_epochs own[~stronger]",
+      "old": "own[~stronger]",
+      "new": "own[stronger]",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "v68_epochs if not own[i]",
+      "old": "if not own[i]",
+      "new": "if own[i]",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "v68_epochs if size == \"3B\"",
+      "old": "if size == \"3B\"",
+      "new": "if size == \"1B\"",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "v68_epochs read_scores(logs)[:, 0]",
+      "old": "read_scores(logs)[:, 0]",
+      "new": "read_scores(logs)[:, 1]",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "v68_epochs {form}.tsv",
+      "old": "{form}.tsv",
+      "new": "stored.tsv",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "v68_epochs {v:.1f}",
+      "old": "{v:.1f}",
+      "new": "{v:.0f}",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "v68_epochs {row[k]:.3f}",
+      "old": "{row[k]:.3f}",
+      "new": "{row[k]:.2f}",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "v68_epochs rounded[k] != v",
+      "old": "rounded[k] != v",
+      "new": "False",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "v68_epochs int(any(",
+      "old": "int(any(",
+      "new": "int(not any(",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/weight_space.py",
+      "label": "weight_space np.fill_diagonal(similarity, -np.inf)",
+      "old": "np.fill_diagonal(similarity, -np.inf)",
+      "new": "pass",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_plane.py",
+      "label": "v68_plane int(c[\"parameters\"]) <= 0",
+      "old": "int(c[\"parameters\"]) <= 0",
+      "new": "False",
+      "tests": [
+        "tests.test_v68_appendix.SizeControls"
+      ]
+    },
+    {
+      "file": "downstream/v68_plane.py",
+      "label": "v68_plane not np.isfinite(ranks).all()",
+      "old": "not np.isfinite(ranks).all()",
+      "new": "False",
+      "tests": [
+        "tests.test_v68_appendix.SizeControls"
+      ]
+    },
+    {
+      "file": "downstream/v68_plane.py",
+      "label": "v68_plane np.any(ranks > 0)",
+      "old": "np.any(ranks > 0)",
+      "new": "False",
+      "tests": [
+        "tests.test_v68_appendix.SizeControls"
+      ]
+    },
+    {
+      "file": "downstream/v68_plane.py",
+      "label": "v68_plane patch_agreement=y",
+      "old": "patch_agreement=y",
+      "new": "patch_agreement=1-y",
+      "tests": [
+        "tests.test_v68_appendix.SizeControls"
+      ]
+    },
+    {
+      "file": "downstream/v68_plane.py",
+      "label": "v68_plane (\"both\", (\"Supervised Models\", \"VSSL\"))",
+      "old": "(\"both\", (\"Supervised Models\", \"VSSL\"))",
+      "new": "(\"both\", (\"VSSL\",))",
+      "tests": [
+        "tests.test_v68_appendix.SizeControls"
+      ]
+    },
+    {
+      "file": "downstream/v68_plane.py",
+      "label": "v68_plane max(row[field] - row[\"parameters\"]",
+      "old": "max(row[field] - row[\"parameters\"]",
+      "new": "min(row[field] - row[\"parameters\"]",
+      "tests": [
+        "tests.test_v68_appendix.SizeControls"
+      ]
+    },
+    {
+      "file": "downstream/v68_plane.py",
+      "label": "v68_plane _fit(rows, task, mode == \"local\")",
+      "old": "_fit(rows, task, mode == \"local\")",
+      "new": "_fit(rows, task, False)",
+      "tests": [
+        "tests.test_v68_appendix.SizeControls"
+      ]
+    },
+    {
+      "file": "downstream/finetune_trials.py",
+      "label": "finetune_trials if values[m][a] != v",
+      "old": "if values[m][a] != v",
+      "new": "if False",
+      "tests": [
+        "tests.test_v68_appendix.FineTuning"
+      ]
+    },
+    {
+      "file": "downstream/finetune_trials.py",
+      "label": "finetune_trials if controls[k] != v",
+      "old": "if controls[k] != v",
+      "new": "if False",
+      "tests": [
+        "tests.test_v68_appendix.FineTuning"
+      ]
+    },
+    {
+      "file": "downstream/finetune_trials.py",
+      "label": "finetune_trials \"quarter\": display(summary[\"lr\"][\"quarter\"])",
+      "old": "\"quarter\": display(summary[\"lr\"][\"quarter\"])",
+      "new": "\"quarter\": display(summary[\"lr\"][\"half\"])",
+      "tests": [
+        "tests.test_v68_appendix.FineTuning"
+      ]
+    },
+    {
+      "file": "downstream/finetune_trials.py",
+      "label": "finetune_trials a != \"resid0.25\" and max",
+      "old": "a != \"resid0.25\" and max",
+      "new": "max",
+      "tests": [
+        "tests.test_v68_appendix.FineTuning"
+      ]
+    },
+    {
+      "file": "downstream/finetune_trials.py",
+      "label": "finetune_trials max(delta(high, a, low, b))",
+      "old": "max(delta(high, a, low, b))",
+      "new": "min(delta(high, a, low, b))",
+      "tests": [
+        "tests.test_v68_appendix.FineTuning"
+      ]
+    },
+    {
+      "file": "downstream/finetune_trials.py",
+      "label": "finetune_trials (d > 0) - (d < 0)",
+      "old": "(d > 0) - (d < 0)",
+      "new": "1",
+      "tests": [
+        "tests.test_v68_appendix.FineTuning"
+      ]
+    },
+    {
+      "file": "downstream/finetune_trials.py",
+      "label": "finetune_trials table[\"SwAV\"][\"lngain\"]",
+      "old": "table[\"SwAV\"][\"lngain\"]",
+      "new": "table[\"SwAV\"][\"orig\"]",
+      "tests": [
+        "tests.test_v68_appendix.FineTuning"
+      ]
+    },
+    {
+      "file": "downstream/finetune_trials.py",
+      "label": "finetune_trials \"0.001\") for a, v",
+      "old": "\"0.001\") for a, v",
+      "new": "\"0.01\") for a, v",
+      "tests": [
+        "tests.test_v68_appendix.FineTuning"
+      ]
+    },
+    {
+      "file": "downstream/finetune_trials.py",
+      "label": "finetune_trials rounding=ROUND_HALF_UP",
+      "old": "rounding=ROUND_HALF_UP",
+      "new": "rounding=\"ROUND_DOWN\"",
+      "tests": [
+        "tests.test_v68_appendix.FineTuning"
+      ]
+    },
+    {
+      "file": "downstream/revised_reporting.py",
+      "label": "revised_reporting plan.get('revision', 'v54')",
+      "old": "plan.get('revision', 'v54')",
+      "new": "'v54'",
+      "tests": [
+        "tests.test_v68_adaptation.Comparisons"
+      ]
+    },
+    {
+      "file": "downstream/figure3_comparison.py",
+      "label": "figure3_comparison models = panel_models(revision)",
+      "old": "models = panel_models(revision)",
+      "new": "models = panel_models('v54')",
+      "tests": [
+        "tests.test_v68_adaptation.Comparisons"
+      ]
+    },
+    {
+      "file": "downstream/coco.py",
+      "label": "coco if detector_profile == CONTROLLED:",
+      "old": "if detector_profile == CONTROLLED:",
+      "new": "if False:",
+      "tests": [
+        "tests.test_three_scaling_evaluation.TestEvaluation.test_v68_detection_dispatch"
+      ]
+    },
+    {
+      "file": "downstream/coco.py",
+      "label": "coco V68ControlledViT(backbone.encoder, backbone.transform)",
+      "old": "V68ControlledViT(backbone.encoder, backbone.transform)",
+      "new": "V68ControlledViT(backbone.encoder)",
+      "tests": [
+        "tests.test_three_scaling_evaluation.TestEvaluation.test_v68_detection_dispatch"
+      ]
+    },
+    {
+      "file": "downstream/native_detection.py",
+      "label": "native_detection or not supports_controlled_detection(cfg.get('backbone', {}).get('kind'))",
+      "old": "or not supports_controlled_detection(cfg.get('backbone', {}).get('kind'))",
+      "new": "or False",
+      "tests": [
+        "tests.test_three_scaling_evaluation.TestEvaluation.test_v68_detection_dispatch"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance panel[:, 0], panel[:, 2]",
+      "old": "panel[:, 0], panel[:, 2]",
+      "new": "panel[:, 0], panel[:, 1]",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance _unit(left) * _unit(right)",
+      "old": "_unit(left) * _unit(right)",
+      "new": "left * right",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance if not np.isfinite(norms).all() or (norms <= 0).any():",
+      "old": "if not np.isfinite(norms).all() or (norms <= 0).any():",
+      "new": "if False:",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance np.median(1 - np.clip(cosine, -1, 1))",
+      "old": "np.median(1 - np.clip(cosine, -1, 1))",
+      "new": "np.mean(1 - np.clip(cosine, -1, 1))",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance return original / equalized",
+      "old": "return original / equalized",
+      "new": "return equalized / original",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance if equalized <= DISTANCE_FLOOR:",
+      "old": "if equalized <= DISTANCE_FLOOR:",
+      "new": "if False:",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance format(value, \".2g\")",
+      "old": "format(value, \".2g\")",
+      "new": "format(value, \".3g\")",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance if between <= DISTANCE_FLOOR:",
+      "old": "if between <= DISTANCE_FLOOR:",
+      "new": "if False:",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance if (own <= DISTANCE_FLOOR).any():",
+      "old": "if (own <= DISTANCE_FLOOR).any():",
+      "new": "if False:",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance np.median(distances[within])",
+      "old": "np.median(distances[within])",
+      "new": "np.max(distances[within])",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance np.median(other / own)",
+      "old": "np.median(other / own)",
+      "new": "np.mean(other / own)",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance if row[\"printed_ratio\"] != shrink:",
+      "old": "if row[\"printed_ratio\"] != shrink:",
+      "new": "if False:",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance if format(stored[\"spread\"], \".0f\") != before:",
+      "old": "if format(stored[\"spread\"], \".0f\") != before:",
+      "new": "if False:",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance if format(row[\"spread\"], \".1f\") != after:",
+      "old": "if format(row[\"spread\"], \".1f\") != after:",
+      "new": "if False:",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    },
+    {
+      "file": "downstream/v68_epochs.py",
+      "label": "epoch distance if format(row[\"nearest_ratio\"], \".1f\") != far:",
+      "old": "if format(row[\"nearest_ratio\"], \".1f\") != far:",
+      "new": "if False:",
+      "tests": [
+        "tests.test_v68_epochs.EpochTrials"
+      ]
+    }
+  ]
+}

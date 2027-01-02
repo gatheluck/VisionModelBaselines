@@ -336,6 +336,11 @@ def attentive_profile(kind):
             if kind in _PROVIDERS else None)
 
 
+def supports_controlled_detection(kind):
+    return (kind in _PROVIDERS and
+            getattr(_load_provider(_PROVIDERS[kind]), 'V68_CONTROLLED_DETECTION', False) is True)
+
+
 def supports_native_detection(kind):
     return (kind in _PROVIDERS and
             getattr(_load_provider(_PROVIDERS[kind]), 'NATIVE_DETECTION', False) is True)

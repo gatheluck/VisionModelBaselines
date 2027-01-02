@@ -19,6 +19,7 @@ VIDEO_RECIPE = {
 }
 SUPPORTED_ADAPTATIONS = ("frozen",)
 NATIVE_DETECTION = True
+V68_CONTROLLED_DETECTION = True
 PRESETS = {
     "vit_base_patch16_224": (768, 12, 12),
     "vit_large_patch16_224": (1024, 24, 16),

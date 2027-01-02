@@ -48,7 +48,7 @@ from downstream.optimization import REFERENCE_SCHEDULE, task_schedule_report
 from downstream.optimization import build_coco_scheduler
 from downstream.attention import (SpatialAdapter, task_spatial_features,
                                   validate_adaptation, clip_attentive_gradients)
-from downstream.native_detection import NativePyramidBackbone, PROFILE as NATIVE_PROFILE, validate_profile
+from downstream.native_detection import CONTROLLED, NATIVE_PROFILES, NativePyramidBackbone, validate_profile
 from downstream import contract                                    # noqa: E402
 from downstream.spatial_backbones import build_frozen_backbone, build_trainable_backbone, KINDS  # noqa: E402
 
@@ -250,7 +250,7 @@ def build_frozen_detector(backbone_spec: dict, detector: dict,
     validate_adaptation(selected)
     validate_profile(selected)
     captured = profile == CAPTURE_PROFILE
-    native = detector_profile == NATIVE_PROFILE
+    native = detector_profile in NATIVE_PROFILES
     if captured and not native:
         from downstream.spatial_backbones import supports_capture_pyramid
         if not supports_capture_pyramid(backbone_spec["kind"]):
@@ -265,6 +265,11 @@ def build_frozen_detector(backbone_spec: dict, detector: dict,
     backbone = builder(backbone_spec, device)
     anchor_sizes = tuple(int(s) for s in detector["anchor_sizes"])
     if native:
+        if detector_profile == CONTROLLED:
+            from downstream.frozen_vit import FrozenViT, V68ControlledViT
+            if type(backbone) is not FrozenViT:
+                raise ValueError("expected a frozen ViT with verified positional geometry")
+            backbone = V68ControlledViT(backbone.encoder, backbone.transform)
         mean, std = backbone.detection_normalization()
         model = FasterRCNN(
             NativePyramidBackbone(backbone, adaptation=adaptation, reader_profile=reader_profile),
@@ -401,7 +406,7 @@ def run(cfg: dict, out: Path, device_override: str | None = None, *, context=Non
 
         from downstream.spatial_backbones import detection_label_space
         label_space = (detection_label_space(cfg["backbone"]["kind"])
-                       if cfg.get("detector_profile") == NATIVE_PROFILE else "category_id")
+                       if cfg.get("detector_profile") in NATIVE_PROFILES else "category_id")
 
         root = Path(cfg["data_root"])
         train_ds = _subset(CocoDetectionForFRCNN(

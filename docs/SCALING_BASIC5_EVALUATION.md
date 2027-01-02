@@ -24,7 +24,11 @@ reuse the existing controlled ViT-B/16 branch constructor, whose normalization d
 Colorization reuses the existing custom encoder implementation. All three
 encoders stay frozen and in evaluation mode. ImageNet uses L2-normalized CLS;
 SSv2 averages raw frame CLS vectors. Dense tasks read final patch grids.
-Rectangular stride-16 inputs use bicubic, antialiased position interpolation.
+Rectangular stride-16 inputs use antialiased bicubic interpolation by default.
+For the [v68 detector](ARXIV_68.md#rectangular-vit-detection-input), choose
+`detector_profile: v68_controlled_detection` with the component profile and
+frozen adaptation. This disables antialiasing for patch positions in the
+detector only. The class position remains separate on every grid.
 There is no silent fallback to another interpolation implementation.
 
 ## Import and run

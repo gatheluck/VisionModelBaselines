@@ -123,6 +123,11 @@ def report(root=DATA):
     tasks = geometry(root)
     rows = _rows(root, "plane", 105)
     variants = _rows(root, "plane_invariant", 105)
+    return compare_transforms(rows, variants, tasks)
+
+
+def compare_transforms(rows, variants, tasks):
+    """Refit after replacing only the image-level agreement coordinate."""
     if [r["model"] for r in variants] != [r["model"] for r in rows]:
         raise ValueError("Unaligned model order")
     family = np.array([r["family"] for r in rows])

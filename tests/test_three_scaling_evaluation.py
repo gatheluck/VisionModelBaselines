@@ -502,7 +502,43 @@ assert len(result.skipped) == expected, result.skipped
 
         self._task_entries(ade20k, tiny_ade, smoke_config)
 
+    def test_v68_detection_dispatch(self):
+        from downstream import coco
+        from downstream import spatial_backbones as sb
+        from downstream.frozen_vit import V68ControlledViT
+        from tests.test_downstream_coco import smoke_config
+
+        profile = "v68_controlled_detection"
+        cfg = smoke_config(self.root, profile=coco.CAPTURE_PROFILE, detector_profile=profile)
+        cfg["detector"]["anchor_sizes"] = [8,16,32,64]
+        with self.assertRaises(coco.ConfigError):
+            coco.validate_config(cfg)
+        with self.assertRaises(coco.ConfigError):
+            coco.validate_config({**cfg,"backbone":{**cfg["backbone"],"kind":"raev2_k7"}})
+        for kind in KINDS:
+            provider, _, _, spec = self.fixture(kind)
+            with mock.patch.object(sb, "_load_provider", return_value=provider):
+                coco.validate_config({**cfg,"backbone":spec})
+                def features(name):
+                    model = coco.build_frozen_detector(spec, cfg["detector"], torch.device("cpu"),
+                                                       profile=coco.CAPTURE_PROFILE, detector_profile=name)
+                    return model.backbone.body
+
+                image = torch.rand(1,3,32,48)
+                current, old = features(profile), features("captured_native_detection_v1")
+                expected = V68ControlledViT(old.encoder, old.transform).forward_detection_features(image)
+                torch.testing.assert_close(current.forward_detection_features(image), expected)
+                self.assertFalse(torch.equal(old.forward_detection_features(image), expected))
+                torch.testing.assert_close(current.forward_features(image),old.forward_features(image))
+                self.assertFalse(any(p.requires_grad for p in current.parameters()))
+
+    def test_v68_coco_task_entries(self):
+        self._coco_task_entries("v68_controlled_detection")
+
     def test_real_task_entries_coco(self):
+        self._coco_task_entries("captured_native_detection_v1")
+
+    def _coco_task_entries(self, detector_profile):
         try:
             import pycocotools  # noqa: F401
         except ImportError:
@@ -510,7 +546,7 @@ assert len(result.skipped) == expected, result.skipped
         from downstream import coco
         from tests.test_downstream_coco import smoke_config, tiny_coco
 
-        self._task_entries(coco, tiny_coco, smoke_config)
+        self._task_entries(coco, tiny_coco, smoke_config, detector_profile=detector_profile)
 
     def test_real_task_entries_nyuv2(self):
         try:
@@ -540,7 +576,7 @@ assert len(result.skipped) == expected, result.skipped
 
         self._task_entries(ssv2, tiny_ssv2, smoke_config)
 
-    def _task_entries(self, module, fixture, factory):
+    def _task_entries(self, module, fixture, factory, *, detector_profile="captured_native_detection_v1"):
         from downstream import contract
         from downstream import spatial_backbones as sb
 
@@ -577,7 +613,7 @@ assert len(result.skipped) == expected, result.skipped
                         settings["anchor_sizes"] = [8, 16, 32, 64]
                 cfg["backbone"] = spec
                 if detection:
-                    cfg["detector_profile"] = "captured_native_detection_v1"
+                    cfg["detector_profile"] = detector_profile
                 if classification:
                     cfg["preprocessing_profile"] = "captured_provider_v1"
                 if module.TASK == "ssv2_video":
@@ -593,5 +629,7 @@ assert len(result.skipped) == expected, result.skipped
                     )
                     self.assertTrue(contract.verify(out, path, 0)[0])
                     result = json.loads((out / "results.json").read_text())
+                    if detection:
+                        self.assertEqual(result["detector_profile"], detector_profile)
                     self.assertFalse(result["canonical_eligible"])
                     self.assertFalse(result["record_value"])

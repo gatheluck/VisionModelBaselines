@@ -2,17 +2,18 @@
 
 import json
 
-from downstream.figure3_lora_configs import MODELS_FILE
+from downstream.figure3_lora_configs import MODELS_FILE, panel_models
 from downstream.revised_reporting import aggregate
 
 
-def compare_panel(cells):
+def compare_panel(cells, *, revision="v54"):
     targets = json.loads(
         MODELS_FILE.with_name("figure3-adaptation-targets.json").read_bytes()
     )
-    models = json.loads(MODELS_FILE.read_bytes())
+    models = panel_models(revision)
     results = {}
-    for model, tasks in targets.items():
+    for model in models:
+        tasks = targets[model]
         for task, tracks in tasks.items():
             for track, expected in tracks.items():
                 results[model, task, track] = {
@@ -67,4 +68,4 @@ def compare_panel(cells):
                 observed=observed,
                 status="match" if observed == row["expected"] else "mismatch",
             )
-    return {"schema": "portable_figure3_comparison_v1", "cells": list(results.values())}
+    return {"schema": "portable_figure3_comparison_v1", "revision": revision, "cells": list(results.values())}
