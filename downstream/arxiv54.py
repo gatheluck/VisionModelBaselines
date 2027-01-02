@@ -63,7 +63,7 @@ def ranking(root):
     return sorted(computed, key=computed.get)
 
 
-def extended(root):
+def extended(root, *, models=MODELS):
     """Return the relative radii in Figure 5 and counts including tied wins."""
     values = {}
     labels = {}
@@ -75,14 +75,14 @@ def extended(root):
             raise ValueError("Expected one row per setting and probe")
         if labels.setdefault(key[1], label) != label:
             raise ValueError("Probe metrics disagree for the same setting")
-        scores = [float(r[m]) for m in MODELS]
+        scores = [float(r[m]) for m in models]
         if label[-1:] not in ("↑", "↓") or not all(math.isfinite(s) and s >= 0 for s in scores):
             raise ValueError("Invalid metric direction or score")
         quality = [1 / (1 + s) if label.endswith("↓") else s / 100 for s in scores]
         best = max(quality)
         if not best:
             raise ValueError("Cannot normalize an all-zero setting")
-        values[key] = {m: q / best for m, q in zip(MODELS, quality)}
+        values[key] = {m: q / best for m, q in zip(models, quality)}
         wins[track].update(m for m, q in values[key].items() if q == 1)
     return values, wins
 
@@ -174,7 +174,7 @@ def _check_estimate(row, samples, precision):
         raise ValueError(f"Probe results differ: {row} versus {actual}")
 
 
-def _verify_probes(root, unified):
+def _verify_probes(root, unified, *, omit=()):
     cells = {(r["model"], r["task"], r["method"]): r for r in unified
              if r["method"] in ("LP", "AP")}
     groups = {key: {} for key in cells}
@@ -183,6 +183,7 @@ def _verify_probes(root, unified):
             groups.setdefault((model, task, "LP"), {})
 
     trials = _rows(root, "probe_trials", 195)
+    trials = [r for r in trials if r["model"] not in omit]
     for trial in trials:
         model, task, method, seed = (trial[k] for k in ("model", "task", "method", "seed"))
         group = groups.get((model, task, method))
@@ -223,6 +224,7 @@ def _verify_probes(root, unified):
     adapted = {(r["model"], r["task"], r["method"]): r for r in unified
                if r["method"] in ("LoRA", "DPT")}
     runs = {key: {} for key in adapted}
+    adaptations = [r for r in adaptations if r["model"] not in omit]
     for row in adaptations:
         key = row["model"], row["task"], row["method"]
         seed = row["seed"]

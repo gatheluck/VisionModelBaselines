@@ -1,11 +1,11 @@
 """Check the public results against the adopted means and the rendered chart."""
 import csv
-from itertools import combinations
-from pathlib import Path
 import re
 import subprocess
 import sys
 import unittest
+from itertools import combinations
+from pathlib import Path
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,33 +43,33 @@ class ReadmeResults(unittest.TestCase):
         path = 'docs/BASIC_FIVE_RANKS.md'
         self.assertIn(f']({path})', section)
         full = self.table_rows((ROOT / path).read_text(encoding='utf-8'))
-        self.assertEqual(len(full), 112)
-        with (ROOT / 'docs/arxiv54/rankings.csv').open(encoding='utf-8', newline='') as data:
+        self.assertEqual(len(full), 102)
+        with (ROOT / 'docs/arxiv68/rankings.csv').open(encoding='utf-8', newline='') as data:
             ranks = list(csv.reader(data))[1:]
         self.assertEqual(full, [(name, rank, *values) for rank, name, _, *values in ranks])
         expected = [(rank, name, *scores) for name, rank, *scores in full if int(rank) <= 30]
         self.assertEqual(self.table_rows(section), expected)
         self.assertIn(f'{len(expected)} of {len(full)} model configurations', section)
-        self.assertEqual(expected[-1][:2], ('30', 'MAGE'))
+        self.assertEqual(expected[-1][:2], ('30', 'ThinkingViT'))
 
     def test_results_pair_lp_and_lora_for_each_model(self):
         section = self.readme.partition('## Results\n')[2].split('\n## ', 1)[0]
         self.assertTrue(section, 'The public README must show the five-task results')
         rows = self.table_rows(section)
-        models = ['DINOv3-7B', 'VGGT-Ω', 'RAEv2', 'V-JEPA 2.1-g', 'SigLIP 2-G']
+        models = ['DINOv3-7B', 'VGGT-Ω', 'V-JEPA 2.1-g', 'SigLIP 2-G']
         self.assertEqual([row[:2] for row in rows],
                          [(model, method) for model in models for method in ('LP', 'LoRA')])
         self.assertIn('| Model | Method | ImageNet-1K ↑ | COCO ↑ | ADE20K ↑ | NYUv2 ↓ | SSv2 ↑ |',
                       section)
         scores = [re.sub(r'<[^>]+>', '', value) for row in rows for value in row[2:]]
-        self.assertEqual(len(scores), 50)
-        with (ROOT / 'docs/arxiv54/unified.csv').open(encoding='utf-8', newline='') as data:
+        self.assertEqual(len(scores), 40)
+        with (ROOT / 'docs/arxiv68/unified.csv').open(encoding='utf-8', newline='') as data:
             reference = {(m, method, task): mean + mark + '±' + std
                          for m, task, method, mean, std, mark in list(csv.reader(data))[1:]}
         self.assertEqual(scores, [reference[m, method, task] for m, method, *_ in rows
                                   for task in ('ImageNet-1K', 'COCO', 'ADE20K', 'NYUv2', 'SSv2')])
-        self.assertIn('Tables 23 and 26', section)
-        self.assertIn('block 29', section)
+        self.assertIn('Tables 25 and 28', section)
+        self.assertIn('v68 guide', section)
         for value in scores:
             self.assertRegex(value, r'^\d+\.\d+†?±\d+\.\d+$')
         self.assertEqual([score for score in scores if '†' in score], ['87.90†±0.03', '56.12†±0.11'])
@@ -83,11 +83,11 @@ class ReadmeResults(unittest.TestCase):
 
     def test_accessible_extended_results_precede_the_rankings(self):
         intro = self.readme.split('## Model rankings\n', 1)[0]
-        current = 'docs/arxiv54/extended.csv'
+        current = 'docs/arxiv68/extended.csv'
         self.assertIn(f']({current})', intro)
         with (ROOT / current).open(encoding='utf-8', newline='') as data:
             table = list(csv.reader(data))[1:]
-        for method, count in [('LP', 29), ('AP', 26)]:
+        for method, count in [('LP', 29), ('AP', 31)]:
             rows = [row for row in table if row[0] == method]
             self.assertEqual(len(rows), 40)
             self.assertEqual(sum(float(r[2]) == (max if r[1].endswith('↑') else min)(
@@ -107,21 +107,21 @@ class ReadmeResults(unittest.TestCase):
     def test_highlights_correspond_to_their_sources(self):
         highlights = self.readme.split('## Highlights\n', 1)[1].split('## Model rankings', 1)[0]
         ranks = self.table_rows((ROOT / 'docs/BASIC_FIVE_RANKS.md').read_text(encoding='utf-8'))
-        rae = next(row for row in ranks if row[0] == 'RAEv2')
-        self.assertEqual((rae[4], rae[6]), ('1', '8'))
-        self.assertIn('RAEv2 ranks first on ADE20K segmentation and eighth on SSv2', highlights)
-        with (ROOT / 'docs/arxiv54/unified.csv').open(encoding='utf-8', newline='') as data:
+        first = next(row for row in ranks if row[0] == 'DINOv3-7B')
+        self.assertEqual((first[4], first[6]), ('1', '5'))
+        self.assertIn('DINOv3-7B ranks first on ADE20K segmentation and fifth on SSv2', highlights)
+        with (ROOT / 'docs/arxiv68/unified.csv').open(encoding='utf-8', newline='') as data:
             pairs = {(m, method): mean for m, task, method, mean, *_ in list(csv.reader(data))[1:]
                      if task == 'SSv2'}
         models = {m for m, _ in pairs}
-        self.assertEqual(len(models), 5)
+        self.assertEqual(len(models), 4)
         flips = sum(
             (float(a_lp) > float(b_lp)) != (float(a_ap) > float(b_ap))
             for (a_lp, a_ap), (b_lp, b_ap) in combinations([(pairs[m, 'LP'], pairs[m, 'AP']) for m in models], 2)
         )
-        self.assertIn(f'{flips} of 10 model pairs', highlights)
+        self.assertIn(f'{flips} of 6 model pairs', highlights)
         for label in ('image-level', 'patch-level', 'held-out model families', 'Spearman',
-                      '0.15 to 0.73 on ADE20K', '−0.12 to 0.73 on NYUv2'):
+                      '0.12 to 0.68 on ADE20K', '−0.39 to 0.66 on NYUv2'):
             self.assertIn(label, highlights)
 
     def test_linked_data_has_all_twenty_reported_means(self):

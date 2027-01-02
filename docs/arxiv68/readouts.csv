@@ -1,0 +1,2485 @@
+task,condition,method,eps,score
+ade,raw,AIM,own,16.92169684
+ade,raw,BYOL,own,19.17895788
+ade,raw,Barlow Twins,own,7.912609404
+ade,raw,CMC,own,21.86026353
+ade,raw,Colorization,1e-6,10.17792516
+ade,raw,Context Encoder,own,0.9315538864
+ade,raw,Context Prediction,own,9.383833723
+ade,raw,DINO,own,23.07413447
+ade,raw,DINOv2,own,31.34095242
+ade,raw,DINOv3,own,32.63566722
+ade,raw,Franca,own,31.11301865
+ade,raw,I-JEPA,own,17.95386011
+ade,raw,Instance Discrimination,own,22.16256122
+ade,raw,Jigsaw Puzzles,own,3.082203073
+ade,raw,Jigsaw Puzzles++,own,13.54402438
+ade,raw,LeJEPA,own,26.64291148
+ade,raw,MAE,own,24.04177614
+ade,raw,MSN,own,25.70785267
+ade,raw,MoCo v1,own,23.68701678
+ade,raw,MoCo v2,own,22.87016218
+ade,raw,MoCo v3,own,24.10372004
+ade,raw,PIRL,own,23.83037748
+ade,raw,Rotation,1e-6,14.82779636
+ade,raw,SeLa,own,16.52801724
+ade,raw,SimCLR v1,own,9.338254248
+ade,raw,SimCLR v2,own,12.79878724
+ade,raw,SimSiam,own,0.6957803829
+ade,raw,SplitBrain,own,16.93609755
+ade,raw,SwAV,own,0.007382203538
+ade,raw,V-JEPA,own,16.37272519
+ade,raw,VAE,1e-6,4.818098592
+ade,raw,iBOT,own,24.7661212
+ade,raw,VAE,1e-5,4.817196194
+ade,raw,Colorization,1e-5,10.17760721
+ade,raw,Rotation,1e-5,14.82745278
+ade,std,AIM,own,16.56972803
+ade,std,BYOL,own,23.66406222
+ade,std,Barlow Twins,own,22.26551627
+ade,std,CMC,own,23.93107898
+ade,std,Colorization,1e-6,12.68868827
+ade,std,Context Encoder,own,1.545877035
+ade,std,Context Prediction,own,13.69981941
+ade,std,DINO,own,23.21142058
+ade,std,DINOv2,own,30.54848245
+ade,std,DINOv3,own,31.58107554
+ade,std,Franca,own,30.79227267
+ade,std,I-JEPA,own,19.08280444
+ade,std,Instance Discrimination,own,25.39417998
+ade,std,Jigsaw Puzzles,own,5.539660656
+ade,std,Jigsaw Puzzles++,own,14.60092553
+ade,std,LeJEPA,own,26.74559661
+ade,std,MAE,own,23.76564246
+ade,std,MSN,own,25.96836605
+ade,std,MoCo v1,own,24.71812384
+ade,std,MoCo v2,own,25.12731122
+ade,std,MoCo v3,own,25.31963256
+ade,std,PIRL,own,25.22533239
+ade,std,Rotation,1e-6,16.0303403
+ade,std,SeLa,own,17.81345034
+ade,std,SimCLR v1,own,24.6446273
+ade,std,SimCLR v2,own,25.23985023
+ade,std,SimSiam,own,9.658044778
+ade,std,SplitBrain,own,16.83595611
+ade,std,SwAV,own,25.4509926
+ade,std,V-JEPA,own,17.14339109
+ade,std,VAE,1e-6,5.98206911
+ade,std,iBOT,own,25.08531272
+ade,std,VAE,1e-5,5.982337941
+ade,std,Colorization,1e-5,12.68937933
+ade,std,Rotation,1e-5,16.03044389
+ade,center,AIM,own,17.1135329
+ade,center,BYOL,own,21.22326003
+ade,center,Barlow Twins,own,19.33513031
+ade,center,CMC,own,24.89662155
+ade,center,Colorization,1e-6,10.13766963
+ade,center,Context Encoder,own,1.014775094
+ade,center,Context Prediction,own,10.32627709
+ade,center,DINO,own,23.45912459
+ade,center,DINOv2,own,31.45482737
+ade,center,DINOv3,own,32.74305259
+ade,center,Franca,own,31.24834424
+ade,center,I-JEPA,own,18.13813149
+ade,center,Instance Discrimination,own,22.54436636
+ade,center,Jigsaw Puzzles,own,3.562232162
+ade,center,Jigsaw Puzzles++,own,13.55106032
+ade,center,LeJEPA,own,26.97911284
+ade,center,MAE,own,24.01206133
+ade,center,MSN,own,26.1387997
+ade,center,MoCo v1,own,23.76840375
+ade,center,MoCo v2,own,23.30608457
+ade,center,MoCo v3,own,24.38883734
+ade,center,PIRL,own,24.10718951
+ade,center,Rotation,1e-6,14.99238647
+ade,center,SeLa,own,16.83897665
+ade,center,SimCLR v1,own,21.62732797
+ade,center,SimCLR v2,own,22.62730816
+ade,center,SimSiam,own,1.46842248
+ade,center,SplitBrain,own,16.85772155
+ade,center,SwAV,own,24.87632039
+ade,center,V-JEPA,own,16.63236208
+ade,center,VAE,1e-6,5.529237658
+ade,center,iBOT,own,25.04990094
+ade,scale,AIM,own,16.59309921
+ade,scale,BYOL,own,22.5332636
+ade,scale,Barlow Twins,own,8.569182877
+ade,scale,CMC,own,18.9472504
+ade,scale,Colorization,1e-6,12.73887871
+ade,scale,Context Encoder,own,1.29626402
+ade,scale,Context Prediction,own,12.93190366
+ade,scale,DINO,own,22.81685067
+ade,scale,DINOv2,own,30.40802219
+ade,scale,DINOv3,own,31.31840397
+ade,scale,Franca,own,30.7531857
+ade,scale,I-JEPA,own,19.01143282
+ade,scale,Instance Discrimination,own,25.18827697
+ade,scale,Jigsaw Puzzles,own,5.099720899
+ade,scale,Jigsaw Puzzles++,own,14.37849511
+ade,scale,LeJEPA,own,26.4913472
+ade,scale,MAE,own,23.90198627
+ade,scale,MSN,own,25.56186085
+ade,scale,MoCo v1,own,24.65095042
+ade,scale,MoCo v2,own,24.80949661
+ade,scale,MoCo v3,own,25.04346835
+ade,scale,PIRL,own,24.91813773
+ade,scale,Rotation,1e-6,15.8558529
+ade,scale,SeLa,own,17.82286218
+ade,scale,SimCLR v1,own,12.08983413
+ade,scale,SimCLR v2,own,15.0953453
+ade,scale,SimSiam,own,1.266822541
+ade,scale,SplitBrain,own,16.82395617
+ade,scale,SwAV,own,0.00997346913
+ade,scale,V-JEPA,own,16.88861286
+ade,scale,VAE,1e-6,5.045558632
+ade,scale,iBOT,own,24.79170394
+ade,gscale,AIM,own,16.69167642
+ade,gscale,BYOL,own,23.22785777
+ade,gscale,Barlow Twins,own,10.58454283
+ade,gscale,CMC,own,22.07607704
+ade,gscale,Colorization,1e-6,12.80772584
+ade,gscale,Context Encoder,own,1.303595251
+ade,gscale,Context Prediction,own,13.2236566
+ade,gscale,DINO,own,22.90857663
+ade,gscale,DINOv2,own,30.49130821
+ade,gscale,DINOv3,own,31.49405372
+ade,gscale,Franca,own,31.02749615
+ade,gscale,I-JEPA,own,17.90516714
+ade,gscale,Instance Discrimination,own,25.07366235
+ade,gscale,Jigsaw Puzzles,own,4.83975291
+ade,gscale,Jigsaw Puzzles++,own,14.39721144
+ade,gscale,LeJEPA,own,27.03078384
+ade,gscale,MAE,own,24.03843605
+ade,gscale,MSN,own,25.86607209
+ade,gscale,MoCo v1,own,24.78061219
+ade,gscale,MoCo v2,own,25.06389914
+ade,gscale,MoCo v3,own,25.61906199
+ade,gscale,PIRL,own,25.02925835
+ade,gscale,Rotation,1e-6,15.47667528
+ade,gscale,SeLa,own,17.83534074
+ade,gscale,SimCLR v1,own,13.38620994
+ade,gscale,SimCLR v2,own,16.82935878
+ade,gscale,SimSiam,own,1.338763928
+ade,gscale,SplitBrain,own,16.8294732
+ade,gscale,SwAV,own,0.1125592033
+ade,gscale,V-JEPA,own,16.93501291
+ade,gscale,VAE,1e-6,5.322293275
+ade,gscale,iBOT,own,24.90793086
+ade,lr1e-2,AIM,own,13.74581715
+ade,lr1e-2,BYOL,own,20.70944376
+ade,lr1e-2,Barlow Twins,own,7.63228864
+ade,lr1e-2,CMC,own,13.51639868
+ade,lr1e-2,Colorization,1e-6,11.56741258
+ade,lr1e-2,Context Encoder,own,1.019034923
+ade,lr1e-2,Context Prediction,own,10.68761865
+ade,lr1e-2,DINO,own,18.55510288
+ade,lr1e-2,DINOv2,own,26.69975849
+ade,lr1e-2,DINOv3,own,28.12375488
+ade,lr1e-2,Franca,own,24.93049276
+ade,lr1e-2,I-JEPA,own,13.14656101
+ade,lr1e-2,Instance Discrimination,own,23.43920587
+ade,lr1e-2,Jigsaw Puzzles,own,3.558356753
+ade,lr1e-2,Jigsaw Puzzles++,own,14.08843824
+ade,lr1e-2,LeJEPA,own,20.66175299
+ade,lr1e-2,MAE,own,23.08790769
+ade,lr1e-2,MSN,own,20.37612777
+ade,lr1e-2,MoCo v1,own,24.21436484
+ade,lr1e-2,MoCo v2,own,23.89942775
+ade,lr1e-2,MoCo v3,own,24.61799755
+ade,lr1e-2,PIRL,own,24.41555834
+ade,lr1e-2,Rotation,1e-6,14.43113197
+ade,lr1e-2,SeLa,own,16.95370727
+ade,lr1e-2,SimCLR v1,own,9.139322542
+ade,lr1e-2,SimCLR v2,own,11.94520733
+ade,lr1e-2,SimSiam,own,0.820729831
+ade,lr1e-2,SplitBrain,own,14.93170793
+ade,lr1e-2,SwAV,own,0.04562011975
+ade,lr1e-2,V-JEPA,own,11.14775534
+ade,lr1e-2,VAE,1e-6,4.527079195
+ade,lr1e-2,iBOT,own,19.33058373
+ade,lr1e-4,AIM,own,13.29966545
+ade,lr1e-4,BYOL,own,8.481233943
+ade,lr1e-4,Barlow Twins,own,2.980977235
+ade,lr1e-4,CMC,own,18.0295048
+ade,lr1e-4,Colorization,1e-6,4.365557144
+ade,lr1e-4,Context Encoder,own,0.6616663203
+ade,lr1e-4,Context Prediction,own,4.356127476
+ade,lr1e-4,DINO,own,22.97992788
+ade,lr1e-4,DINOv2,own,29.45935388
+ade,lr1e-4,DINOv3,own,30.23033859
+ade,lr1e-4,Franca,own,30.51735691
+ade,lr1e-4,I-JEPA,own,15.9607389
+ade,lr1e-4,Instance Discrimination,own,10.59019699
+ade,lr1e-4,Jigsaw Puzzles,own,1.822819964
+ade,lr1e-4,Jigsaw Puzzles++,own,7.058263767
+ade,lr1e-4,LeJEPA,own,26.6547602
+ade,lr1e-4,MAE,own,17.70793198
+ade,lr1e-4,MSN,own,26.51071773
+ade,lr1e-4,MoCo v1,own,14.70822253
+ade,lr1e-4,MoCo v2,own,12.6378758
+ade,lr1e-4,MoCo v3,own,13.91973822
+ade,lr1e-4,PIRL,own,13.50392212
+ade,lr1e-4,Rotation,1e-6,9.243847294
+ade,lr1e-4,SeLa,own,9.984014596
+ade,lr1e-4,SimCLR v1,own,3.162699808
+ade,lr1e-4,SimCLR v2,own,4.492046336
+ade,lr1e-4,SimSiam,own,0.2890078245
+ade,lr1e-4,SplitBrain,own,13.51500399
+ade,lr1e-4,SwAV,own,0.06617926481
+ade,lr1e-4,V-JEPA,own,16.06876709
+ade,lr1e-4,VAE,1e-6,3.050541323
+ade,lr1e-4,iBOT,own,25.31028378
+ade,rot,AIM,own,16.84056462
+ade,rot,BYOL,own,18.99412152
+ade,rot,Barlow Twins,own,9.352968391
+ade,rot,CMC,own,19.38309125
+ade,rot,Colorization,1e-6,9.960917854
+ade,rot,Context Encoder,own,0.9413574663
+ade,rot,Context Prediction,own,9.213761542
+ade,rot,DINO,own,23.03645629
+ade,rot,DINOv2,own,31.22880638
+ade,rot,DINOv3,own,32.60019739
+ade,rot,Franca,own,30.45923994
+ade,rot,I-JEPA,own,16.4504509
+ade,rot,Instance Discrimination,own,21.51284232
+ade,rot,Jigsaw Puzzles,own,2.867709914
+ade,rot,Jigsaw Puzzles++,own,13.45723729
+ade,rot,LeJEPA,own,24.1101189
+ade,rot,MAE,own,23.59391913
+ade,rot,MSN,own,25.50966565
+ade,rot,MoCo v1,own,23.45834126
+ade,rot,MoCo v2,own,21.53815091
+ade,rot,MoCo v3,own,22.51653086
+ade,rot,PIRL,own,23.35231172
+ade,rot,Rotation,1e-6,14.80214633
+ade,rot,SeLa,own,16.2365098
+ade,rot,SimCLR v1,own,9.262877826
+ade,rot,SimCLR v2,own,12.30656971
+ade,rot,SimSiam,own,0.6976565947
+ade,rot,SplitBrain,own,16.69412555
+ade,rot,SwAV,own,0.02043488681
+ade,rot,V-JEPA,own,16.12443713
+ade,rot,VAE,1e-6,4.627367193
+ade,rot,iBOT,own,24.59521936
+ade,shift3,AIM,own,13.76678045
+ade,shift3,BYOL,own,15.6966712
+ade,shift3,Barlow Twins,own,7.877179218
+ade,shift3,CMC,own,18.34761137
+ade,shift3,Colorization,1e-6,7.292230568
+ade,shift3,Context Encoder,own,0.9043867758
+ade,shift3,Context Prediction,own,7.00057484
+ade,shift3,DINO,own,20.07658731
+ade,shift3,DINOv2,own,28.82817944
+ade,shift3,DINOv3,own,30.08919499
+ade,shift3,Franca,own,26.23403226
+ade,shift3,I-JEPA,own,12.53206972
+ade,shift3,Instance Discrimination,own,18.24096089
+ade,shift3,Jigsaw Puzzles,own,2.15397244
+ade,shift3,Jigsaw Puzzles++,own,10.00688911
+ade,shift3,LeJEPA,own,22.8389978
+ade,shift3,MAE,own,20.02252031
+ade,shift3,MSN,own,22.44865612
+ade,shift3,MoCo v1,own,19.85579616
+ade,shift3,MoCo v2,own,18.57914446
+ade,shift3,MoCo v3,own,20.5204036
+ade,shift3,PIRL,own,19.62836123
+ade,shift3,Rotation,1e-6,12.22159293
+ade,shift3,SeLa,own,13.91787348
+ade,shift3,SimCLR v1,own,9.14015922
+ade,shift3,SimCLR v2,own,12.64028195
+ade,shift3,SimSiam,own,0.691892754
+ade,shift3,SplitBrain,own,13.79877734
+ade,shift3,SwAV,own,0.07383260703
+ade,shift3,V-JEPA,own,11.01375097
+ade,shift3,VAE,1e-6,4.31163853
+ade,shift3,iBOT,own,21.19001637
+ade,shift10,AIM,own,9.130555143
+ade,shift10,BYOL,own,11.13285029
+ade,shift10,Barlow Twins,own,7.712386641
+ade,shift10,CMC,own,10.79142858
+ade,shift10,Colorization,1e-6,5.182952432
+ade,shift10,Context Encoder,own,0.7395942508
+ade,shift10,Context Prediction,own,5.06212969
+ade,shift10,DINO,own,14.54923409
+ade,shift10,DINOv2,own,21.7613289
+ade,shift10,DINOv3,own,22.71142361
+ade,shift10,Franca,own,18.54512218
+ade,shift10,I-JEPA,own,7.201425854
+ade,shift10,Instance Discrimination,own,13.83542972
+ade,shift10,Jigsaw Puzzles,own,1.629196633
+ade,shift10,Jigsaw Puzzles++,own,6.953503679
+ade,shift10,LeJEPA,own,14.71531178
+ade,shift10,MAE,own,13.01788443
+ade,shift10,MSN,own,15.48005046
+ade,shift10,MoCo v1,own,14.48060993
+ade,shift10,MoCo v2,own,13.92612617
+ade,shift10,MoCo v3,own,15.8906006
+ade,shift10,PIRL,own,14.42208058
+ade,shift10,Rotation,1e-6,7.799098473
+ade,shift10,SeLa,own,10.06229445
+ade,shift10,SimCLR v1,own,8.177935302
+ade,shift10,SimCLR v2,own,10.69685396
+ade,shift10,SimSiam,own,0.6728837873
+ade,shift10,SplitBrain,own,8.873488127
+ade,shift10,SwAV,own,0.007382203538
+ade,shift10,V-JEPA,own,5.937843045
+ade,shift10,VAE,1e-6,2.781581478
+ade,shift10,iBOT,own,14.65343861
+ade,shift30,AIM,own,3.938284528
+ade,shift30,BYOL,own,6.352407541
+ade,shift30,Barlow Twins,own,5.618081729
+ade,shift30,CMC,own,3.648418005
+ade,shift30,Colorization,1e-6,3.454965249
+ade,shift30,Context Encoder,own,0.6248724207
+ade,shift30,Context Prediction,own,3.417459033
+ade,shift30,DINO,own,6.867656683
+ade,shift30,DINOv2,own,14.27221458
+ade,shift30,DINOv3,own,12.85204175
+ade,shift30,Franca,own,10.22177251
+ade,shift30,I-JEPA,own,2.203588279
+ade,shift30,Instance Discrimination,own,7.157972118
+ade,shift30,Jigsaw Puzzles,own,0.9422877191
+ade,shift30,Jigsaw Puzzles++,own,3.754328124
+ade,shift30,LeJEPA,own,8.640351843
+ade,shift30,MAE,own,6.955038825
+ade,shift30,MSN,own,8.500551991
+ade,shift30,MoCo v1,own,7.727262884
+ade,shift30,MoCo v2,own,7.222147177
+ade,shift30,MoCo v3,own,8.327647578
+ade,shift30,PIRL,own,7.783886089
+ade,shift30,Rotation,1e-6,4.29665184
+ade,shift30,SeLa,own,5.569122066
+ade,shift30,SimCLR v1,own,6.563006417
+ade,shift30,SimCLR v2,own,6.213634027
+ade,shift30,SimSiam,own,0.6508249195
+ade,shift30,SplitBrain,own,3.582513649
+ade,shift30,SwAV,own,0.5216483441
+ade,shift30,V-JEPA,own,2.451416199
+ade,shift30,VAE,1e-6,1.429150719
+ade,shift30,iBOT,own,8.544092328
+ade,shiftaxis10,AIM,own,16.68241209
+ade,shiftaxis10,BYOL,own,19.0891967
+ade,shiftaxis10,Barlow Twins,own,7.90878009
+ade,shiftaxis10,CMC,own,21.4190578
+ade,shiftaxis10,Colorization,1e-6,10.10801553
+ade,shiftaxis10,Context Encoder,own,0.9339437618
+ade,shiftaxis10,Context Prediction,own,9.34564218
+ade,shiftaxis10,DINO,own,22.84204807
+ade,shiftaxis10,DINOv2,own,31.115935
+ade,shiftaxis10,DINOv3,own,32.29108282
+ade,shiftaxis10,Franca,own,30.7530578
+ade,shiftaxis10,I-JEPA,own,17.25168468
+ade,shiftaxis10,Instance Discrimination,own,22.12560852
+ade,shiftaxis10,Jigsaw Puzzles,own,3.031790989
+ade,shiftaxis10,Jigsaw Puzzles++,own,13.58497808
+ade,shiftaxis10,LeJEPA,own,26.13063081
+ade,shiftaxis10,MAE,own,23.75754813
+ade,shiftaxis10,MSN,own,25.50339532
+ade,shiftaxis10,MoCo v1,own,23.64098588
+ade,shiftaxis10,MoCo v2,own,22.8225064
+ade,shiftaxis10,MoCo v3,own,24.03825133
+ade,shiftaxis10,PIRL,own,23.81597576
+ade,shiftaxis10,Rotation,1e-6,14.66926622
+ade,shiftaxis10,SeLa,own,16.38455268
+ade,shiftaxis10,SimCLR v1,own,9.336832251
+ade,shiftaxis10,SimCLR v2,own,12.78279399
+ade,shiftaxis10,SimSiam,own,0.695736195
+ade,shiftaxis10,SplitBrain,own,16.67213547
+ade,shiftaxis10,SwAV,own,0.0005711809548
+ade,shiftaxis10,V-JEPA,own,15.13467237
+ade,shiftaxis10,VAE,1e-6,4.849688505
+ade,shiftaxis10,iBOT,own,24.22664183
+ade,align,AIM,own,17.32640498
+ade,align,BYOL,own,21.28674128
+ade,align,Barlow Twins,own,19.4476559
+ade,align,CMC,own,24.77788871
+ade,align,Colorization,1e-6,10.16342857
+ade,align,Context Encoder,own,1.018235804
+ade,align,Context Prediction,own,10.38585584
+ade,align,DINO,own,23.45390697
+ade,align,DINOv2,own,31.51585744
+ade,align,DINOv3,own,32.7989786
+ade,align,Franca,own,31.25966304
+ade,align,I-JEPA,own,18.07603338
+ade,align,Instance Discrimination,own,22.57573616
+ade,align,Jigsaw Puzzles,own,3.53575662
+ade,align,Jigsaw Puzzles++,own,13.57610412
+ade,align,LeJEPA,own,26.92675221
+ade,align,MAE,own,24.19082877
+ade,align,MSN,own,25.89301274
+ade,align,MoCo v1,own,23.79677196
+ade,align,MoCo v2,own,23.33610678
+ade,align,MoCo v3,own,24.46234948
+ade,align,PIRL,own,24.13554821
+ade,align,Rotation,1e-6,15.16814778
+ade,align,SeLa,own,16.9230945
+ade,align,SimCLR v1,own,21.74517945
+ade,align,SimCLR v2,own,22.7238217
+ade,align,SimSiam,own,1.47195634
+ade,align,SplitBrain,own,17.04467171
+ade,align,SwAV,own,22.32823583
+ade,align,V-JEPA,own,16.51003866
+ade,align,VAE,1e-6,5.632753995
+ade,align,iBOT,own,24.9764389
+ade,noaffine,AIM,own,16.69896553
+ade,noaffine,BYOL,own,23.46657874
+ade,noaffine,Barlow Twins,own,22.17105931
+ade,noaffine,Colorization,1e-6,12.85839001
+ade,noaffine,Context Encoder,own,1.243062103
+ade,noaffine,Context Prediction,own,13.24380902
+ade,noaffine,DINO,own,23.01616439
+ade,noaffine,DINOv2,own,30.56547034
+ade,noaffine,DINOv3,own,31.53201871
+ade,noaffine,Franca,own,30.9318645
+ade,noaffine,I-JEPA,own,18.55888282
+ade,noaffine,Instance Discrimination,own,25.38339342
+ade,noaffine,Jigsaw Puzzles,own,5.20589194
+ade,noaffine,Jigsaw Puzzles++,own,14.39535348
+ade,noaffine,LeJEPA,own,26.78889786
+ade,noaffine,MAE,own,23.982958
+ade,noaffine,MSN,own,25.70657962
+ade,noaffine,MoCo v1,own,24.71519784
+ade,noaffine,MoCo v2,own,24.95893973
+ade,noaffine,MoCo v3,own,25.23408551
+ade,noaffine,PIRL,own,25.15993523
+ade,noaffine,Rotation,1e-6,16.57054333
+ade,noaffine,SeLa,own,17.92112714
+ade,noaffine,SimCLR v1,own,24.30468519
+ade,noaffine,SimCLR v2,own,25.01752786
+ade,noaffine,SimSiam,own,1.49123769
+ade,noaffine,SwAV,own,0.2980857135
+ade,noaffine,V-JEPA,own,16.90585024
+ade,noaffine,VAE,1e-6,5.449488242
+ade,noaffine,iBOT,own,24.92952019
+ade,nogamma,AIM,own,16.69551027
+ade,nogamma,BYOL,own,23.48200052
+ade,nogamma,Barlow Twins,own,22.25935637
+ade,nogamma,Colorization,1e-6,12.86259272
+ade,nogamma,Context Encoder,own,1.247089855
+ade,nogamma,Context Prediction,own,13.24774143
+ade,nogamma,DINO,own,22.98416619
+ade,nogamma,DINOv2,own,30.6067483
+ade,nogamma,DINOv3,own,31.5396269
+ade,nogamma,Franca,own,30.95109525
+ade,nogamma,I-JEPA,own,18.71028188
+ade,nogamma,Instance Discrimination,own,25.38410821
+ade,nogamma,Jigsaw Puzzles,own,5.205348591
+ade,nogamma,Jigsaw Puzzles++,own,14.39455914
+ade,nogamma,LeJEPA,own,26.76437073
+ade,nogamma,MAE,own,24.00352587
+ade,nogamma,MSN,own,25.71719855
+ade,nogamma,MoCo v1,own,24.71475442
+ade,nogamma,MoCo v2,own,24.95818566
+ade,nogamma,MoCo v3,own,25.23679185
+ade,nogamma,PIRL,own,25.15963532
+ade,nogamma,Rotation,1e-6,16.57030124
+ade,nogamma,SeLa,own,17.92348063
+ade,nogamma,SimCLR v1,own,23.76285375
+ade,nogamma,SimCLR v2,own,24.66159413
+ade,nogamma,SimSiam,own,1.486464586
+ade,nogamma,SwAV,own,0.007382203538
+ade,nogamma,V-JEPA,own,16.89897396
+ade,nogamma,VAE,1e-6,5.420379876
+ade,nogamma,iBOT,own,24.9329867
+ade,nobeta,AIM,own,16.9483599
+ade,nobeta,BYOL,own,20.83437985
+ade,nobeta,Barlow Twins,own,18.64030682
+ade,nobeta,Colorization,1e-6,10.23465466
+ade,nobeta,Context Encoder,own,0.8937363877
+ade,nobeta,Context Prediction,own,9.28943075
+ade,nobeta,DINO,own,23.12965468
+ade,nobeta,DINOv2,own,31.24111296
+ade,nobeta,DINOv3,own,32.63114788
+ade,nobeta,Franca,own,31.05280369
+ade,nobeta,I-JEPA,own,17.59649594
+ade,nobeta,Instance Discrimination,own,22.07747138
+ade,nobeta,Jigsaw Puzzles,own,3.109069341
+ade,nobeta,Jigsaw Puzzles++,own,13.54166031
+ade,nobeta,LeJEPA,own,26.63906273
+ade,nobeta,MAE,own,23.91466813
+ade,nobeta,MSN,own,25.70089526
+ade,nobeta,MoCo v1,own,23.68400116
+ade,nobeta,MoCo v2,own,22.9785923
+ade,nobeta,MoCo v3,own,24.0175706
+ade,nobeta,PIRL,own,23.87210208
+ade,nobeta,Rotation,1e-6,14.86633307
+ade,nobeta,SeLa,own,16.57461829
+ade,nobeta,SimCLR v1,own,19.51984559
+ade,nobeta,SimCLR v2,own,21.40525421
+ade,nobeta,SimSiam,own,0.6994252577
+ade,nobeta,SwAV,own,0.08476673893
+ade,nobeta,V-JEPA,own,16.38175756
+ade,nobeta,VAE,1e-6,4.849144563
+ade,nobeta,iBOT,own,24.76259984
+ade,affine23,AIM,own,16.78816568
+ade,affine23,BYOL,own,23.51962938
+ade,affine23,Barlow Twins,own,22.2431595
+ade,affine23,Colorization,1e-6,13.00042279
+ade,affine23,Context Encoder,own,1.269806912
+ade,affine23,Context Prediction,own,13.18268281
+ade,affine23,DINO,own,23.07394175
+ade,affine23,DINOv2,own,30.6934753
+ade,affine23,DINOv3,own,31.70319898
+ade,affine23,Franca,own,31.10409046
+ade,affine23,I-JEPA,own,18.47761868
+ade,affine23,Instance Discrimination,own,25.5479508
+ade,affine23,Jigsaw Puzzles,own,5.121168598
+ade,affine23,Jigsaw Puzzles++,own,14.45802335
+ade,affine23,LeJEPA,own,26.80540388
+ade,affine23,MAE,own,23.97824109
+ade,affine23,MSN,own,25.81193579
+ade,affine23,MoCo v1,own,24.84698772
+ade,affine23,MoCo v2,own,25.0664674
+ade,affine23,MoCo v3,own,25.42996303
+ade,affine23,PIRL,own,25.20076887
+ade,affine23,Rotation,1e-6,16.5454253
+ade,affine23,SeLa,own,17.91972779
+ade,affine23,SimCLR v1,own,24.30566025
+ade,affine23,SimCLR v2,own,25.08380533
+ade,affine23,SimSiam,own,1.45129579
+ade,affine23,SwAV,own,0.1923909003
+ade,affine23,V-JEPA,own,16.86251083
+ade,affine23,VAE,1e-6,5.412776453
+ade,affine23,iBOT,own,24.95157869
+ade,affine17,AIM,own,9.609464945
+ade,affine17,BYOL,own,14.57912695
+ade,affine17,Barlow Twins,own,14.07079548
+ade,affine17,Colorization,1e-6,8.59956846
+ade,affine17,Context Encoder,own,0.6008909924
+ade,affine17,Context Prediction,own,7.27498853
+ade,affine17,DINO,own,15.05006757
+ade,affine17,DINOv2,own,23.79945792
+ade,affine17,DINOv3,own,23.23229
+ade,affine17,Franca,own,21.55758025
+ade,affine17,I-JEPA,own,10.7018793
+ade,affine17,Instance Discrimination,own,17.59682302
+ade,affine17,Jigsaw Puzzles,own,2.403064684
+ade,affine17,Jigsaw Puzzles++,own,8.731690136
+ade,affine17,LeJEPA,own,18.52412179
+ade,affine17,MAE,own,16.48996882
+ade,affine17,MSN,own,17.59457214
+ade,affine17,MoCo v1,own,18.61945308
+ade,affine17,MoCo v2,own,18.03963473
+ade,affine17,MoCo v3,own,16.86400446
+ade,affine17,PIRL,own,16.54072231
+ade,affine17,Rotation,1e-6,10.40817774
+ade,affine17,SeLa,own,11.02464134
+ade,affine17,SimCLR v1,own,15.97470092
+ade,affine17,SimCLR v2,own,15.49353532
+ade,affine17,SimSiam,own,0.879192365
+ade,affine17,SwAV,own,0.01160154752
+ade,affine17,V-JEPA,own,10.57947422
+ade,affine17,VAE,1e-6,2.35742981
+ade,affine17,iBOT,own,16.68162615
+ade,sgd_raw,AIM,own,16.23616549
+ade,sgd_raw,BYOL,own,23.76279201
+ade,sgd_raw,Barlow Twins,own,18.00508197
+ade,sgd_raw,CMC,own,23.2594365
+ade,sgd_raw,Colorization,1e-6,13.00547059
+ade,sgd_raw,Context Encoder,own,1.835008561
+ade,sgd_raw,Context Prediction,own,13.19776485
+ade,sgd_raw,DINO,own,22.08861953
+ade,sgd_raw,DINOv2,own,31.24804507
+ade,sgd_raw,DINOv3,own,32.7386211
+ade,sgd_raw,Franca,own,31.427877
+ade,sgd_raw,I-JEPA,own,17.68291921
+ade,sgd_raw,Instance Discrimination,own,24.73756504
+ade,sgd_raw,Jigsaw Puzzles,own,6.215237305
+ade,sgd_raw,Jigsaw Puzzles++,own,15.08138529
+ade,sgd_raw,LeJEPA,own,26.13368046
+ade,sgd_raw,MAE,own,24.43311467
+ade,sgd_raw,MSN,own,26.44168484
+ade,sgd_raw,MoCo v1,own,25.58467756
+ade,sgd_raw,MoCo v2,own,25.52306178
+ade,sgd_raw,MoCo v3,own,26.40947113
+ade,sgd_raw,PIRL,own,25.88569662
+ade,sgd_raw,Rotation,1e-6,16.02139043
+ade,sgd_raw,SeLa,own,16.79271774
+ade,sgd_raw,SimCLR v1,own,19.21513306
+ade,sgd_raw,SimCLR v2,own,21.51247437
+ade,sgd_raw,SimSiam,own,2.671865721
+ade,sgd_raw,SplitBrain,own,15.70506733
+ade,sgd_raw,SwAV,own,6.442386133
+ade,sgd_raw,V-JEPA,own,17.16575365
+ade,sgd_raw,VAE,1e-6,6.461810947
+ade,sgd_raw,iBOT,own,25.74134609
+ade,sgd_std,AIM,own,15.95111047
+ade,sgd_std,BYOL,own,24.16867749
+ade,sgd_std,Barlow Twins,own,23.05456551
+ade,sgd_std,CMC,own,23.90597556
+ade,sgd_std,Colorization,1e-6,12.75674726
+ade,sgd_std,Context Encoder,own,1.810723965
+ade,sgd_std,Context Prediction,own,12.79689064
+ade,sgd_std,DINO,own,22.78579841
+ade,sgd_std,DINOv2,own,30.73315133
+ade,sgd_std,DINOv3,own,32.68170198
+ade,sgd_std,Franca,own,31.88857713
+ade,sgd_std,I-JEPA,own,19.77107418
+ade,sgd_std,Instance Discrimination,own,25.04781322
+ade,sgd_std,Jigsaw Puzzles,own,6.598679513
+ade,sgd_std,Jigsaw Puzzles++,own,15.0189053
+ade,sgd_std,LeJEPA,own,26.55276171
+ade,sgd_std,MAE,own,23.16998868
+ade,sgd_std,MSN,own,26.54405253
+ade,sgd_std,MoCo v1,own,25.61709074
+ade,sgd_std,MoCo v2,own,24.36546888
+ade,sgd_std,MoCo v3,own,25.57933143
+ade,sgd_std,PIRL,own,25.81646892
+ade,sgd_std,Rotation,1e-6,16.47706751
+ade,sgd_std,SeLa,own,17.40808457
+ade,sgd_std,SimCLR v1,own,24.19843591
+ade,sgd_std,SimCLR v2,own,24.63884702
+ade,sgd_std,SimSiam,own,12.95237544
+ade,sgd_std,SplitBrain,own,16.08989946
+ade,sgd_std,SwAV,own,24.76722445
+ade,sgd_std,V-JEPA,own,18.02996223
+ade,sgd_std,VAE,1e-6,6.385024348
+ade,sgd_std,iBOT,own,25.76164056
+ade,sgd_shift10,AIM,own,13.58800382
+ade,sgd_shift10,BYOL,own,19.24962804
+ade,sgd_shift10,Barlow Twins,own,16.55612263
+ade,sgd_shift10,CMC,own,16.19313703
+ade,sgd_shift10,Colorization,1e-6,12.17907119
+ade,sgd_shift10,Context Encoder,own,1.594458987
+ade,sgd_shift10,Context Prediction,own,11.3741776
+ade,sgd_shift10,DINO,own,19.9828916
+ade,sgd_shift10,DINOv2,own,27.83841167
+ade,sgd_shift10,DINOv3,own,28.15966678
+ade,sgd_shift10,Franca,own,26.1877283
+ade,sgd_shift10,I-JEPA,own,13.4208231
+ade,sgd_shift10,Instance Discrimination,own,21.42470086
+ade,sgd_shift10,Jigsaw Puzzles,own,3.474499415
+ade,sgd_shift10,Jigsaw Puzzles++,own,12.50296221
+ade,sgd_shift10,LeJEPA,own,23.04941688
+ade,sgd_shift10,MAE,own,18.50796155
+ade,sgd_shift10,MSN,own,22.42824586
+ade,sgd_shift10,MoCo v1,own,21.0225168
+ade,sgd_shift10,MoCo v2,own,20.88006854
+ade,sgd_shift10,MoCo v3,own,23.06956803
+ade,sgd_shift10,PIRL,own,21.73989299
+ade,sgd_shift10,Rotation,1e-6,12.54150497
+ade,sgd_shift10,SeLa,own,15.56280173
+ade,sgd_shift10,SimCLR v1,own,17.82192808
+ade,sgd_shift10,SimCLR v2,own,19.12687825
+ade,sgd_shift10,SimSiam,own,2.569350564
+ade,sgd_shift10,SplitBrain,own,12.40758633
+ade,sgd_shift10,SwAV,own,6.396542332
+ade,sgd_shift10,V-JEPA,own,12.05213691
+ade,sgd_shift10,VAE,1e-6,5.354348001
+ade,sgd_shift10,iBOT,own,22.77178523
+ade,sgd_shiftaxis10,AIM,own,13.62963556
+ade,sgd_shiftaxis10,BYOL,own,19.32010449
+ade,sgd_shiftaxis10,Barlow Twins,own,16.48347876
+ade,sgd_shiftaxis10,CMC,own,16.19942341
+ade,sgd_shiftaxis10,Colorization,1e-6,12.10883866
+ade,sgd_shiftaxis10,Context Encoder,own,1.593994246
+ade,sgd_shiftaxis10,Context Prediction,own,11.40391967
+ade,sgd_shiftaxis10,DINO,own,19.98582951
+ade,sgd_shiftaxis10,DINOv2,own,27.80178942
+ade,sgd_shiftaxis10,DINOv3,own,28.0953534
+ade,sgd_shiftaxis10,Franca,own,26.17415365
+ade,sgd_shiftaxis10,I-JEPA,own,13.41091534
+ade,sgd_shiftaxis10,Instance Discrimination,own,21.40731245
+ade,sgd_shiftaxis10,Jigsaw Puzzles,own,3.483604752
+ade,sgd_shiftaxis10,Jigsaw Puzzles++,own,12.51283356
+ade,sgd_shiftaxis10,LeJEPA,own,22.95566713
+ade,sgd_shiftaxis10,MAE,own,18.55743435
+ade,sgd_shiftaxis10,MSN,own,22.43034882
+ade,sgd_shiftaxis10,MoCo v1,own,21.01419426
+ade,sgd_shiftaxis10,MoCo v2,own,20.8504561
+ade,sgd_shiftaxis10,MoCo v3,own,23.07874532
+ade,sgd_shiftaxis10,PIRL,own,21.76684844
+ade,sgd_shiftaxis10,Rotation,1e-6,12.49410177
+ade,sgd_shiftaxis10,SeLa,own,15.56590707
+ade,sgd_shiftaxis10,SimCLR v1,own,17.87735045
+ade,sgd_shiftaxis10,SimCLR v2,own,19.27378601
+ade,sgd_shiftaxis10,SimSiam,own,2.597992069
+ade,sgd_shiftaxis10,SplitBrain,own,12.51971894
+ade,sgd_shiftaxis10,SwAV,own,6.356255647
+ade,sgd_shiftaxis10,V-JEPA,own,12.06250972
+ade,sgd_shiftaxis10,VAE,1e-6,5.35164092
+ade,sgd_shiftaxis10,iBOT,own,22.7885377
+ade,sgd_align,AIM,own,16.23631673
+ade,sgd_align,BYOL,own,23.76380033
+ade,sgd_align,Barlow Twins,own,17.95580985
+ade,sgd_align,CMC,own,23.24647518
+ade,sgd_align,Colorization,1e-6,12.39521789
+ade,sgd_align,Context Encoder,own,1.831251039
+ade,sgd_align,Context Prediction,own,13.19751361
+ade,sgd_align,DINO,own,22.08939061
+ade,sgd_align,DINOv2,own,31.24769796
+ade,sgd_align,DINOv3,own,32.73824561
+ade,sgd_align,Franca,own,31.42785539
+ade,sgd_align,I-JEPA,own,17.68279021
+ade,sgd_align,Instance Discrimination,own,25.17439565
+ade,sgd_align,Jigsaw Puzzles,own,6.218690294
+ade,sgd_align,Jigsaw Puzzles++,own,15.08153028
+ade,sgd_align,LeJEPA,own,26.13444993
+ade,sgd_align,MAE,own,24.4331589
+ade,sgd_align,MSN,own,26.45308994
+ade,sgd_align,MoCo v1,own,25.58468592
+ade,sgd_align,MoCo v2,own,25.52123958
+ade,sgd_align,MoCo v3,own,26.4082855
+ade,sgd_align,PIRL,own,25.88570107
+ade,sgd_align,Rotation,1e-6,16.02761776
+ade,sgd_align,SeLa,own,16.79278221
+ade,sgd_align,SimCLR v1,own,19.27858595
+ade,sgd_align,SimCLR v2,own,21.53228049
+ade,sgd_align,SimSiam,own,2.659136698
+ade,sgd_align,SplitBrain,own,15.7054428
+ade,sgd_align,SwAV,own,6.370531317
+ade,sgd_align,V-JEPA,own,17.16608975
+ade,sgd_align,VAE,1e-6,6.461717261
+ade,sgd_align,iBOT,own,25.74315083
+ade,adam_raw,AIM,own,17.14037124
+ade,adam_raw,BYOL,own,20.19698241
+ade,adam_raw,Barlow Twins,own,8.902226549
+ade,adam_raw,CMC,own,22.31729215
+ade,adam_raw,Colorization,1e-6,10.97885518
+ade,adam_raw,Context Encoder,own,0.9690922954
+ade,adam_raw,Context Prediction,own,10.19718098
+ade,adam_raw,DINO,own,23.04404967
+ade,adam_raw,DINOv2,own,31.34531836
+ade,adam_raw,DINOv3,own,32.6657924
+ade,adam_raw,Franca,own,31.13744616
+ade,adam_raw,I-JEPA,own,18.15411032
+ade,adam_raw,Instance Discrimination,own,23.1129618
+ade,adam_raw,Jigsaw Puzzles,own,3.310070719
+ade,adam_raw,Jigsaw Puzzles++,own,14.14221036
+ade,adam_raw,LeJEPA,own,26.59968147
+ade,adam_raw,MAE,own,24.4224288
+ade,adam_raw,MSN,own,25.56454704
+ade,adam_raw,MoCo v1,own,24.3718147
+ade,adam_raw,MoCo v2,own,23.6427137
+ade,adam_raw,MoCo v3,own,24.85658787
+ade,adam_raw,PIRL,own,24.53655167
+ade,adam_raw,Rotation,1e-6,15.28256589
+ade,adam_raw,SeLa,own,17.11389746
+ade,adam_raw,SimCLR v1,own,10.4975036
+ade,adam_raw,SimCLR v2,own,14.09963175
+ade,adam_raw,SimSiam,own,0.7155895379
+ade,adam_raw,SplitBrain,own,17.13717737
+ade,adam_raw,SwAV,own,0.01160154752
+ade,adam_raw,V-JEPA,own,16.53972961
+ade,adam_raw,VAE,1e-6,5.088069872
+ade,adam_raw,iBOT,own,24.71390344
+ade,adam_shift10,AIM,own,9.842642194
+ade,adam_shift10,BYOL,own,12.21251246
+ade,adam_shift10,Barlow Twins,own,8.715709635
+ade,adam_shift10,CMC,own,11.66721108
+ade,adam_shift10,Colorization,1e-6,5.63053979
+ade,adam_shift10,Context Encoder,own,0.7947870089
+ade,adam_shift10,Context Prediction,own,5.528827516
+ade,adam_shift10,DINO,own,14.98025129
+ade,adam_shift10,DINOv2,own,22.67720866
+ade,adam_shift10,DINOv3,own,23.69804342
+ade,adam_shift10,Franca,own,18.50777229
+ade,adam_shift10,I-JEPA,own,7.643006345
+ade,adam_shift10,Instance Discrimination,own,15.15165855
+ade,adam_shift10,Jigsaw Puzzles,own,1.75431246
+ade,adam_shift10,Jigsaw Puzzles++,own,7.697274907
+ade,adam_shift10,LeJEPA,own,16.14100047
+ade,adam_shift10,MAE,own,14.37585582
+ade,adam_shift10,MSN,own,16.41767039
+ade,adam_shift10,MoCo v1,own,15.96266796
+ade,adam_shift10,MoCo v2,own,15.23863961
+ade,adam_shift10,MoCo v3,own,17.22174047
+ade,adam_shift10,PIRL,own,15.8512245
+ade,adam_shift10,Rotation,1e-6,8.503839456
+ade,adam_shift10,SeLa,own,11.08066405
+ade,adam_shift10,SimCLR v1,own,9.099030552
+ade,adam_shift10,SimCLR v2,own,11.84034609
+ade,adam_shift10,SimSiam,own,0.6933100583
+ade,adam_shift10,SplitBrain,own,9.554777194
+ade,adam_shift10,SwAV,own,0.0005711809548
+ade,adam_shift10,V-JEPA,own,6.361670225
+ade,adam_shift10,VAE,1e-6,3.016082501
+ade,adam_shift10,iBOT,own,16.18476913
+ade,adam_shiftaxis10,AIM,own,16.92346283
+ade,adam_shiftaxis10,BYOL,own,20.11403124
+ade,adam_shiftaxis10,Barlow Twins,own,8.894100316
+ade,adam_shiftaxis10,CMC,own,21.90793976
+ade,adam_shiftaxis10,Colorization,1e-6,10.90230337
+ade,adam_shiftaxis10,Context Encoder,own,0.9706640452
+ade,adam_shiftaxis10,Context Prediction,own,10.17094817
+ade,adam_shiftaxis10,DINO,own,22.80730745
+ade,adam_shiftaxis10,DINOv2,own,31.13296129
+ade,adam_shiftaxis10,DINOv3,own,32.35476235
+ade,adam_shiftaxis10,Franca,own,30.74153082
+ade,adam_shiftaxis10,I-JEPA,own,17.48989616
+ade,adam_shiftaxis10,Instance Discrimination,own,23.07234372
+ade,adam_shiftaxis10,Jigsaw Puzzles,own,3.262200353
+ade,adam_shiftaxis10,Jigsaw Puzzles++,own,14.19226514
+ade,adam_shiftaxis10,LeJEPA,own,26.12558909
+ade,adam_shiftaxis10,MAE,own,24.15118674
+ade,adam_shiftaxis10,MSN,own,25.36879669
+ade,adam_shiftaxis10,MoCo v1,own,24.28309588
+ade,adam_shiftaxis10,MoCo v2,own,23.59611616
+ade,adam_shiftaxis10,MoCo v3,own,24.81749172
+ade,adam_shiftaxis10,PIRL,own,24.54149124
+ade,adam_shiftaxis10,Rotation,1e-6,15.11237171
+ade,adam_shiftaxis10,SeLa,own,16.98236039
+ade,adam_shiftaxis10,SimCLR v1,own,10.49053377
+ade,adam_shiftaxis10,SimCLR v2,own,14.0790277
+ade,adam_shiftaxis10,SimSiam,own,0.7152545009
+ade,adam_shiftaxis10,SplitBrain,own,16.87569384
+ade,adam_shiftaxis10,SwAV,own,0.1125592033
+ade,adam_shiftaxis10,V-JEPA,own,15.37013865
+ade,adam_shiftaxis10,VAE,1e-6,5.116600017
+ade,adam_shiftaxis10,iBOT,own,24.1832322
+nyu,raw,AIM,own,0.818323568
+nyu,raw,BYOL,own,0.7276577159
+nyu,raw,Barlow Twins,own,0.9126453702
+nyu,raw,CMC,own,0.7930322152
+nyu,raw,Colorization,1e-6,0.9611384117
+nyu,raw,Context Encoder,own,1.153838918
+nyu,raw,Context Prediction,own,0.8940862281
+nyu,raw,DINO,own,0.731233127
+nyu,raw,DINOv2,own,0.6460454746
+nyu,raw,DINOv3,own,0.589956568
+nyu,raw,Franca,own,0.6411963915
+nyu,raw,I-JEPA,own,0.8306407823
+nyu,raw,Instance Discrimination,own,0.7471095391
+nyu,raw,Jigsaw Puzzles,own,1.054076672
+nyu,raw,Jigsaw Puzzles++,own,0.8584825039
+nyu,raw,LeJEPA,own,0.6871256358
+nyu,raw,MAE,own,0.6874646495
+nyu,raw,MSN,own,0.6869070239
+nyu,raw,MoCo v1,own,0.7124163229
+nyu,raw,MoCo v2,own,0.7104699362
+nyu,raw,MoCo v3,own,0.7883076953
+nyu,raw,PIRL,own,0.6812925157
+nyu,raw,Rotation,1e-6,0.8726518664
+nyu,raw,SeLa,own,0.862329101
+nyu,raw,SimCLR v1,own,0.8162260219
+nyu,raw,SimCLR v2,own,0.7980583966
+nyu,raw,SimSiam,own,1.171947296
+nyu,raw,SplitBrain,own,0.906847106
+nyu,raw,SwAV,own,1.282011755
+nyu,raw,V-JEPA,own,0.8339953508
+nyu,raw,VAE,1e-6,1.134919217
+nyu,raw,iBOT,own,0.706134957
+nyu,raw,VAE,1e-5,1.165370602
+nyu,raw,Colorization,1e-5,0.9550765926
+nyu,raw,Rotation,1e-5,0.8576911893
+nyu,std,AIM,own,0.8247869856
+nyu,std,BYOL,own,0.7143817002
+nyu,std,Barlow Twins,own,0.7910700926
+nyu,std,CMC,own,0.7404968656
+nyu,std,Colorization,1e-6,0.9535774711
+nyu,std,Context Encoder,own,1.138567673
+nyu,std,Context Prediction,own,0.9138403051
+nyu,std,DINO,own,0.7188368688
+nyu,std,DINOv2,own,0.6436125975
+nyu,std,DINOv3,own,0.6003193959
+nyu,std,Franca,own,0.628709813
+nyu,std,I-JEPA,own,0.7903071004
+nyu,std,Instance Discrimination,own,0.7115107518
+nyu,std,Jigsaw Puzzles,own,1.086825307
+nyu,std,Jigsaw Puzzles++,own,0.8532319513
+nyu,std,LeJEPA,own,0.6825978543
+nyu,std,MAE,own,0.7039318076
+nyu,std,MSN,own,0.6814172991
+nyu,std,MoCo v1,own,0.7320803372
+nyu,std,MoCo v2,own,0.7077938138
+nyu,std,MoCo v3,own,0.7483486164
+nyu,std,PIRL,own,0.6811836581
+nyu,std,Rotation,1e-6,0.852625855
+nyu,std,SeLa,own,0.8561423526
+nyu,std,SimCLR v1,own,0.7238272816
+nyu,std,SimCLR v2,own,0.6836978844
+nyu,std,SimSiam,own,0.9600598054
+nyu,std,SplitBrain,own,0.8851684707
+nyu,std,SwAV,own,0.678895839
+nyu,std,V-JEPA,own,0.8513298275
+nyu,std,VAE,1e-6,1.206951379
+nyu,std,iBOT,own,0.7034199459
+nyu,std,VAE,1e-5,1.190327423
+nyu,std,Colorization,1e-5,0.9502856509
+nyu,std,Rotation,1e-5,0.8539661644
+nyu,center,AIM,own,0.8290860704
+nyu,center,BYOL,own,0.7064332943
+nyu,center,Barlow Twins,own,0.7410816266
+nyu,center,CMC,own,0.7396778355
+nyu,center,Colorization,1e-6,0.9626421249
+nyu,center,Context Encoder,own,1.144044592
+nyu,center,Context Prediction,own,0.898483732
+nyu,center,DINO,own,0.7107532056
+nyu,center,DINOv2,own,0.6352312392
+nyu,center,DINOv3,own,0.598076321
+nyu,center,Franca,own,0.624407016
+nyu,center,I-JEPA,own,0.8155528188
+nyu,center,Instance Discrimination,own,0.7394158477
+nyu,center,Jigsaw Puzzles,own,1.097441441
+nyu,center,Jigsaw Puzzles++,own,0.8341199046
+nyu,center,LeJEPA,own,0.674498311
+nyu,center,MAE,own,0.7159097656
+nyu,center,MSN,own,0.7288589107
+nyu,center,MoCo v1,own,0.7083001054
+nyu,center,MoCo v2,own,0.6993311521
+nyu,center,MoCo v3,own,0.7352444221
+nyu,center,PIRL,own,0.7044716101
+nyu,center,Rotation,1e-6,0.8475453491
+nyu,center,SeLa,own,0.8471809714
+nyu,center,SimCLR v1,own,0.6934657255
+nyu,center,SimCLR v2,own,0.6756815515
+nyu,center,SimSiam,own,1.099982826
+nyu,center,SplitBrain,own,0.9267189132
+nyu,center,SwAV,own,0.6772174722
+nyu,center,V-JEPA,own,0.8327002257
+nyu,center,VAE,1e-6,1.21912138
+nyu,center,iBOT,own,0.6819718171
+nyu,scale,AIM,own,0.8269704973
+nyu,scale,BYOL,own,0.7255587569
+nyu,scale,Barlow Twins,own,0.9442043762
+nyu,scale,CMC,own,0.7963128128
+nyu,scale,Colorization,1e-6,0.9863256563
+nyu,scale,Context Encoder,own,1.140222635
+nyu,scale,Context Prediction,own,0.8926054623
+nyu,scale,DINO,own,0.7062950035
+nyu,scale,DINOv2,own,0.6492099341
+nyu,scale,DINOv3,own,0.6078112487
+nyu,scale,Franca,own,0.6316596798
+nyu,scale,I-JEPA,own,0.7952954428
+nyu,scale,Instance Discrimination,own,0.7148832622
+nyu,scale,Jigsaw Puzzles,own,1.056689016
+nyu,scale,Jigsaw Puzzles++,own,0.8605447602
+nyu,scale,LeJEPA,own,0.6994326323
+nyu,scale,MAE,own,0.682600957
+nyu,scale,MSN,own,0.6999369826
+nyu,scale,MoCo v1,own,0.7286467764
+nyu,scale,MoCo v2,own,0.708332351
+nyu,scale,MoCo v3,own,0.7421408782
+nyu,scale,PIRL,own,0.6911408293
+nyu,scale,Rotation,1e-6,0.8409152132
+nyu,scale,SeLa,own,0.8603876574
+nyu,scale,SimCLR v1,own,0.8124792213
+nyu,scale,SimCLR v2,own,0.8069129985
+nyu,scale,SimSiam,own,1.199586581
+nyu,scale,SplitBrain,own,0.8971218866
+nyu,scale,SwAV,own,1.280026731
+nyu,scale,V-JEPA,own,0.8583371658
+nyu,scale,VAE,1e-6,1.130989206
+nyu,scale,iBOT,own,0.6841055519
+nyu,gscale,AIM,own,0.8303368844
+nyu,gscale,BYOL,own,0.7201777012
+nyu,gscale,Barlow Twins,own,0.9096090544
+nyu,gscale,CMC,own,0.8074877414
+nyu,gscale,Colorization,1e-6,0.968521754
+nyu,gscale,Context Encoder,own,1.147337285
+nyu,gscale,Context Prediction,own,0.9245184655
+nyu,gscale,DINO,own,0.7094731034
+nyu,gscale,DINOv2,own,0.6559833555
+nyu,gscale,DINOv3,own,0.5931034757
+nyu,gscale,Franca,own,0.644772998
+nyu,gscale,I-JEPA,own,0.8179610752
+nyu,gscale,Instance Discrimination,own,0.7353870693
+nyu,gscale,Jigsaw Puzzles,own,1.053265944
+nyu,gscale,Jigsaw Puzzles++,own,0.8559618349
+nyu,gscale,LeJEPA,own,0.7116066195
+nyu,gscale,MAE,own,0.6948090718
+nyu,gscale,MSN,own,0.6947330816
+nyu,gscale,MoCo v1,own,0.7100043366
+nyu,gscale,MoCo v2,own,0.6924106584
+nyu,gscale,MoCo v3,own,0.7491811494
+nyu,gscale,PIRL,own,0.6832264622
+nyu,gscale,Rotation,1e-6,0.9001346799
+nyu,gscale,SeLa,own,0.8482634324
+nyu,gscale,SimCLR v1,own,0.8223911218
+nyu,gscale,SimCLR v2,own,0.7959346292
+nyu,gscale,SimSiam,own,1.22181343
+nyu,gscale,SplitBrain,own,0.8973276773
+nyu,gscale,SwAV,own,1.281514289
+nyu,gscale,V-JEPA,own,0.8376173196
+nyu,gscale,VAE,1e-6,1.163091281
+nyu,gscale,iBOT,own,0.702749929
+nyu,lr1e-2,AIM,own,0.8754299751
+nyu,lr1e-2,BYOL,own,3.117294532
+nyu,lr1e-2,Barlow Twins,own,3.117294532
+nyu,lr1e-2,CMC,own,3.117294532
+nyu,lr1e-2,Colorization,1e-6,0.995075227
+nyu,lr1e-2,Context Encoder,own,3.117294532
+nyu,lr1e-2,Context Prediction,own,3.117294375
+nyu,lr1e-2,DINO,own,0.7385690063
+nyu,lr1e-2,DINOv2,own,0.6639056326
+nyu,lr1e-2,DINOv3,own,0.6433766428
+nyu,lr1e-2,Franca,own,0.6714693127
+nyu,lr1e-2,I-JEPA,own,0.8579990371
+nyu,lr1e-2,Instance Discrimination,own,0.7955668764
+nyu,lr1e-2,Jigsaw Puzzles,own,1.110867345
+nyu,lr1e-2,Jigsaw Puzzles++,own,0.8698955384
+nyu,lr1e-2,LeJEPA,own,3.117294532
+nyu,lr1e-2,MAE,own,0.7123098688
+nyu,lr1e-2,MSN,own,0.7074525885
+nyu,lr1e-2,MoCo v1,own,0.7445884884
+nyu,lr1e-2,MoCo v2,own,3.117294532
+nyu,lr1e-2,MoCo v3,own,3.117294532
+nyu,lr1e-2,PIRL,own,0.7515251041
+nyu,lr1e-2,Rotation,1e-6,0.8765805618
+nyu,lr1e-2,SeLa,own,0.954424475
+nyu,lr1e-2,SimCLR v1,own,3.117294532
+nyu,lr1e-2,SimCLR v2,own,3.117294532
+nyu,lr1e-2,SimSiam,own,3.117294532
+nyu,lr1e-2,SplitBrain,own,0.9536780674
+nyu,lr1e-2,SwAV,own,3.117294532
+nyu,lr1e-2,V-JEPA,own,0.8610660822
+nyu,lr1e-2,VAE,1e-6,3.117294532
+nyu,lr1e-2,iBOT,own,3.117294532
+nyu,lr1e-4,AIM,own,0.8411134162
+nyu,lr1e-4,BYOL,own,0.7281365733
+nyu,lr1e-4,Barlow Twins,own,0.8900392747
+nyu,lr1e-4,CMC,own,0.7603220702
+nyu,lr1e-4,Colorization,1e-6,1.00556554
+nyu,lr1e-4,Context Encoder,own,1.113321426
+nyu,lr1e-4,Context Prediction,own,0.8729919994
+nyu,lr1e-4,DINO,own,0.7177477263
+nyu,lr1e-4,DINOv2,own,0.6490431591
+nyu,lr1e-4,DINOv3,own,0.6123325739
+nyu,lr1e-4,Franca,own,0.6345642361
+nyu,lr1e-4,I-JEPA,own,0.8310771337
+nyu,lr1e-4,Instance Discrimination,own,0.7485565514
+nyu,lr1e-4,Jigsaw Puzzles,own,1.099500507
+nyu,lr1e-4,Jigsaw Puzzles++,own,0.8608981721
+nyu,lr1e-4,LeJEPA,own,0.6904581687
+nyu,lr1e-4,MAE,own,0.7080308542
+nyu,lr1e-4,MSN,own,0.7003569536
+nyu,lr1e-4,MoCo v1,own,0.7217405322
+nyu,lr1e-4,MoCo v2,own,0.7289281033
+nyu,lr1e-4,MoCo v3,own,0.7459080743
+nyu,lr1e-4,PIRL,own,0.6968933149
+nyu,lr1e-4,Rotation,1e-6,0.8590328189
+nyu,lr1e-4,SeLa,own,0.8492046453
+nyu,lr1e-4,SimCLR v1,own,0.8194192331
+nyu,lr1e-4,SimCLR v2,own,0.7776619456
+nyu,lr1e-4,SimSiam,own,1.228192508
+nyu,lr1e-4,SplitBrain,own,0.9021893115
+nyu,lr1e-4,SwAV,own,1.274107829
+nyu,lr1e-4,V-JEPA,own,0.8668909499
+nyu,lr1e-4,VAE,1e-6,1.197966212
+nyu,lr1e-4,iBOT,own,0.6869851662
+nyu,rot,AIM,own,0.8593905404
+nyu,rot,BYOL,own,0.7359753105
+nyu,rot,Barlow Twins,own,0.8867322824
+nyu,rot,CMC,own,0.8238795374
+nyu,rot,Colorization,1e-6,0.9552604239
+nyu,rot,Context Encoder,own,1.166759199
+nyu,rot,Context Prediction,own,0.9248065395
+nyu,rot,DINO,own,0.7243723671
+nyu,rot,DINOv2,own,0.6515673352
+nyu,rot,DINOv3,own,0.5967353146
+nyu,rot,Franca,own,0.6473387526
+nyu,rot,I-JEPA,own,0.8148967854
+nyu,rot,Instance Discrimination,own,0.7563269725
+nyu,rot,Jigsaw Puzzles,own,1.084113275
+nyu,rot,Jigsaw Puzzles++,own,0.8416701275
+nyu,rot,LeJEPA,own,0.7421582061
+nyu,rot,MAE,own,0.6999939279
+nyu,rot,MSN,own,0.6844088613
+nyu,rot,MoCo v1,own,0.7029237739
+nyu,rot,MoCo v2,own,0.7195424959
+nyu,rot,MoCo v3,own,0.8008252125
+nyu,rot,PIRL,own,0.6981279753
+nyu,rot,Rotation,1e-6,0.8388348511
+nyu,rot,SeLa,own,0.8511451743
+nyu,rot,SimCLR v1,own,0.8512194987
+nyu,rot,SimCLR v2,own,0.792215992
+nyu,rot,SimSiam,own,1.22011049
+nyu,rot,SplitBrain,own,0.911734989
+nyu,rot,SwAV,own,1.280694728
+nyu,rot,V-JEPA,own,0.8540335706
+nyu,rot,VAE,1e-6,1.117205736
+nyu,rot,iBOT,own,0.6734002457
+nyu,shift3,AIM,own,0.8651955527
+nyu,shift3,BYOL,own,0.8269239546
+nyu,shift3,Barlow Twins,own,0.9362735182
+nyu,shift3,CMC,own,0.8319973161
+nyu,shift3,Colorization,1e-6,1.019549812
+nyu,shift3,Context Encoder,own,1.183972943
+nyu,shift3,Context Prediction,own,0.9398134772
+nyu,shift3,DINO,own,0.7774028803
+nyu,shift3,DINOv2,own,0.7071889613
+nyu,shift3,DINOv3,own,0.6533295357
+nyu,shift3,Franca,own,0.7007265539
+nyu,shift3,I-JEPA,own,0.8869720929
+nyu,shift3,Instance Discrimination,own,0.7840503236
+nyu,shift3,Jigsaw Puzzles,own,1.169608049
+nyu,shift3,Jigsaw Puzzles++,own,0.9586629552
+nyu,shift3,LeJEPA,own,0.7361821043
+nyu,shift3,MAE,own,0.753235107
+nyu,shift3,MSN,own,0.7870760423
+nyu,shift3,MoCo v1,own,0.78437266
+nyu,shift3,MoCo v2,own,0.7689598814
+nyu,shift3,MoCo v3,own,0.792619595
+nyu,shift3,PIRL,own,0.7516915808
+nyu,shift3,Rotation,1e-6,0.9660711787
+nyu,shift3,SeLa,own,0.9234122987
+nyu,shift3,SimCLR v1,own,0.843709584
+nyu,shift3,SimCLR v2,own,0.7988153204
+nyu,shift3,SimSiam,own,1.223072623
+nyu,shift3,SplitBrain,own,0.9604079469
+nyu,shift3,SwAV,own,1.278161321
+nyu,shift3,V-JEPA,own,0.8878462216
+nyu,shift3,VAE,1e-6,1.157223301
+nyu,shift3,iBOT,own,0.71639554
+nyu,shift10,AIM,own,0.9445248727
+nyu,shift10,BYOL,own,0.8869556357
+nyu,shift10,Barlow Twins,own,0.9342085807
+nyu,shift10,CMC,own,0.8808750532
+nyu,shift10,Colorization,1e-6,1.062830127
+nyu,shift10,Context Encoder,own,1.259229563
+nyu,shift10,Context Prediction,own,1.023931752
+nyu,shift10,DINO,own,0.8157508335
+nyu,shift10,DINOv2,own,0.7405805252
+nyu,shift10,DINOv3,own,0.7428870509
+nyu,shift10,Franca,own,0.7388135584
+nyu,shift10,I-JEPA,own,0.9469917202
+nyu,shift10,Instance Discrimination,own,0.843073003
+nyu,shift10,Jigsaw Puzzles,own,1.22898529
+nyu,shift10,Jigsaw Puzzles++,own,1.020641328
+nyu,shift10,LeJEPA,own,0.8175274521
+nyu,shift10,MAE,own,0.8189373389
+nyu,shift10,MSN,own,0.8084027708
+nyu,shift10,MoCo v1,own,0.8615053109
+nyu,shift10,MoCo v2,own,0.8277456768
+nyu,shift10,MoCo v3,own,0.871974208
+nyu,shift10,PIRL,own,0.8495884571
+nyu,shift10,Rotation,1e-6,0.9955386835
+nyu,shift10,SeLa,own,0.947468276
+nyu,shift10,SimCLR v1,own,0.851831139
+nyu,shift10,SimCLR v2,own,0.8112915899
+nyu,shift10,SimSiam,own,1.233975447
+nyu,shift10,SplitBrain,own,1.052692574
+nyu,shift10,SwAV,own,1.279419696
+nyu,shift10,V-JEPA,own,0.9160338349
+nyu,shift10,VAE,1e-6,1.19038953
+nyu,shift10,iBOT,own,0.7710295792
+nyu,shift30,AIM,own,1.005890449
+nyu,shift30,BYOL,own,0.8959779516
+nyu,shift30,Barlow Twins,own,0.9541726181
+nyu,shift30,CMC,own,0.983474631
+nyu,shift30,Colorization,1e-6,1.096149634
+nyu,shift30,Context Encoder,own,1.273866907
+nyu,shift30,Context Prediction,own,1.076472412
+nyu,shift30,DINO,own,0.8697894565
+nyu,shift30,DINOv2,own,0.7736444846
+nyu,shift30,DINOv3,own,0.7904891184
+nyu,shift30,Franca,own,0.7848332216
+nyu,shift30,I-JEPA,own,0.9669492807
+nyu,shift30,Instance Discrimination,own,0.9111572069
+nyu,shift30,Jigsaw Puzzles,own,1.253075482
+nyu,shift30,Jigsaw Puzzles++,own,1.058221731
+nyu,shift30,LeJEPA,own,0.9079911749
+nyu,shift30,MAE,own,0.8570448682
+nyu,shift30,MSN,own,0.8784404294
+nyu,shift30,MoCo v1,own,0.8985212433
+nyu,shift30,MoCo v2,own,0.9201234763
+nyu,shift30,MoCo v3,own,0.9227887933
+nyu,shift30,PIRL,own,0.8817139949
+nyu,shift30,Rotation,1e-6,1.075299217
+nyu,shift30,SeLa,own,1.027987122
+nyu,shift30,SimCLR v1,own,0.8761320562
+nyu,shift30,SimCLR v2,own,0.8477287015
+nyu,shift30,SimSiam,own,1.237995861
+nyu,shift30,SplitBrain,own,1.090132776
+nyu,shift30,SwAV,own,1.282735878
+nyu,shift30,V-JEPA,own,0.945579336
+nyu,shift30,VAE,1e-6,1.192399468
+nyu,shift30,iBOT,own,0.8415570838
+nyu,shiftaxis10,AIM,own,0.8600042004
+nyu,shiftaxis10,BYOL,own,0.7479540445
+nyu,shiftaxis10,Barlow Twins,own,0.9177999451
+nyu,shiftaxis10,CMC,own,0.8262077213
+nyu,shiftaxis10,Colorization,1e-6,0.9730553305
+nyu,shiftaxis10,Context Encoder,own,1.169635979
+nyu,shiftaxis10,Context Prediction,own,0.8882995504
+nyu,shiftaxis10,DINO,own,0.7235903411
+nyu,shiftaxis10,DINOv2,own,0.6554640141
+nyu,shiftaxis10,DINOv3,own,0.6112298457
+nyu,shiftaxis10,Franca,own,0.6467510782
+nyu,shiftaxis10,I-JEPA,own,0.8346896411
+nyu,shiftaxis10,Instance Discrimination,own,0.7632156368
+nyu,shiftaxis10,Jigsaw Puzzles,own,1.071865809
+nyu,shiftaxis10,Jigsaw Puzzles++,own,0.8631138332
+nyu,shiftaxis10,LeJEPA,own,0.7148616284
+nyu,shiftaxis10,MAE,own,0.7067015156
+nyu,shiftaxis10,MSN,own,0.6981784991
+nyu,shiftaxis10,MoCo v1,own,0.720193442
+nyu,shiftaxis10,MoCo v2,own,0.7168350316
+nyu,shiftaxis10,MoCo v3,own,0.7807087153
+nyu,shiftaxis10,PIRL,own,0.6845443618
+nyu,shiftaxis10,Rotation,1e-6,0.849024519
+nyu,shiftaxis10,SeLa,own,0.8804302583
+nyu,shiftaxis10,SimCLR v1,own,0.8193290065
+nyu,shiftaxis10,SimCLR v2,own,0.7964819802
+nyu,shiftaxis10,SimSiam,own,1.176742677
+nyu,shiftaxis10,SplitBrain,own,0.9259381599
+nyu,shiftaxis10,SwAV,own,1.279979925
+nyu,shiftaxis10,V-JEPA,own,0.8430000571
+nyu,shiftaxis10,VAE,1e-6,1.122570744
+nyu,shiftaxis10,iBOT,own,0.677658269
+nyu,align,AIM,own,0.8149796131
+nyu,align,BYOL,own,0.7006523145
+nyu,align,Barlow Twins,own,0.7803754154
+nyu,align,CMC,own,0.7479716045
+nyu,align,Colorization,1e-6,0.9761815065
+nyu,align,Context Encoder,own,1.104278786
+nyu,align,Context Prediction,own,0.919214965
+nyu,align,DINO,own,0.7277921778
+nyu,align,DINOv2,own,0.6372054392
+nyu,align,DINOv3,own,0.5936382053
+nyu,align,Franca,own,0.6285453317
+nyu,align,I-JEPA,own,0.807500799
+nyu,align,Instance Discrimination,own,0.715137022
+nyu,align,Jigsaw Puzzles,own,1.171777798
+nyu,align,Jigsaw Puzzles++,own,0.8367670163
+nyu,align,LeJEPA,own,0.6750930907
+nyu,align,MAE,own,0.7291958234
+nyu,align,MSN,own,0.6864235328
+nyu,align,MoCo v1,own,0.7228788851
+nyu,align,MoCo v2,own,0.6983847033
+nyu,align,MoCo v3,own,0.7475427139
+nyu,align,PIRL,own,0.6842081991
+nyu,align,Rotation,1e-6,0.8492249202
+nyu,align,SeLa,own,0.8666040896
+nyu,align,SimCLR v1,own,0.7160236645
+nyu,align,SimCLR v2,own,0.6914514317
+nyu,align,SimSiam,own,1.071864331
+nyu,align,SplitBrain,own,0.9097335395
+nyu,align,SwAV,own,0.7877784164
+nyu,align,V-JEPA,own,0.8305617179
+nyu,align,VAE,1e-6,1.227816005
+nyu,align,iBOT,own,0.695958723
+nyu,noaffine,AIM,own,0.8312887533
+nyu,noaffine,BYOL,own,0.707779455
+nyu,noaffine,Barlow Twins,own,0.7599332741
+nyu,noaffine,Colorization,1e-6,0.9677200918
+nyu,noaffine,Context Encoder,own,1.17476302
+nyu,noaffine,Context Prediction,own,0.9091569993
+nyu,noaffine,DINO,own,0.7068241415
+nyu,noaffine,DINOv2,own,0.6413176675
+nyu,noaffine,DINOv3,own,0.592167695
+nyu,noaffine,Franca,own,0.6303881845
+nyu,noaffine,I-JEPA,own,0.8124834221
+nyu,noaffine,Instance Discrimination,own,0.7493133351
+nyu,noaffine,Jigsaw Puzzles,own,1.058119324
+nyu,noaffine,Jigsaw Puzzles++,own,0.8557658959
+nyu,noaffine,LeJEPA,own,0.679979876
+nyu,noaffine,MAE,own,0.679213544
+nyu,noaffine,MSN,own,0.6865556618
+nyu,noaffine,MoCo v1,own,0.7063258738
+nyu,noaffine,MoCo v2,own,0.702097611
+nyu,noaffine,MoCo v3,own,0.7611680108
+nyu,noaffine,PIRL,own,0.6916709424
+nyu,noaffine,Rotation,1e-6,0.8766844663
+nyu,noaffine,SeLa,own,0.8366522174
+nyu,noaffine,SimCLR v1,own,0.713192228
+nyu,noaffine,SimCLR v2,own,0.6732464338
+nyu,noaffine,SimSiam,own,1.188768263
+nyu,noaffine,SwAV,own,1.280597689
+nyu,noaffine,V-JEPA,own,0.8449965265
+nyu,noaffine,VAE,1e-6,1.137932094
+nyu,noaffine,iBOT,own,0.6708827443
+nyu,nogamma,AIM,own,0.8605288954
+nyu,nogamma,BYOL,own,0.7102469679
+nyu,nogamma,Barlow Twins,own,0.7824995858
+nyu,nogamma,Colorization,1e-6,0.9740156184
+nyu,nogamma,Context Encoder,own,1.171046269
+nyu,nogamma,Context Prediction,own,0.8920961835
+nyu,nogamma,DINO,own,0.7082124389
+nyu,nogamma,DINOv2,own,0.6447794021
+nyu,nogamma,DINOv3,own,0.5946279707
+nyu,nogamma,Franca,own,0.6911809078
+nyu,nogamma,I-JEPA,own,0.8021816412
+nyu,nogamma,Instance Discrimination,own,0.7255747169
+nyu,nogamma,Jigsaw Puzzles,own,1.054966736
+nyu,nogamma,Jigsaw Puzzles++,own,0.8766231123
+nyu,nogamma,LeJEPA,own,0.6829429084
+nyu,nogamma,MAE,own,0.7005083147
+nyu,nogamma,MSN,own,0.6978156938
+nyu,nogamma,MoCo v1,own,0.7084411234
+nyu,nogamma,MoCo v2,own,0.7238452164
+nyu,nogamma,MoCo v3,own,0.745883888
+nyu,nogamma,PIRL,own,0.6956874112
+nyu,nogamma,Rotation,1e-6,0.8464942984
+nyu,nogamma,SeLa,own,0.8458822216
+nyu,nogamma,SimCLR v1,own,0.7452794658
+nyu,nogamma,SimCLR v2,own,0.6892276535
+nyu,nogamma,SimSiam,own,1.208055044
+nyu,nogamma,SwAV,own,1.280236217
+nyu,nogamma,V-JEPA,own,0.8428328143
+nyu,nogamma,VAE,1e-6,1.162018183
+nyu,nogamma,iBOT,own,0.683865098
+nyu,nobeta,AIM,own,0.8069702872
+nyu,nobeta,BYOL,own,0.7016112538
+nyu,nobeta,Barlow Twins,own,0.7655832162
+nyu,nobeta,Colorization,1e-6,0.9752230388
+nyu,nobeta,Context Encoder,own,1.162070579
+nyu,nobeta,Context Prediction,own,0.8955350432
+nyu,nobeta,DINO,own,0.7284081822
+nyu,nobeta,DINOv2,own,0.6717355262
+nyu,nobeta,DINOv3,own,0.6050441868
+nyu,nobeta,Franca,own,0.6340300418
+nyu,nobeta,I-JEPA,own,0.8079836304
+nyu,nobeta,Instance Discrimination,own,0.7401807008
+nyu,nobeta,Jigsaw Puzzles,own,1.052972005
+nyu,nobeta,Jigsaw Puzzles++,own,0.8536313736
+nyu,nobeta,LeJEPA,own,0.7021198335
+nyu,nobeta,MAE,own,0.6854186268
+nyu,nobeta,MSN,own,0.6926497296
+nyu,nobeta,MoCo v1,own,0.7126746598
+nyu,nobeta,MoCo v2,own,0.7067650302
+nyu,nobeta,MoCo v3,own,0.7486643846
+nyu,nobeta,PIRL,own,0.686473542
+nyu,nobeta,Rotation,1e-6,0.8482101182
+nyu,nobeta,SeLa,own,0.857876707
+nyu,nobeta,SimCLR v1,own,0.7221300152
+nyu,nobeta,SimCLR v2,own,0.6737828917
+nyu,nobeta,SimSiam,own,1.16233394
+nyu,nobeta,SwAV,own,1.281174958
+nyu,nobeta,V-JEPA,own,0.8393356379
+nyu,nobeta,VAE,1e-6,1.151623357
+nyu,nobeta,iBOT,own,0.6762321206
+nyu,affine23,AIM,own,0.8456721638
+nyu,affine23,BYOL,own,0.7056894925
+nyu,affine23,Barlow Twins,own,0.7586905031
+nyu,affine23,Colorization,1e-6,0.9527289145
+nyu,affine23,Context Encoder,own,1.146872065
+nyu,affine23,Context Prediction,own,0.9223970838
+nyu,affine23,DINO,own,0.7100761819
+nyu,affine23,DINOv2,own,0.6580336989
+nyu,affine23,DINOv3,own,0.5938431462
+nyu,affine23,Franca,own,0.6130177766
+nyu,affine23,I-JEPA,own,0.8129861972
+nyu,affine23,Instance Discrimination,own,0.7131820585
+nyu,affine23,Jigsaw Puzzles,own,1.068371111
+nyu,affine23,Jigsaw Puzzles++,own,0.8539390077
+nyu,affine23,LeJEPA,own,0.68901621
+nyu,affine23,MAE,own,0.6856097118
+nyu,affine23,MSN,own,0.6868811593
+nyu,affine23,MoCo v1,own,0.7086448359
+nyu,affine23,MoCo v2,own,0.7024180974
+nyu,affine23,MoCo v3,own,0.7482854141
+nyu,affine23,PIRL,own,0.694820212
+nyu,affine23,Rotation,1e-6,0.8629571275
+nyu,affine23,SeLa,own,0.8578331555
+nyu,affine23,SimCLR v1,own,0.7326443223
+nyu,affine23,SimCLR v2,own,0.6923077968
+nyu,affine23,SimSiam,own,1.230567984
+nyu,affine23,SwAV,own,1.283553423
+nyu,affine23,V-JEPA,own,0.8844573001
+nyu,affine23,VAE,1e-6,1.13522823
+nyu,affine23,iBOT,own,0.684903274
+nyu,affine17,AIM,own,0.8237967908
+nyu,affine17,BYOL,own,0.7675496676
+nyu,affine17,Barlow Twins,own,0.7976526554
+nyu,affine17,Colorization,1e-6,1.024949447
+nyu,affine17,Context Encoder,own,1.23381116
+nyu,affine17,Context Prediction,own,0.9389863968
+nyu,affine17,DINO,own,0.7733779661
+nyu,affine17,DINOv2,own,0.6601746862
+nyu,affine17,DINOv3,own,0.6286266324
+nyu,affine17,Franca,own,0.681649586
+nyu,affine17,I-JEPA,own,0.8664285302
+nyu,affine17,Instance Discrimination,own,0.7866578575
+nyu,affine17,Jigsaw Puzzles,own,1.147852654
+nyu,affine17,Jigsaw Puzzles++,own,0.9033901161
+nyu,affine17,LeJEPA,own,0.7296474853
+nyu,affine17,MAE,own,0.7440971205
+nyu,affine17,MSN,own,0.7465328063
+nyu,affine17,MoCo v1,own,0.7545799978
+nyu,affine17,MoCo v2,own,0.7486745606
+nyu,affine17,MoCo v3,own,0.7670001844
+nyu,affine17,PIRL,own,0.7463892271
+nyu,affine17,Rotation,1e-6,0.8966837574
+nyu,affine17,SeLa,own,0.9004896778
+nyu,affine17,SimCLR v1,own,0.7552995592
+nyu,affine17,SimCLR v2,own,0.7327359487
+nyu,affine17,SimSiam,own,1.262624262
+nyu,affine17,SwAV,own,1.282674584
+nyu,affine17,V-JEPA,own,0.8684556017
+nyu,affine17,VAE,1e-6,1.176108347
+nyu,affine17,iBOT,own,0.704303188
+nyu,sgd_raw,AIM,own,0.8508392521
+nyu,sgd_raw,BYOL,own,0.7824915632
+nyu,sgd_raw,Barlow Twins,own,0.9610928492
+nyu,sgd_raw,CMC,own,0.8324685753
+nyu,sgd_raw,Colorization,1e-6,1.006201413
+nyu,sgd_raw,Context Encoder,own,1.202143062
+nyu,sgd_raw,Context Prediction,own,0.9424697363
+nyu,sgd_raw,DINO,own,0.7307294006
+nyu,sgd_raw,DINOv2,own,0.65027839
+nyu,sgd_raw,DINOv3,own,0.6155589345
+nyu,sgd_raw,Franca,own,0.6398254282
+nyu,sgd_raw,I-JEPA,own,0.8252143568
+nyu,sgd_raw,Instance Discrimination,own,0.7761882771
+nyu,sgd_raw,Jigsaw Puzzles,own,1.103024439
+nyu,sgd_raw,Jigsaw Puzzles++,own,0.8642491176
+nyu,sgd_raw,LeJEPA,own,0.7350422152
+nyu,sgd_raw,MAE,own,0.7210415362
+nyu,sgd_raw,MSN,own,0.7494700974
+nyu,sgd_raw,MoCo v1,own,0.7215815888
+nyu,sgd_raw,MoCo v2,own,0.7417300626
+nyu,sgd_raw,MoCo v3,own,0.7871143332
+nyu,sgd_raw,PIRL,own,0.7006518578
+nyu,sgd_raw,Rotation,1e-6,0.8549659007
+nyu,sgd_raw,SeLa,own,0.8755691694
+nyu,sgd_raw,SimCLR v1,own,0.9383521957
+nyu,sgd_raw,SimCLR v2,own,0.8322254726
+nyu,sgd_raw,SimSiam,own,1.289768112
+nyu,sgd_raw,SplitBrain,own,0.9139100643
+nyu,sgd_raw,SwAV,own,1.292742764
+nyu,sgd_raw,V-JEPA,own,0.8475527918
+nyu,sgd_raw,VAE,1e-6,1.157649826
+nyu,sgd_raw,iBOT,own,0.6907689015
+nyu,sgd_std,AIM,own,0.8437518781
+nyu,sgd_std,BYOL,own,0.7314187633
+nyu,sgd_std,Barlow Twins,own,0.7685748206
+nyu,sgd_std,CMC,own,0.753725612
+nyu,sgd_std,Colorization,1e-6,0.9877870481
+nyu,sgd_std,Context Encoder,own,1.129111242
+nyu,sgd_std,Context Prediction,own,0.8884310689
+nyu,sgd_std,DINO,own,0.7292829105
+nyu,sgd_std,DINOv2,own,0.6423364637
+nyu,sgd_std,DINOv3,own,0.6112860065
+nyu,sgd_std,Franca,own,0.626161848
+nyu,sgd_std,I-JEPA,own,0.7795307723
+nyu,sgd_std,Instance Discrimination,own,0.7331843075
+nyu,sgd_std,Jigsaw Puzzles,own,1.101179259
+nyu,sgd_std,Jigsaw Puzzles++,own,0.8648628538
+nyu,sgd_std,LeJEPA,own,0.6876770132
+nyu,sgd_std,MAE,own,0.712222867
+nyu,sgd_std,MSN,own,0.7092675665
+nyu,sgd_std,MoCo v1,own,0.716360318
+nyu,sgd_std,MoCo v2,own,0.7230120019
+nyu,sgd_std,MoCo v3,own,0.7539998451
+nyu,sgd_std,PIRL,own,0.6933052887
+nyu,sgd_std,Rotation,1e-6,0.8640679306
+nyu,sgd_std,SeLa,own,0.8648915702
+nyu,sgd_std,SimCLR v1,own,0.7168460846
+nyu,sgd_std,SimCLR v2,own,0.6987418053
+nyu,sgd_std,SimSiam,own,0.9845133161
+nyu,sgd_std,SplitBrain,own,0.9052083332
+nyu,sgd_std,SwAV,own,0.6971214722
+nyu,sgd_std,V-JEPA,own,0.8442520223
+nyu,sgd_std,VAE,1e-6,1.189873991
+nyu,sgd_std,iBOT,own,0.6973397881
+nyu,sgd_shift10,AIM,own,1.036330925
+nyu,sgd_shift10,BYOL,own,0.8429660038
+nyu,sgd_shift10,Barlow Twins,own,1.101791288
+nyu,sgd_shift10,CMC,own,0.9591767624
+nyu,sgd_shift10,Colorization,1e-6,1.038459164
+nyu,sgd_shift10,Context Encoder,own,1.277473058
+nyu,sgd_shift10,Context Prediction,own,1.065833663
+nyu,sgd_shift10,DINO,own,0.8638526645
+nyu,sgd_shift10,DINOv2,own,0.7371926331
+nyu,sgd_shift10,DINOv3,own,0.7365921252
+nyu,sgd_shift10,Franca,own,0.7492770168
+nyu,sgd_shift10,I-JEPA,own,1.000246716
+nyu,sgd_shift10,Instance Discrimination,own,0.8647688055
+nyu,sgd_shift10,Jigsaw Puzzles,own,1.25358997
+nyu,sgd_shift10,Jigsaw Puzzles++,own,1.140700666
+nyu,sgd_shift10,LeJEPA,own,0.8087995775
+nyu,sgd_shift10,MAE,own,0.8026296299
+nyu,sgd_shift10,MSN,own,0.8241741323
+nyu,sgd_shift10,MoCo v1,own,0.8324840964
+nyu,sgd_shift10,MoCo v2,own,0.8294417908
+nyu,sgd_shift10,MoCo v3,own,0.9003006541
+nyu,sgd_shift10,PIRL,own,0.8086205129
+nyu,sgd_shift10,Rotation,1e-6,1.053572412
+nyu,sgd_shift10,SeLa,own,0.9629961681
+nyu,sgd_shift10,SimCLR v1,own,0.9932364814
+nyu,sgd_shift10,SimCLR v2,own,0.896399428
+nyu,sgd_shift10,SimSiam,own,1.289750628
+nyu,sgd_shift10,SplitBrain,own,1.158838526
+nyu,sgd_shift10,SwAV,own,1.292713911
+nyu,sgd_shift10,V-JEPA,own,1.044043853
+nyu,sgd_shift10,VAE,1e-6,1.210967599
+nyu,sgd_shift10,iBOT,own,0.8480490055
+nyu,sgd_shiftaxis10,AIM,own,1.06304767
+nyu,sgd_shiftaxis10,BYOL,own,0.9319546659
+nyu,sgd_shiftaxis10,Barlow Twins,own,1.005687844
+nyu,sgd_shiftaxis10,CMC,own,1.064048803
+nyu,sgd_shiftaxis10,Colorization,1e-6,1.100955743
+nyu,sgd_shiftaxis10,Context Encoder,own,1.282166347
+nyu,sgd_shiftaxis10,Context Prediction,own,1.089640727
+nyu,sgd_shiftaxis10,DINO,own,0.9016852768
+nyu,sgd_shiftaxis10,DINOv2,own,0.7688105416
+nyu,sgd_shiftaxis10,DINOv3,own,0.7353782012
+nyu,sgd_shiftaxis10,Franca,own,0.7513079721
+nyu,sgd_shiftaxis10,I-JEPA,own,1.028746264
+nyu,sgd_shiftaxis10,Instance Discrimination,own,0.8550688323
+nyu,sgd_shiftaxis10,Jigsaw Puzzles,own,1.252021823
+nyu,sgd_shiftaxis10,Jigsaw Puzzles++,own,1.088518904
+nyu,sgd_shiftaxis10,LeJEPA,own,0.7987621393
+nyu,sgd_shiftaxis10,MAE,own,0.8412086239
+nyu,sgd_shiftaxis10,MSN,own,0.8370430227
+nyu,sgd_shiftaxis10,MoCo v1,own,0.8591770462
+nyu,sgd_shiftaxis10,MoCo v2,own,0.82842501
+nyu,sgd_shiftaxis10,MoCo v3,own,0.9121108306
+nyu,sgd_shiftaxis10,PIRL,own,0.8380557838
+nyu,sgd_shiftaxis10,Rotation,1e-6,1.069727288
+nyu,sgd_shiftaxis10,SeLa,own,1.070384177
+nyu,sgd_shiftaxis10,SimCLR v1,own,1.056067124
+nyu,sgd_shiftaxis10,SimCLR v2,own,0.8646518386
+nyu,sgd_shiftaxis10,SimSiam,own,1.290952148
+nyu,sgd_shiftaxis10,SplitBrain,own,1.158746484
+nyu,sgd_shiftaxis10,SwAV,own,1.292604148
+nyu,sgd_shiftaxis10,V-JEPA,own,1.054896483
+nyu,sgd_shiftaxis10,VAE,1e-6,1.232974078
+nyu,sgd_shiftaxis10,iBOT,own,0.8123914499
+nyu,sgd_align,AIM,own,0.8730278484
+nyu,sgd_align,BYOL,own,0.7810369568
+nyu,sgd_align,Barlow Twins,own,1.045485689
+nyu,sgd_align,CMC,own,0.8305354471
+nyu,sgd_align,Colorization,1e-6,1.007211034
+nyu,sgd_align,Context Encoder,own,1.195455096
+nyu,sgd_align,Context Prediction,own,0.9347273863
+nyu,sgd_align,DINO,own,0.732538915
+nyu,sgd_align,DINOv2,own,0.6463727023
+nyu,sgd_align,DINOv3,own,0.6136516875
+nyu,sgd_align,Franca,own,0.6416471163
+nyu,sgd_align,I-JEPA,own,0.8327915652
+nyu,sgd_align,Instance Discrimination,own,0.7606351114
+nyu,sgd_align,Jigsaw Puzzles,own,1.142644447
+nyu,sgd_align,Jigsaw Puzzles++,own,0.8738173757
+nyu,sgd_align,LeJEPA,own,0.733815636
+nyu,sgd_align,MAE,own,0.7221864764
+nyu,sgd_align,MSN,own,0.7471325845
+nyu,sgd_align,MoCo v1,own,0.7446353893
+nyu,sgd_align,MoCo v2,own,0.7314030975
+nyu,sgd_align,MoCo v3,own,0.7856167359
+nyu,sgd_align,PIRL,own,0.696821138
+nyu,sgd_align,Rotation,1e-6,0.8596945894
+nyu,sgd_align,SeLa,own,0.8724962451
+nyu,sgd_align,SimCLR v1,own,0.864706465
+nyu,sgd_align,SimCLR v2,own,0.8309299728
+nyu,sgd_align,SimSiam,own,1.289302759
+nyu,sgd_align,SplitBrain,own,0.9123919004
+nyu,sgd_align,SwAV,own,1.291537719
+nyu,sgd_align,V-JEPA,own,0.8479580158
+nyu,sgd_align,VAE,1e-6,1.159202312
+nyu,sgd_align,iBOT,own,0.6862209063
+nyu,adam_raw,AIM,own,0.8440174767
+nyu,adam_raw,BYOL,own,0.7365204667
+nyu,adam_raw,Barlow Twins,own,0.9126482418
+nyu,adam_raw,CMC,own,0.7937886722
+nyu,adam_raw,Colorization,1e-6,0.9690859318
+nyu,adam_raw,Context Encoder,own,1.137461687
+nyu,adam_raw,Context Prediction,own,0.8940946126
+nyu,adam_raw,DINO,own,0.6973461682
+nyu,adam_raw,DINOv2,own,0.6675247282
+nyu,adam_raw,DINOv3,own,0.5954199751
+nyu,adam_raw,Franca,own,0.6269931222
+nyu,adam_raw,I-JEPA,own,0.8196611521
+nyu,adam_raw,Instance Discrimination,own,0.7178850632
+nyu,adam_raw,Jigsaw Puzzles,own,1.048038499
+nyu,adam_raw,Jigsaw Puzzles++,own,0.8565270048
+nyu,adam_raw,LeJEPA,own,0.678754811
+nyu,adam_raw,MAE,own,0.7217106802
+nyu,adam_raw,MSN,own,0.6786054012
+nyu,adam_raw,MoCo v1,own,0.709663895
+nyu,adam_raw,MoCo v2,own,0.7194640142
+nyu,adam_raw,MoCo v3,own,0.7491174479
+nyu,adam_raw,PIRL,own,0.6864750957
+nyu,adam_raw,Rotation,1e-6,0.8404396617
+nyu,adam_raw,SeLa,own,0.8514361335
+nyu,adam_raw,SimCLR v1,own,0.815923702
+nyu,adam_raw,SimCLR v2,own,0.8001342531
+nyu,adam_raw,SimSiam,own,1.220363223
+nyu,adam_raw,SplitBrain,own,0.886786614
+nyu,adam_raw,SwAV,own,1.282838693
+nyu,adam_raw,V-JEPA,own,0.8422688032
+nyu,adam_raw,VAE,1e-6,1.129798123
+nyu,adam_raw,iBOT,own,0.677373419
+nyu,adam_shift10,AIM,own,0.9500638427
+nyu,adam_shift10,BYOL,own,0.8681356659
+nyu,adam_shift10,Barlow Twins,own,0.927197935
+nyu,adam_shift10,CMC,own,0.914954847
+nyu,adam_shift10,Colorization,1e-6,1.058727231
+nyu,adam_shift10,Context Encoder,own,1.272406381
+nyu,adam_shift10,Context Prediction,own,1.023532155
+nyu,adam_shift10,DINO,own,0.8148400165
+nyu,adam_shift10,DINOv2,own,0.7421024431
+nyu,adam_shift10,DINOv3,own,0.7287201292
+nyu,adam_shift10,Franca,own,0.740209108
+nyu,adam_shift10,I-JEPA,own,0.9592389993
+nyu,adam_shift10,Instance Discrimination,own,0.8521095617
+nyu,adam_shift10,Jigsaw Puzzles,own,1.231321272
+nyu,adam_shift10,Jigsaw Puzzles++,own,1.031313147
+nyu,adam_shift10,LeJEPA,own,0.8581978397
+nyu,adam_shift10,MAE,own,0.8225268433
+nyu,adam_shift10,MSN,own,0.8087918159
+nyu,adam_shift10,MoCo v1,own,0.848346343
+nyu,adam_shift10,MoCo v2,own,0.8449960576
+nyu,adam_shift10,MoCo v3,own,0.8756373836
+nyu,adam_shift10,PIRL,own,0.8134530732
+nyu,adam_shift10,Rotation,1e-6,0.9776505496
+nyu,adam_shift10,SeLa,own,0.9500948912
+nyu,adam_shift10,SimCLR v1,own,0.8558940108
+nyu,adam_shift10,SimCLR v2,own,0.8202867763
+nyu,adam_shift10,SimSiam,own,1.251483071
+nyu,adam_shift10,SplitBrain,own,1.049916757
+nyu,adam_shift10,SwAV,own,1.279201167
+nyu,adam_shift10,V-JEPA,own,0.912797652
+nyu,adam_shift10,VAE,1e-6,1.197447981
+nyu,adam_shift10,iBOT,own,0.7621879934
+nyu,adam_shiftaxis10,AIM,own,0.854285414
+nyu,adam_shiftaxis10,BYOL,own,0.7511896465
+nyu,adam_shiftaxis10,Barlow Twins,own,0.9300983063
+nyu,adam_shiftaxis10,CMC,own,0.8127282306
+nyu,adam_shiftaxis10,Colorization,1e-6,1.001687707
+nyu,adam_shiftaxis10,Context Encoder,own,1.158874184
+nyu,adam_shiftaxis10,Context Prediction,own,0.8931630033
+nyu,adam_shiftaxis10,DINO,own,0.7297263334
+nyu,adam_shiftaxis10,DINOv2,own,0.6540376479
+nyu,adam_shiftaxis10,DINOv3,own,0.6069626659
+nyu,adam_shiftaxis10,Franca,own,0.6477037199
+nyu,adam_shiftaxis10,I-JEPA,own,0.8378281602
+nyu,adam_shiftaxis10,Instance Discrimination,own,0.7385871607
+nyu,adam_shiftaxis10,Jigsaw Puzzles,own,1.073881689
+nyu,adam_shiftaxis10,Jigsaw Puzzles++,own,0.8885735081
+nyu,adam_shiftaxis10,LeJEPA,own,0.6996215667
+nyu,adam_shiftaxis10,MAE,own,0.6908251027
+nyu,adam_shiftaxis10,MSN,own,0.6931363077
+nyu,adam_shiftaxis10,MoCo v1,own,0.7339556545
+nyu,adam_shiftaxis10,MoCo v2,own,0.7307887836
+nyu,adam_shiftaxis10,MoCo v3,own,0.7727181494
+nyu,adam_shiftaxis10,PIRL,own,0.6973864581
+nyu,adam_shiftaxis10,Rotation,1e-6,0.8575759933
+nyu,adam_shiftaxis10,SeLa,own,0.8564079515
+nyu,adam_shiftaxis10,SimCLR v1,own,0.8347502805
+nyu,adam_shiftaxis10,SimCLR v2,own,0.7963477129
+nyu,adam_shiftaxis10,SimSiam,own,1.199403915
+nyu,adam_shiftaxis10,SplitBrain,own,0.8979595632
+nyu,adam_shiftaxis10,SwAV,own,1.278980265
+nyu,adam_shiftaxis10,V-JEPA,own,0.8677728403
+nyu,adam_shiftaxis10,VAE,1e-6,1.129271276
+nyu,adam_shiftaxis10,iBOT,own,0.6834731823
+ssv2,raw,AIM,own,5.702869597
+ssv2,raw,BYOL,own,6.364773782
+ssv2,raw,Barlow Twins,own,2.324736651
+ssv2,raw,CMC,own,6.845057917
+ssv2,raw,Colorization,1e-6,5.053073415
+ssv2,raw,Context Encoder,own,1.263268354
+ssv2,raw,Context Prediction,own,5.226621463
+ssv2,raw,DINO,own,8.838842475
+ssv2,raw,DINOv2,own,10.17879485
+ssv2,raw,DINOv3,own,11.80530331
+ssv2,raw,Franca,own,10.28373088
+ssv2,raw,I-JEPA,own,8.148686282
+ssv2,raw,Instance Discrimination,own,8.080074262
+ssv2,raw,Jigsaw Puzzles,own,1.985712556
+ssv2,raw,Jigsaw Puzzles++,own,6.171045728
+ssv2,raw,LeJEPA,own,9.968922791
+ssv2,raw,MAE,own,9.185938572
+ssv2,raw,MSN,own,9.210154579
+ssv2,raw,MoCo v1,own,8.685474432
+ssv2,raw,MoCo v2,own,8.588610405
+ssv2,raw,MoCo v3,own,9.484602656
+ssv2,raw,PIRL,own,9.109254551
+ssv2,raw,Rotation,1e-6,7.422206078
+ssv2,raw,SeLa,own,6.590789845
+ssv2,raw,SimCLR v1,own,2.562860718
+ssv2,raw,SimCLR v2,own,2.603220729
+ssv2,raw,SimSiam,own,1.267304355
+ssv2,raw,SplitBrain,own,4.82302135
+ssv2,raw,SwAV,own,0.5610041571
+ssv2,raw,V-JEPA,own,6.861201921
+ssv2,raw,VAE,1e-6,2.57093272
+ssv2,raw,iBOT,own,8.854986479
+ssv2,raw,VAE,1e-5,2.566896719
+ssv2,raw,Colorization,1e-5,5.053073415
+ssv2,raw,Rotation,1e-5,7.422206078
+ssv2,std,AIM,own,5.666545587
+ssv2,std,BYOL,own,8.253622311
+ssv2,std,Barlow Twins,own,8.326270331
+ssv2,std,CMC,own,7.74912217
+ssv2,std,Colorization,1e-6,3.71312104
+ssv2,std,Context Encoder,own,1.311700367
+ssv2,std,Context Prediction,own,5.25083747
+ssv2,std,DINO,own,7.777374178
+ssv2,std,DINOv2,own,8.887274488
+ssv2,std,DINOv3,own,10.21108286
+ssv2,std,Franca,own,9.210154579
+ssv2,std,I-JEPA,own,8.887274488
+ssv2,std,Instance Discrimination,own,9.53707067
+ssv2,std,Jigsaw Puzzles,own,2.974532833
+ssv2,std,Jigsaw Puzzles++,own,5.283125479
+ssv2,std,LeJEPA,own,9.371594624
+ssv2,std,MAE,own,8.46349437
+ssv2,std,MSN,own,7.99935424
+ssv2,std,MoCo v1,own,8.859022481
+ssv2,std,MoCo v2,own,9.222262582
+ssv2,std,MoCo v3,own,8.943778504
+ssv2,std,PIRL,own,8.935706502
+ssv2,std,Rotation,1e-6,6.728013884
+ssv2,std,SeLa,own,6.138757719
+ssv2,std,SimCLR v1,own,8.665294426
+ssv2,std,SimCLR v2,own,8.980102514
+ssv2,std,SimSiam,own,3.293376922
+ssv2,std,SplitBrain,own,4.262017193
+ssv2,std,SwAV,own,8.28591032
+ssv2,std,V-JEPA,own,7.470638092
+ssv2,std,VAE,1e-6,2.970496832
+ssv2,std,iBOT,own,8.447350365
+ssv2,std,VAE,1e-5,2.958388828
+ssv2,std,Colorization,1e-5,3.705049037
+ssv2,std,Rotation,1e-5,6.719941882
+ssv2,center,AIM,own,6.711869879
+ssv2,center,BYOL,own,8.374702345
+ssv2,center,Barlow Twins,own,8.354522339
+ssv2,center,CMC,own,10.731727
+ssv2,center,Colorization,1e-6,5.008677402
+ssv2,center,Context Encoder,own,1.311700367
+ssv2,center,Context Prediction,own,5.92888566
+ssv2,center,DINO,own,9.460386649
+ssv2,center,DINOv2,own,10.707511
+ssv2,center,DINOv3,own,12.1523994
+ssv2,center,Franca,own,10.3604149
+ssv2,center,I-JEPA,own,8.814626468
+ssv2,center,Instance Discrimination,own,8.887274488
+ssv2,center,Jigsaw Puzzles,own,2.760624773
+ssv2,center,Jigsaw Puzzles++,own,6.489889817
+ssv2,center,LeJEPA,own,11.24429915
+ssv2,center,MAE,own,9.819590749
+ssv2,center,MSN,own,9.847842757
+ssv2,center,MoCo v1,own,8.988174517
+ssv2,center,MoCo v2,own,9.375630625
+ssv2,center,MoCo v3,own,10.33216289
+ssv2,center,PIRL,own,9.868022763
+ssv2,center,Rotation,1e-6,7.898454212
+ssv2,center,SeLa,own,7.252694031
+ssv2,center,SimCLR v1,own,8.257658312
+ssv2,center,SimCLR v2,own,8.762158453
+ssv2,center,SimSiam,own,1.602292449
+ssv2,center,SplitBrain,own,5.198369456
+ssv2,center,SwAV,own,9.783266739
+ssv2,center,V-JEPA,own,7.43027808
+ssv2,center,VAE,1e-6,3.721193042
+ssv2,center,iBOT,own,9.597610687
+ssv2,scale,AIM,own,4.940065383
+ssv2,scale,BYOL,own,6.655365864
+ssv2,scale,Barlow Twins,own,2.191548614
+ssv2,scale,CMC,own,6.546393833
+ssv2,scale,Colorization,1e-6,3.733301045
+ssv2,scale,Context Encoder,own,1.017072285
+ssv2,scale,Context Prediction,own,4.532429269
+ssv2,scale,DINO,own,7.365702062
+ssv2,scale,DINOv2,own,8.725834443
+ssv2,scale,DINOv3,own,9.908382774
+ssv2,scale,Franca,own,8.701618436
+ssv2,scale,I-JEPA,own,8.544214392
+ssv2,scale,Instance Discrimination,own,8.802518465
+ssv2,scale,Jigsaw Puzzles,own,1.808128506
+ssv2,scale,Jigsaw Puzzles++,own,5.081325423
+ssv2,scale,LeJEPA,own,9.262622594
+ssv2,scale,MAE,own,8.128506276
+ssv2,scale,MSN,own,7.720870162
+ssv2,scale,MoCo v1,own,8.136578278
+ssv2,scale,MoCo v2,own,8.681438431
+ssv2,scale,MoCo v3,own,8.136578278
+ssv2,scale,PIRL,own,8.705654438
+ssv2,scale,Rotation,1e-6,6.211405739
+ssv2,scale,SeLa,own,5.75130161
+ssv2,scale,SimCLR v1,own,1.061468297
+ssv2,scale,SimCLR v2,own,3.361988941
+ssv2,scale,SimSiam,own,0.9807482746
+ssv2,scale,SplitBrain,own,3.866489083
+ssv2,scale,SwAV,own,1.17851233
+ssv2,scale,V-JEPA,own,6.832949913
+ssv2,scale,VAE,1e-6,1.848488518
+ssv2,scale,iBOT,own,7.615934132
+ssv2,gscale,AIM,own,5.456673528
+ssv2,gscale,BYOL,own,8.330306332
+ssv2,gscale,Barlow Twins,own,2.574968721
+ssv2,gscale,CMC,own,6.865237922
+ssv2,gscale,Colorization,1e-6,3.745409049
+ssv2,gscale,Context Encoder,own,1.791984502
+ssv2,gscale,Context Prediction,own,5.121685434
+ssv2,gscale,DINO,own,8.007426242
+ssv2,gscale,DINOv2,own,8.947814505
+ssv2,gscale,DINOv3,own,10.29583888
+ssv2,gscale,Franca,own,9.266658595
+ssv2,gscale,I-JEPA,own,7.942850224
+ssv2,gscale,Instance Discrimination,own,9.254550591
+ssv2,gscale,Jigsaw Puzzles,own,2.728336764
+ssv2,gscale,Jigsaw Puzzles++,own,5.420349518
+ssv2,gscale,LeJEPA,own,10.13843484
+ssv2,gscale,MAE,own,8.612826412
+ssv2,gscale,MSN,own,9.085038544
+ssv2,gscale,MoCo v1,own,8.802518465
+ssv2,gscale,MoCo v2,own,9.593574686
+ssv2,gscale,MoCo v3,own,9.319126609
+ssv2,gscale,PIRL,own,9.420026638
+ssv2,gscale,Rotation,1e-6,6.397061791
+ssv2,gscale,SeLa,own,6.445493805
+ssv2,gscale,SimCLR v1,own,2.796948783
+ssv2,gscale,SimCLR v2,own,3.361988941
+ssv2,gscale,SimSiam,own,1.941316544
+ssv2,gscale,SplitBrain,own,4.007749122
+ssv2,gscale,SwAV,own,1.876740525
+ssv2,gscale,V-JEPA,own,7.10739799
+ssv2,gscale,VAE,1e-6,2.89381281
+ssv2,gscale,iBOT,own,8.737942447
+ssv2,lr1e-2,AIM,own,3.527464988
+ssv2,lr1e-2,BYOL,own,5.158009444
+ssv2,lr1e-2,Barlow Twins,own,0.8112362271
+ssv2,lr1e-2,CMC,own,1.969568551
+ssv2,lr1e-2,Colorization,1e-6,4.629293296
+ssv2,lr1e-2,Context Encoder,own,1.452960407
+ssv2,lr1e-2,Context Prediction,own,3.890705089
+ssv2,lr1e-2,DINO,own,5.682689591
+ssv2,lr1e-2,DINOv2,own,7.18004601
+ssv2,lr1e-2,DINOv3,own,8.302054325
+ssv2,lr1e-2,Franca,own,6.566573839
+ssv2,lr1e-2,I-JEPA,own,4.2862332
+ssv2,lr1e-2,Instance Discrimination,own,7.022641966
+ssv2,lr1e-2,Jigsaw Puzzles,own,2.001856561
+ssv2,lr1e-2,Jigsaw Puzzles++,own,5.662509586
+ssv2,lr1e-2,LeJEPA,own,7.369738064
+ssv2,lr1e-2,MAE,own,7.050893974
+ssv2,lr1e-2,MSN,own,5.832021633
+ssv2,lr1e-2,MoCo v1,own,7.547322113
+ssv2,lr1e-2,MoCo v2,own,7.289018041
+ssv2,lr1e-2,MoCo v3,own,7.878274206
+ssv2,lr1e-2,PIRL,own,7.745086169
+ssv2,lr1e-2,Rotation,1e-6,5.630221576
+ssv2,lr1e-2,SeLa,own,5.476853534
+ssv2,lr1e-2,SimCLR v1,own,1.025144287
+ssv2,lr1e-2,SimCLR v2,own,1.299592364
+ssv2,lr1e-2,SimSiam,own,1.876740525
+ssv2,lr1e-2,SplitBrain,own,3.769625055
+ssv2,lr1e-2,SwAV,own,0.4520321266
+ssv2,lr1e-2,V-JEPA,own,3.805949066
+ssv2,lr1e-2,VAE,1e-6,1.650724462
+ssv2,lr1e-2,iBOT,own,5.710941599
+ssv2,lr1e-4,AIM,own,5.549501554
+ssv2,lr1e-4,BYOL,own,3.426564959
+ssv2,lr1e-4,Barlow Twins,own,1.307664366
+ssv2,lr1e-4,CMC,own,6.590789845
+ssv2,lr1e-4,Colorization,1e-6,3.220728902
+ssv2,lr1e-4,Context Encoder,own,1.404528393
+ssv2,lr1e-4,Context Prediction,own,3.692941034
+ssv2,lr1e-4,DINO,own,9.480566655
+ssv2,lr1e-4,DINOv2,own,9.940670783
+ssv2,lr1e-4,DINOv3,own,11.11111111
+ssv2,lr1e-4,Franca,own,10.57835896
+ssv2,lr1e-4,I-JEPA,own,8.503854381
+ssv2,lr1e-4,Instance Discrimination,own,5.408241514
+ssv2,lr1e-4,Jigsaw Puzzles,own,1.549824434
+ssv2,lr1e-4,Jigsaw Puzzles++,own,3.874561085
+ssv2,lr1e-4,LeJEPA,own,10.45727893
+ssv2,lr1e-4,MAE,own,7.188118013
+ssv2,lr1e-4,MSN,own,10.48956694
+ssv2,lr1e-4,MoCo v1,own,5.686725592
+ssv2,lr1e-4,MoCo v2,own,5.727085604
+ssv2,lr1e-4,MoCo v3,own,6.921741938
+ssv2,lr1e-4,PIRL,own,5.985389676
+ssv2,lr1e-4,Rotation,1e-6,6.090325705
+ssv2,lr1e-4,SeLa,own,5.0006054
+ssv2,lr1e-4,SimCLR v1,own,1.424708399
+ssv2,lr1e-4,SimCLR v2,own,1.396456391
+ssv2,lr1e-4,SimSiam,own,1.170440328
+ssv2,lr1e-4,SplitBrain,own,4.673689309
+ssv2,lr1e-4,SwAV,own,0.7910562215
+ssv2,lr1e-4,V-JEPA,own,8.237478306
+ssv2,lr1e-4,VAE,1e-6,2.558824716
+ssv2,lr1e-4,iBOT,own,9.827662752
+ssv2,rot,AIM,own,5.666545587
+ssv2,rot,BYOL,own,6.312305767
+ssv2,rot,Barlow Twins,own,2.361060661
+ssv2,rot,CMC,own,5.888525649
+ssv2,rot,Colorization,1e-6,4.883561367
+ssv2,rot,Context Encoder,own,1.243088348
+ssv2,rot,Context Prediction,own,5.166081447
+ssv2,rot,DINO,own,8.82269847
+ssv2,rot,DINOv2,own,10.12632684
+ssv2,rot,DINOv3,own,11.70440328
+ssv2,rot,Franca,own,9.637970699
+ssv2,rot,I-JEPA,own,7.24865803
+ssv2,rot,Instance Discrimination,own,7.490818097
+ssv2,rot,Jigsaw Puzzles,own,1.727408484
+ssv2,rot,Jigsaw Puzzles++,own,5.864309642
+ssv2,rot,LeJEPA,own,7.143722
+ssv2,rot,MAE,own,8.039714251
+ssv2,rot,MSN,own,8.778302458
+ssv2,rot,MoCo v1,own,8.451386366
+ssv2,rot,MoCo v2,own,7.337450054
+ssv2,rot,MoCo v3,own,8.354522339
+ssv2,rot,PIRL,own,8.576502401
+ssv2,rot,Rotation,1e-6,7.345522057
+ssv2,rot,SeLa,own,6.433385801
+ssv2,rot,SimCLR v1,own,2.187512613
+ssv2,rot,SimCLR v2,own,2.365096662
+ssv2,rot,SimSiam,own,1.222908342
+ssv2,rot,SplitBrain,own,4.693869314
+ssv2,rot,SwAV,own,0.7385882068
+ssv2,rot,V-JEPA,own,6.752229891
+ssv2,rot,VAE,1e-6,2.449852686
+ssv2,rot,iBOT,own,8.524034387
+ssv2,shift3,AIM,own,5.121685434
+ssv2,shift3,BYOL,own,5.767445615
+ssv2,shift3,Barlow Twins,own,2.211728619
+ssv2,shift3,CMC,own,6.114541712
+ssv2,shift3,Colorization,1e-6,4.080397143
+ssv2,shift3,Context Encoder,own,1.303628365
+ssv2,shift3,Context Prediction,own,4.705977318
+ssv2,shift3,DINO,own,8.370666344
+ssv2,shift3,DINOv2,own,8.850950478
+ssv2,shift3,DINOv3,own,10.11825483
+ssv2,shift3,Franca,own,8.951850507
+ssv2,shift3,I-JEPA,own,5.985389676
+ssv2,shift3,Instance Discrimination,own,6.736085886
+ssv2,shift3,Jigsaw Puzzles,own,1.75162449
+ssv2,shift3,Jigsaw Puzzles++,own,5.089397425
+ssv2,shift3,LeJEPA,own,8.931670501
+ssv2,shift3,MAE,own,7.333414053
+ssv2,shift3,MSN,own,8.879202486
+ssv2,shift3,MoCo v1,own,7.216370021
+ssv2,shift3,MoCo v2,own,7.53521411
+ssv2,shift3,MoCo v3,own,8.540178391
+ssv2,shift3,PIRL,own,7.769302175
+ssv2,shift3,Rotation,1e-6,6.235621746
+ssv2,shift3,SeLa,own,5.763409614
+ssv2,shift3,SimCLR v1,own,2.506356702
+ssv2,shift3,SimCLR v2,own,2.502320701
+ssv2,shift3,SimSiam,own,1.25116035
+ssv2,shift3,SplitBrain,own,4.003713121
+ssv2,shift3,SwAV,own,0.1574040441
+ssv2,shift3,V-JEPA,own,5.222585462
+ssv2,shift3,VAE,1e-6,2.437744683
+ssv2,shift3,iBOT,own,8.374702345
+ssv2,shift10,AIM,own,4.197441175
+ssv2,shift10,BYOL,own,4.161117165
+ssv2,shift10,Barlow Twins,own,2.21576462
+ssv2,shift10,CMC,own,3.82209307
+ssv2,shift10,Colorization,1e-6,2.445816685
+ssv2,shift10,Context Encoder,own,1.085684304
+ssv2,shift10,Context Prediction,own,3.337772935
+ssv2,shift10,DINO,own,6.219477741
+ssv2,shift10,DINOv2,own,7.050893974
+ssv2,shift10,DINOv3,own,7.99935424
+ssv2,shift10,Franca,own,6.417241797
+ssv2,shift10,I-JEPA,own,3.902813093
+ssv2,shift10,Instance Discrimination,own,4.564717278
+ssv2,shift10,Jigsaw Puzzles,own,1.400492392
+ssv2,shift10,Jigsaw Puzzles++,own,3.273196916
+ssv2,shift10,LeJEPA,own,5.852201639
+ssv2,shift10,MAE,own,5.577753562
+ssv2,shift10,MSN,own,5.743229608
+ssv2,shift10,MoCo v1,own,4.540501271
+ssv2,shift10,MoCo v2,own,5.053073415
+ssv2,shift10,MoCo v3,own,5.916777657
+ssv2,shift10,PIRL,own,5.222585462
+ssv2,shift10,Rotation,1e-6,4.766517335
+ssv2,shift10,SeLa,own,4.096541147
+ssv2,shift10,SimCLR v1,own,2.453888687
+ssv2,shift10,SimCLR v2,own,2.583040723
+ssv2,shift10,SimSiam,own,1.267304355
+ssv2,shift10,SplitBrain,own,2.861524801
+ssv2,shift10,SwAV,own,0.9565322678
+ssv2,shift10,V-JEPA,own,3.834201074
+ssv2,shift10,VAE,1e-6,2.574968721
+ssv2,shift10,iBOT,own,5.779553618
+ssv2,shift30,AIM,own,2.663760746
+ssv2,shift30,BYOL,own,2.4982847
+ssv2,shift30,Barlow Twins,own,2.655688744
+ssv2,shift30,CMC,own,1.836380514
+ssv2,shift30,Colorization,1e-6,2.187512613
+ssv2,shift30,Context Encoder,own,1.549824434
+ssv2,shift30,Context Prediction,own,2.385276668
+ssv2,shift30,DINO,own,3.495176979
+ssv2,shift30,DINOv2,own,3.773661057
+ssv2,shift30,DINOv3,own,4.084433144
+ssv2,shift30,Franca,own,4.366953223
+ssv2,shift30,I-JEPA,own,1.896920531
+ssv2,shift30,Instance Discrimination,own,3.39427695
+ssv2,shift30,Jigsaw Puzzles,own,1.791984502
+ssv2,shift30,Jigsaw Puzzles++,own,2.457924688
+ssv2,shift30,LeJEPA,own,3.809985067
+ssv2,shift30,MAE,own,3.269160915
+ssv2,shift30,MSN,own,4.290269201
+ssv2,shift30,MoCo v1,own,3.289340921
+ssv2,shift30,MoCo v2,own,3.446744965
+ssv2,shift30,MoCo v3,own,4.193405174
+ssv2,shift30,PIRL,own,3.660653025
+ssv2,shift30,Rotation,1e-6,2.825200791
+ssv2,shift30,SeLa,own,3.200548896
+ssv2,shift30,SimCLR v1,own,2.57093272
+ssv2,shift30,SimCLR v2,own,2.316664649
+ssv2,shift30,SimSiam,own,1.049360294
+ssv2,shift30,SplitBrain,own,1.747588489
+ssv2,shift30,SwAV,own,0.7950922226
+ssv2,shift30,V-JEPA,own,2.10679259
+ssv2,shift30,VAE,1e-6,1.21483634
+ssv2,shift30,iBOT,own,3.67679703
+ssv2,shiftaxis10,AIM,own,5.585825564
+ssv2,shiftaxis10,BYOL,own,6.312305767
+ssv2,shiftaxis10,Barlow Twins,own,2.348952658
+ssv2,shiftaxis10,CMC,own,6.732049885
+ssv2,shiftaxis10,Colorization,1e-6,5.061145417
+ssv2,shiftaxis10,Context Encoder,own,1.275376357
+ssv2,shiftaxis10,Context Prediction,own,5.097469427
+ssv2,shiftaxis10,DINO,own,8.604754409
+ssv2,shiftaxis10,DINOv2,own,9.85591476
+ssv2,shiftaxis10,DINOv3,own,11.47031521
+ssv2,shiftaxis10,Franca,own,9.791338742
+ssv2,shiftaxis10,I-JEPA,own,7.805626186
+ssv2,shiftaxis10,Instance Discrimination,own,8.055858256
+ssv2,shiftaxis10,Jigsaw Puzzles,own,1.953424547
+ssv2,shiftaxis10,Jigsaw Puzzles++,own,6.033821689
+ssv2,shiftaxis10,LeJEPA,own,10.02542681
+ssv2,shiftaxis10,MAE,own,8.846914477
+ssv2,shiftaxis10,MSN,own,9.133470557
+ssv2,shiftaxis10,MoCo v1,own,8.584574404
+ssv2,shiftaxis10,MoCo v2,own,8.556322396
+ssv2,shiftaxis10,MoCo v3,own,9.561286677
+ssv2,shiftaxis10,PIRL,own,9.004318521
+ssv2,shiftaxis10,Rotation,1e-6,7.397990071
+ssv2,shiftaxis10,SeLa,own,6.586753844
+ssv2,shiftaxis10,SimCLR v1,own,2.546716713
+ssv2,shiftaxis10,SimCLR v2,own,2.587076724
+ssv2,shiftaxis10,SimSiam,own,1.267304355
+ssv2,shiftaxis10,SplitBrain,own,4.508213262
+ssv2,shiftaxis10,SwAV,own,0.6861201921
+ssv2,shiftaxis10,V-JEPA,own,6.707833878
+ssv2,shiftaxis10,VAE,1e-6,2.542680712
+ssv2,shiftaxis10,iBOT,own,8.701618436
+ssv2,align,AIM,own,6.659401865
+ssv2,align,BYOL,own,8.330306332
+ssv2,align,Barlow Twins,own,8.201154296
+ssv2,align,CMC,own,10.06982282
+ssv2,align,Colorization,1e-6,4.992533398
+ssv2,align,Context Encoder,own,1.327844372
+ssv2,align,Context Prediction,own,5.997497679
+ssv2,align,DINO,own,9.46442265
+ssv2,align,DINOv2,own,10.61064697
+ssv2,align,DINOv3,own,12.22504742
+ssv2,align,Franca,own,10.46535093
+ssv2,align,I-JEPA,own,8.697582435
+ssv2,align,Instance Discrimination,own,8.826734471
+ssv2,align,Jigsaw Puzzles,own,2.78484078
+ssv2,align,Jigsaw Puzzles++,own,6.514105824
+ssv2,align,LeJEPA,own,11.0546071
+ssv2,align,MAE,own,9.795374743
+ssv2,align,MSN,own,9.545142673
+ssv2,align,MoCo v1,own,9.028534528
+ssv2,align,MoCo v2,own,9.379666626
+ssv2,align,MoCo v3,own,10.26758687
+ssv2,align,PIRL,own,9.831698753
+ssv2,align,Rotation,1e-6,7.906526214
+ssv2,align,SeLa,own,7.256730032
+ssv2,align,SimCLR v1,own,8.019534245
+ssv2,align,SimCLR v2,own,8.754086451
+ssv2,align,SimSiam,own,1.64265246
+ssv2,align,SplitBrain,own,5.198369456
+ssv2,align,SwAV,own,6.639221859
+ssv2,align,V-JEPA,own,7.272874036
+ssv2,align,VAE,1e-6,3.571861
+ssv2,align,iBOT,own,9.524962667
+ssv2,noaffine,AIM,own,5.456673528
+ssv2,noaffine,BYOL,own,8.907454494
+ssv2,noaffine,Barlow Twins,own,8.600718408
+ssv2,noaffine,Colorization,1e-6,4.011785123
+ssv2,noaffine,Context Encoder,own,1.812164507
+ssv2,noaffine,Context Prediction,own,5.226621463
+ssv2,noaffine,DINO,own,8.78637446
+ssv2,noaffine,DINOv2,own,9.533034669
+ssv2,noaffine,DINOv3,own,11.14743512
+ssv2,noaffine,Franca,own,10.05771482
+ssv2,noaffine,I-JEPA,own,8.423134358
+ssv2,noaffine,Instance Discrimination,own,9.625862695
+ssv2,noaffine,Jigsaw Puzzles,own,2.64358074
+ssv2,noaffine,Jigsaw Puzzles++,own,6.158937725
+ssv2,noaffine,LeJEPA,own,10.3563789
+ssv2,noaffine,MAE,own,8.923598499
+ssv2,noaffine,MSN,own,9.294910603
+ssv2,noaffine,MoCo v1,own,9.637970699
+ssv2,noaffine,MoCo v2,own,9.896274771
+ssv2,noaffine,MoCo v3,own,9.185938572
+ssv2,noaffine,PIRL,own,9.900310772
+ssv2,noaffine,Rotation,1e-6,6.978245954
+ssv2,noaffine,SeLa,own,6.719941882
+ssv2,noaffine,SimCLR v1,own,8.762158453
+ssv2,noaffine,SimCLR v2,own,9.165758566
+ssv2,noaffine,SimSiam,own,2.005892562
+ssv2,noaffine,SwAV,own,1.876740525
+ssv2,noaffine,V-JEPA,own,7.305162045
+ssv2,noaffine,VAE,1e-6,2.926100819
+ssv2,noaffine,iBOT,own,9.00028252
+ssv2,nogamma,AIM,own,5.456673528
+ssv2,nogamma,BYOL,own,9.00028252
+ssv2,nogamma,Barlow Twins,own,8.503854381
+ssv2,nogamma,Colorization,1e-6,4.03600113
+ssv2,nogamma,Context Encoder,own,1.808128506
+ssv2,nogamma,Context Prediction,own,5.222585462
+ssv2,nogamma,DINO,own,8.806554466
+ssv2,nogamma,DINOv2,own,9.53707067
+ssv2,nogamma,DINOv3,own,11.10707511
+ssv2,nogamma,Franca,own,10.08193082
+ssv2,nogamma,I-JEPA,own,8.600718408
+ssv2,nogamma,Instance Discrimination,own,9.654114703
+ssv2,nogamma,Jigsaw Puzzles,own,2.663760746
+ssv2,nogamma,Jigsaw Puzzles++,own,6.158937725
+ssv2,nogamma,LeJEPA,own,10.11825483
+ssv2,nogamma,MAE,own,8.943778504
+ssv2,nogamma,MSN,own,9.2868386
+ssv2,nogamma,MoCo v1,own,9.6420067
+ssv2,nogamma,MoCo v2,own,9.863986762
+ssv2,nogamma,MoCo v3,own,9.194010574
+ssv2,nogamma,PIRL,own,9.904346773
+ssv2,nogamma,Rotation,1e-6,6.978245954
+ssv2,nogamma,SeLa,own,6.695725875
+ssv2,nogamma,SimCLR v1,own,8.104290269
+ssv2,nogamma,SimCLR v2,own,8.863058482
+ssv2,nogamma,SimSiam,own,2.001856561
+ssv2,nogamma,SwAV,own,0.8556322396
+ssv2,nogamma,V-JEPA,own,7.519070105
+ssv2,nogamma,VAE,1e-6,2.93013682
+ssv2,nogamma,iBOT,own,9.024498527
+ssv2,nobeta,AIM,own,5.779553618
+ssv2,nobeta,BYOL,own,7.724906163
+ssv2,nobeta,Barlow Twins,own,7.345522057
+ssv2,nobeta,Colorization,1e-6,5.049037414
+ssv2,nobeta,Context Encoder,own,1.271340356
+ssv2,nobeta,Context Prediction,own,5.194333454
+ssv2,nobeta,DINO,own,8.830770473
+ssv2,nobeta,DINOv2,own,10.21511886
+ssv2,nobeta,DINOv3,own,11.81337531
+ssv2,nobeta,Franca,own,10.23529887
+ssv2,nobeta,I-JEPA,own,7.74912217
+ssv2,nobeta,Instance Discrimination,own,8.059894257
+ssv2,nobeta,Jigsaw Puzzles,own,2.054324575
+ssv2,nobeta,Jigsaw Puzzles++,own,6.14279372
+ssv2,nobeta,LeJEPA,own,10.06175082
+ssv2,nobeta,MAE,own,8.992210518
+ssv2,nobeta,MSN,own,9.185938572
+ssv2,nobeta,MoCo v1,own,8.701618436
+ssv2,nobeta,MoCo v2,own,8.665294426
+ssv2,nobeta,MoCo v3,own,9.395810631
+ssv2,nobeta,PIRL,own,9.125398555
+ssv2,nobeta,Rotation,1e-6,7.502926101
+ssv2,nobeta,SeLa,own,6.598861848
+ssv2,nobeta,SimCLR v1,own,6.267909755
+ssv2,nobeta,SimCLR v2,own,7.135649998
+ssv2,nobeta,SimSiam,own,1.271340356
+ssv2,nobeta,SwAV,own,0.5610041571
+ssv2,nobeta,V-JEPA,own,6.723977883
+ssv2,nobeta,VAE,1e-6,2.619364733
+ssv2,nobeta,iBOT,own,8.89131049
+ssv2,affine23,AIM,own,5.488961537
+ssv2,affine23,BYOL,own,8.834806474
+ssv2,affine23,Barlow Twins,own,8.616862413
+ssv2,affine23,Colorization,1e-6,4.031965129
+ssv2,affine23,Context Encoder,own,1.82023651
+ssv2,affine23,Context Prediction,own,5.218549461
+ssv2,affine23,DINO,own,8.838842475
+ssv2,affine23,DINOv2,own,9.488638657
+ssv2,affine23,DINOv3,own,11.03442709
+ssv2,affine23,Franca,own,10.12229083
+ssv2,affine23,I-JEPA,own,8.346450337
+ssv2,affine23,Instance Discrimination,own,9.698510716
+ssv2,affine23,Jigsaw Puzzles,own,2.583040723
+ssv2,affine23,Jigsaw Puzzles++,own,6.0701457
+ssv2,affine23,LeJEPA,own,10.18283085
+ssv2,affine23,MAE,own,8.709690439
+ssv2,affine23,MSN,own,9.173830569
+ssv2,affine23,MoCo v1,own,9.528998668
+ssv2,affine23,MoCo v2,own,9.851878759
+ssv2,affine23,MoCo v3,own,9.121362554
+ssv2,affine23,PIRL,own,9.759050733
+ssv2,affine23,Rotation,1e-6,7.022641966
+ssv2,affine23,SeLa,own,6.683617871
+ssv2,affine23,SimCLR v1,own,8.596682407
+ssv2,affine23,SimCLR v2,own,9.149614562
+ssv2,affine23,SimSiam,own,1.989748557
+ssv2,affine23,SwAV,own,1.876740525
+ssv2,affine23,V-JEPA,own,7.276910038
+ssv2,affine23,VAE,1e-6,2.966460831
+ssv2,affine23,iBOT,own,8.931670501
+ssv2,affine17,AIM,own,3.075432861
+ssv2,affine17,BYOL,own,4.778625338
+ssv2,affine17,Barlow Twins,own,4.205513178
+ssv2,affine17,Colorization,1e-6,2.934172822
+ssv2,affine17,Context Encoder,own,0.9807482746
+ssv2,affine17,Context Prediction,own,3.474996973
+ssv2,affine17,DINO,own,4.835129354
+ssv2,affine17,DINOv2,own,6.832949913
+ssv2,affine17,DINOv3,own,6.828913912
+ssv2,affine17,Franca,own,6.380917787
+ssv2,affine17,I-JEPA,own,4.552609275
+ssv2,affine17,Instance Discrimination,own,5.823949631
+ssv2,affine17,Jigsaw Puzzles,own,0.6780481899
+ssv2,affine17,Jigsaw Puzzles++,own,3.971425112
+ssv2,affine17,LeJEPA,own,4.766517335
+ssv2,affine17,MAE,own,3.826129071
+ssv2,affine17,MSN,own,4.701941317
+ssv2,affine17,MoCo v1,own,5.920813658
+ssv2,affine17,MoCo v2,own,4.754409331
+ssv2,affine17,MoCo v3,own,6.041893692
+ssv2,affine17,PIRL,own,5.480889535
+ssv2,affine17,Rotation,1e-6,4.508213262
+ssv2,affine17,SeLa,own,3.152116883
+ssv2,affine17,SimCLR v1,own,5.735157606
+ssv2,affine17,SimCLR v2,own,4.245873189
+ssv2,affine17,SimSiam,own,1.380312386
+ssv2,affine17,SwAV,own,0.9444242644
+ssv2,affine17,V-JEPA,own,3.939137103
+ssv2,affine17,VAE,1e-6,2.066432579
+ssv2,affine17,iBOT,own,6.324413771
+ssv2,sgd_raw,AIM,own,6.546393833
+ssv2,sgd_raw,BYOL,own,9.020462526
+ssv2,sgd_raw,Barlow Twins,own,6.582717843
+ssv2,sgd_raw,CMC,own,8.665294426
+ssv2,sgd_raw,Colorization,1e-6,4.076361141
+ssv2,sgd_raw,Context Encoder,own,1.307664366
+ssv2,sgd_raw,Context Prediction,own,5.42842152
+ssv2,sgd_raw,DINO,own,9.674294709
+ssv2,sgd_raw,DINOv2,own,10.33216289
+ssv2,sgd_raw,DINOv3,own,11.74879929
+ssv2,sgd_raw,Franca,own,8.854986479
+ssv2,sgd_raw,I-JEPA,own,8.628970416
+ssv2,sgd_raw,Instance Discrimination,own,9.686402712
+ssv2,sgd_raw,Jigsaw Puzzles,own,3.208620898
+ssv2,sgd_raw,Jigsaw Puzzles++,own,6.687653873
+ssv2,sgd_raw,LeJEPA,own,10.14247084
+ssv2,sgd_raw,MAE,own,9.690438713
+ssv2,sgd_raw,MSN,own,10.16265085
+ssv2,sgd_raw,MoCo v1,own,9.440206643
+ssv2,sgd_raw,MoCo v2,own,9.75097873
+ssv2,sgd_raw,MoCo v3,own,9.876094765
+ssv2,sgd_raw,PIRL,own,9.53707067
+ssv2,sgd_raw,Rotation,1e-6,7.252694031
+ssv2,sgd_raw,SeLa,own,7.502926101
+ssv2,sgd_raw,SimCLR v1,own,6.405133793
+ssv2,sgd_raw,SimCLR v2,own,7.236550026
+ssv2,sgd_raw,SimSiam,own,1.444888405
+ssv2,sgd_raw,SplitBrain,own,4.766517335
+ssv2,sgd_raw,SwAV,own,1.210800339
+ssv2,sgd_raw,V-JEPA,own,7.833878193
+ssv2,sgd_raw,VAE,1e-6,3.567824999
+ssv2,sgd_raw,iBOT,own,9.710618719
+ssv2,sgd_std,AIM,own,6.752229891
+ssv2,sgd_std,BYOL,own,9.908382774
+ssv2,sgd_std,Barlow Twins,own,9.633934698
+ssv2,sgd_std,CMC,own,10.41288292
+ssv2,sgd_std,Colorization,1e-6,4.257981192
+ssv2,sgd_std,Context Encoder,own,1.46506841
+ssv2,sgd_std,Context Prediction,own,6.53428583
+ssv2,sgd_std,DINO,own,8.939742503
+ssv2,sgd_std,DINOv2,own,10.731727
+ssv2,sgd_std,DINOv3,own,12.09185939
+ssv2,sgd_std,Franca,own,10.61064697
+ssv2,sgd_std,I-JEPA,own,10.39270291
+ssv2,sgd_std,Instance Discrimination,own,10.67118699
+ssv2,sgd_std,Jigsaw Puzzles,own,3.46288897
+ssv2,sgd_std,Jigsaw Puzzles++,own,5.89256165
+ssv2,sgd_std,LeJEPA,own,11.0667151
+ssv2,sgd_std,MAE,own,10.06982282
+ssv2,sgd_std,MSN,own,9.492674658
+ssv2,sgd_std,MoCo v1,own,10.17879485
+ssv2,sgd_std,MoCo v2,own,10.61871897
+ssv2,sgd_std,MoCo v3,own,10.25951487
+ssv2,sgd_std,PIRL,own,10.74787101
+ssv2,sgd_std,Rotation,1e-6,7.757194172
+ssv2,sgd_std,SeLa,own,6.28405376
+ssv2,sgd_std,SimCLR v1,own,10.11825483
+ssv2,sgd_std,SimCLR v2,own,10.45324293
+ssv2,sgd_std,SimSiam,own,5.153973443
+ssv2,sgd_std,SplitBrain,own,5.012713404
+ssv2,sgd_std,SwAV,own,9.646042701
+ssv2,sgd_std,V-JEPA,own,8.245550309
+ssv2,sgd_std,VAE,1e-6,3.583969004
+ssv2,sgd_std,iBOT,own,9.629898696
+ssv2,sgd_shift10,AIM,own,6.195261735
+ssv2,sgd_shift10,BYOL,own,8.798482464
+ssv2,sgd_shift10,Barlow Twins,own,6.578681842
+ssv2,sgd_shift10,CMC,own,7.874238205
+ssv2,sgd_shift10,Colorization,1e-6,4.633329297
+ssv2,sgd_shift10,Context Encoder,own,1.315736368
+ssv2,sgd_shift10,Context Prediction,own,5.561609557
+ssv2,sgd_shift10,DINO,own,9.270694596
+ssv2,sgd_shift10,DINOv2,own,9.912418775
+ssv2,sgd_shift10,DINOv3,own,10.703475
+ssv2,sgd_shift10,Franca,own,8.871130484
+ssv2,sgd_shift10,I-JEPA,own,7.063001978
+ssv2,sgd_shift10,Instance Discrimination,own,9.763086734
+ssv2,sgd_shift10,Jigsaw Puzzles,own,2.885740808
+ssv2,sgd_shift10,Jigsaw Puzzles++,own,6.102433709
+ssv2,sgd_shift10,LeJEPA,own,9.50074666
+ssv2,sgd_shift10,MAE,own,7.74912217
+ssv2,sgd_shift10,MSN,own,9.569358679
+ssv2,sgd_shift10,MoCo v1,own,9.040642531
+ssv2,sgd_shift10,MoCo v2,own,9.847842757
+ssv2,sgd_shift10,MoCo v3,own,10.12632684
+ssv2,sgd_shift10,PIRL,own,10.46131493
+ssv2,sgd_shift10,Rotation,1e-6,7.60786213
+ssv2,sgd_shift10,SeLa,own,6.485853816
+ssv2,sgd_shift10,SimCLR v1,own,6.304233765
+ssv2,sgd_shift10,SimCLR v2,own,7.143722
+ssv2,sgd_shift10,SimSiam,own,1.408564394
+ssv2,sgd_shift10,SplitBrain,own,4.294305202
+ssv2,sgd_shift10,SwAV,own,1.085684304
+ssv2,sgd_shift10,V-JEPA,own,6.756265892
+ssv2,sgd_shift10,VAE,1e-6,2.938208823
+ssv2,sgd_shift10,iBOT,own,8.903418493
+ssv2,sgd_shiftaxis10,AIM,own,6.25176575
+ssv2,sgd_shiftaxis10,BYOL,own,8.770230456
+ssv2,sgd_shiftaxis10,Barlow Twins,own,6.510069823
+ssv2,sgd_shiftaxis10,CMC,own,7.176010009
+ssv2,sgd_shiftaxis10,Colorization,1e-6,4.116721153
+ssv2,sgd_shiftaxis10,Context Encoder,own,1.315736368
+ssv2,sgd_shiftaxis10,Context Prediction,own,6.481817815
+ssv2,sgd_shiftaxis10,DINO,own,9.258586592
+ssv2,sgd_shiftaxis10,DINOv2,own,9.92856278
+ssv2,sgd_shiftaxis10,DINOv3,own,10.61871897
+ssv2,sgd_shiftaxis10,Franca,own,8.818662469
+ssv2,sgd_shiftaxis10,I-JEPA,own,7.119505993
+ssv2,sgd_shiftaxis10,Instance Discrimination,own,9.581466683
+ssv2,sgd_shiftaxis10,Jigsaw Puzzles,own,2.982604835
+ssv2,sgd_shiftaxis10,Jigsaw Puzzles++,own,6.094361706
+ssv2,sgd_shiftaxis10,LeJEPA,own,9.557250676
+ssv2,sgd_shiftaxis10,MAE,own,7.870202204
+ssv2,sgd_shiftaxis10,MSN,own,9.488638657
+ssv2,sgd_shiftaxis10,MoCo v1,own,9.14154256
+ssv2,sgd_shiftaxis10,MoCo v2,own,9.763086734
+ssv2,sgd_shiftaxis10,MoCo v3,own,10.09403883
+ssv2,sgd_shiftaxis10,PIRL,own,9.637970699
+ssv2,sgd_shiftaxis10,Rotation,1e-6,7.624006135
+ssv2,sgd_shiftaxis10,SeLa,own,6.558501836
+ssv2,sgd_shiftaxis10,SimCLR v1,own,6.271945756
+ssv2,sgd_shiftaxis10,SimCLR v2,own,7.220406022
+ssv2,sgd_shiftaxis10,SimSiam,own,1.610364451
+ssv2,sgd_shiftaxis10,SplitBrain,own,4.197441175
+ssv2,sgd_shiftaxis10,SwAV,own,1.210800339
+ssv2,sgd_shiftaxis10,V-JEPA,own,7.006497962
+ssv2,sgd_shiftaxis10,VAE,1e-6,3.337772935
+ssv2,sgd_shiftaxis10,iBOT,own,8.592646406
+ssv2,sgd_align,AIM,own,6.550429834
+ssv2,sgd_align,BYOL,own,9.044678533
+ssv2,sgd_align,Barlow Twins,own,6.64325786
+ssv2,sgd_align,CMC,own,8.78637446
+ssv2,sgd_align,Colorization,1e-6,4.060217137
+ssv2,sgd_align,Context Encoder,own,1.307664366
+ssv2,sgd_align,Context Prediction,own,6.058037696
+ssv2,sgd_align,DINO,own,9.682366711
+ssv2,sgd_align,DINOv2,own,10.33216289
+ssv2,sgd_align,DINOv3,own,11.74879929
+ssv2,sgd_align,Franca,own,8.883238487
+ssv2,sgd_align,I-JEPA,own,8.628970416
+ssv2,sgd_align,Instance Discrimination,own,9.650078702
+ssv2,sgd_align,Jigsaw Puzzles,own,3.127900876
+ssv2,sgd_align,Jigsaw Puzzles++,own,6.687653873
+ssv2,sgd_align,LeJEPA,own,10.13439884
+ssv2,sgd_align,MAE,own,9.637970699
+ssv2,sgd_align,MSN,own,10.17072285
+ssv2,sgd_align,MoCo v1,own,9.411954635
+ssv2,sgd_align,MoCo v2,own,9.775194737
+ssv2,sgd_align,MoCo v3,own,9.512854664
+ssv2,sgd_align,PIRL,own,9.516890665
+ssv2,sgd_align,Rotation,1e-6,7.252694031
+ssv2,sgd_align,SeLa,own,7.502926101
+ssv2,sgd_align,SimCLR v1,own,6.506033822
+ssv2,sgd_align,SimCLR v2,own,7.276910038
+ssv2,sgd_align,SimSiam,own,1.695120475
+ssv2,sgd_align,SplitBrain,own,4.762481333
+ssv2,sgd_align,SwAV,own,1.210800339
+ssv2,sgd_align,V-JEPA,own,7.882310207
+ssv2,sgd_align,VAE,1e-6,3.551680994
+ssv2,sgd_align,iBOT,own,9.710618719
+ssv2,adam_raw,AIM,own,5.932921661
+ssv2,adam_raw,BYOL,own,7.163902006
+ssv2,adam_raw,Barlow Twins,own,2.655688744
+ssv2,adam_raw,CMC,own,7.652258143
+ssv2,adam_raw,Colorization,1e-6,5.133793437
+ssv2,adam_raw,Context Encoder,own,1.218872341
+ssv2,adam_raw,Context Prediction,own,5.533357549
+ssv2,adam_raw,DINO,own,8.544214392
+ssv2,adam_raw,DINOv2,own,10.32005489
+ssv2,adam_raw,DINOv3,own,11.91427534
+ssv2,adam_raw,Franca,own,9.956814788
+ssv2,adam_raw,I-JEPA,own,8.35855834
+ssv2,adam_raw,Instance Discrimination,own,9.210154579
+ssv2,adam_raw,Jigsaw Puzzles,own,2.264196634
+ssv2,adam_raw,Jigsaw Puzzles++,own,6.602897849
+ssv2,adam_raw,LeJEPA,own,10.0133188
+ssv2,adam_raw,MAE,own,9.637970699
+ssv2,adam_raw,MSN,own,8.867094483
+ssv2,adam_raw,MoCo v1,own,9.367558623
+ssv2,adam_raw,MoCo v2,own,9.573394681
+ssv2,adam_raw,MoCo v3,own,10.25144287
+ssv2,adam_raw,PIRL,own,9.944706785
+ssv2,adam_raw,Rotation,1e-6,7.728942164
+ssv2,adam_raw,SeLa,own,6.869273923
+ssv2,adam_raw,SimCLR v1,own,2.954352827
+ssv2,adam_raw,SimCLR v2,own,3.156152884
+ssv2,adam_raw,SimSiam,own,1.247124349
+ssv2,adam_raw,SplitBrain,own,4.722121322
+ssv2,adam_raw,SwAV,own,0.9444242644
+ssv2,adam_raw,V-JEPA,own,7.075109981
+ssv2,adam_raw,VAE,1e-6,2.934172822
+ssv2,adam_raw,iBOT,own,8.729870444
+ssv2,adam_shift10,AIM,own,4.568753279
+ssv2,adam_shift10,BYOL,own,5.452637527
+ssv2,adam_shift10,Barlow Twins,own,2.583040723
+ssv2,adam_shift10,CMC,own,4.621221294
+ssv2,adam_shift10,Colorization,1e-6,3.204584897
+ssv2,adam_shift10,Context Encoder,own,1.081648303
+ssv2,adam_shift10,Context Prediction,own,4.104613149
+ssv2,adam_shift10,DINO,own,6.558501836
+ssv2,adam_shift10,DINOv2,own,7.829842192
+ssv2,adam_shift10,DINOv3,own,9.068894539
+ssv2,adam_shift10,Franca,own,6.941921944
+ssv2,adam_shift10,I-JEPA,own,4.661581305
+ssv2,adam_shift10,Instance Discrimination,own,5.53739355
+ssv2,adam_shift10,Jigsaw Puzzles,own,1.64265246
+ssv2,adam_shift10,Jigsaw Puzzles++,own,4.157081164
+ssv2,adam_shift10,LeJEPA,own,6.211405739
+ssv2,adam_shift10,MAE,own,6.219477741
+ssv2,adam_shift10,MSN,own,6.941921944
+ssv2,adam_shift10,MoCo v1,own,5.64232958
+ssv2,adam_shift10,MoCo v2,own,6.078217702
+ssv2,adam_shift10,MoCo v3,own,7.058965977
+ssv2,adam_shift10,PIRL,own,6.372845784
+ssv2,adam_shift10,Rotation,1e-6,5.327521492
+ssv2,adam_shift10,SeLa,own,4.835129354
+ssv2,adam_shift10,SimCLR v1,own,2.982604835
+ssv2,adam_shift10,SimCLR v2,own,3.115792872
+ssv2,adam_shift10,SimSiam,own,1.210800339
+ssv2,adam_shift10,SplitBrain,own,3.39427695
+ssv2,adam_shift10,SwAV,own,0.6861201921
+ssv2,adam_shift10,V-JEPA,own,3.814021068
+ssv2,adam_shift10,VAE,1e-6,2.64358074
+ssv2,adam_shift10,iBOT,own,7.030713969
+ssv2,adam_shiftaxis10,AIM,own,5.811841627
+ssv2,adam_shiftaxis10,BYOL,own,7.131613997
+ssv2,adam_shiftaxis10,Barlow Twins,own,2.647616741
+ssv2,adam_shiftaxis10,CMC,own,7.470638092
+ssv2,adam_shiftaxis10,Colorization,1e-6,5.113613432
+ssv2,adam_shiftaxis10,Context Encoder,own,1.25116035
+ssv2,adam_shiftaxis10,Context Prediction,own,5.509141543
+ssv2,adam_shiftaxis10,DINO,own,8.491746378
+ssv2,adam_shiftaxis10,DINOv2,own,10.0173548
+ssv2,adam_shiftaxis10,DINOv3,own,11.59139525
+ssv2,adam_shiftaxis10,Franca,own,9.524962667
+ssv2,adam_shiftaxis10,I-JEPA,own,8.160794285
+ssv2,adam_shiftaxis10,Instance Discrimination,own,9.181902571
+ssv2,adam_shiftaxis10,Jigsaw Puzzles,own,2.203656617
+ssv2,adam_shiftaxis10,Jigsaw Puzzles++,own,6.550429834
+ssv2,adam_shiftaxis10,LeJEPA,own,9.863986762
+ssv2,adam_shiftaxis10,MAE,own,9.488638657
+ssv2,adam_shiftaxis10,MSN,own,8.754086451
+ssv2,adam_shiftaxis10,MoCo v1,own,9.290874601
+ssv2,adam_shiftaxis10,MoCo v2,own,9.432134641
+ssv2,adam_shiftaxis10,MoCo v3,own,10.29180288
+ssv2,adam_shiftaxis10,PIRL,own,9.932598781
+ssv2,adam_shiftaxis10,Rotation,1e-6,7.688582153
+ssv2,adam_shiftaxis10,SeLa,own,6.832949913
+ssv2,adam_shiftaxis10,SimCLR v1,own,2.926100819
+ssv2,adam_shiftaxis10,SimCLR v2,own,3.172296888
+ssv2,adam_shiftaxis10,SimSiam,own,1.235016346
+ssv2,adam_shiftaxis10,SplitBrain,own,4.592969286
+ssv2,adam_shiftaxis10,SwAV,own,1.122008314
+ssv2,adam_shiftaxis10,V-JEPA,own,6.954029947
+ssv2,adam_shiftaxis10,VAE,1e-6,2.877668806
+ssv2,adam_shiftaxis10,iBOT,own,8.495782379

@@ -39,7 +39,7 @@ def lab_inputs(rgb):
     ) / 128
 
 
-def tokens(encoder, pixels):
+def tokens(encoder, pixels, *, controlled_detection=False):
     from timm.layers import resample_abs_pos_embed
 
     grid = tuple(size // 16 for size in pixels.shape[-2:])
@@ -47,16 +47,21 @@ def tokens(encoder, pixels):
     x = encoder.patch_embed.proj(pixels).flatten(2).transpose(1, 2)
     if hasattr(encoder.patch_embed, "norm"):
         x = encoder.patch_embed.norm(x)
-    x = torch.cat((encoder.cls_token.expand(x.shape[0], -1, -1), x), 1)
-    pos = resample_abs_pos_embed(
-        encoder.pos_embed,
-        grid,
-        old_size=(14, 14),
-        num_prefix_tokens=1,
-        interpolation="bicubic",
-        antialias=True,
-    )
-    x = encoder.pos_drop(x + pos)
+    if controlled_detection:
+        from downstream.v68_controls import add_positions
+
+        x = encoder.pos_drop(add_positions(x, grid, encoder.cls_token, encoder.pos_embed))
+    else:
+        x = torch.cat((encoder.cls_token.expand(x.shape[0], -1, -1), x), 1)
+        pos = resample_abs_pos_embed(
+            encoder.pos_embed,
+            grid,
+            old_size=(14, 14),
+            num_prefix_tokens=1,
+            interpolation="bicubic",
+            antialias=True,
+        )
+        x = encoder.pos_drop(x + pos)
     for name in ("patch_drop", "norm_pre"):
         if hasattr(encoder, name):
             x = getattr(encoder, name)(x)
@@ -66,6 +71,7 @@ def tokens(encoder, pixels):
 
 
 class FrozenViT(nn.Module):
+    controlled_detection = False
     classifier_init_std = 0.01
     native_pyramid_style = "transposed"
 
@@ -114,7 +120,8 @@ class FrozenViT(nn.Module):
             param = next(branch.parameters())
             values.append(
                 tokens(
-                    branch, pixels.to(device=param.device, dtype=param.dtype)
+                    branch, pixels.to(device=param.device, dtype=param.dtype),
+                    controlled_detection=detection and self.controlled_detection,
                 ).float()
             )
         return torch.cat(values, -1)
@@ -153,6 +160,12 @@ class FrozenViT(nn.Module):
             cls = self._tokens(images.flatten(0, 1))[:, 0]
             return cls.reshape(images.shape[0], images.shape[1], -1).mean(1)
         return F.normalize(self._tokens(images)[:, 0], dim=-1)
+
+
+class V68ControlledViT(FrozenViT):
+    """Use the controlled v68 interpolation only in the detection readout."""
+
+    controlled_detection = True
 
 
 def validate_state(encoder, state):
